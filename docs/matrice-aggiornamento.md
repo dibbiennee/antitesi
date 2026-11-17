@@ -40,3 +40,10 @@ Taglia: redesign, tutte e 7 le fasi. Riferimento struttura: sammmusic.komi.io. M
 - Dopo le modifiche, con schermate vere dal Safari iPhone: 7,8/10.
 - Non applicato: frase d'artista nella hero (contenuto di Filippo, da chiedere); pulizia di cavi e fronde nella foto (scelta di inquadratura, non la ritocco io).
 - Ricontrollo dopo le ultime modifiche: audit-design 0 errori, controlla-testi ok, prova-safari 7/7.
+
+## Parere Claude chat (claude.ai via Claude in Chrome)
+- Voto 6,5/10 sulle stesse schermate vere dal Safari iPhone.
+- Applicato: logo ritagliato sul disegno (prima aveva un vuoto a sinistra e a destra e non stava sul margine); freccia della Radio a contorno (una sola azione piena per sezione); voci del menu uguali ai titoli (Tracce, Booking; IT e EN); voce attiva del menu piu' sensibile; footer allineato al centro.
+- Non applicato: viewport-fit=cover con gradiente sotto la barra di stato (rischio sul menu fisso, da provare a parte); crop desktop (la mano nel viewport reale a 1440x900 non e' tagliata); raggi e icone social (scelta); linea d'orizzonte come firma (proposta, in attesa del cliente: ChatGPT consiglia di non aggiungere altri elementi).
+- DECISIONE: nomi del menu cambiati da Musica/Contatti a Tracce/Booking.
+- Ricontrollo: audit-design 0 errori, controlla-testi ok, prova-safari 7/7.

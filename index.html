@@ -248,8 +248,10 @@
   .radio .label { font: 600 1.5rem/1.1 var(--font-titoli); }
   .radio-vai {
     display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
-    background: var(--tramonto); color: var(--notte); margin-right: var(--s2);
+    background: transparent; color: var(--sabbia); border: 1px solid rgba(242, 232, 218, .4); margin-right: var(--s2);
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
   }
+  .radio:hover .radio-vai { background: var(--tramonto); border-color: var(--tramonto); color: var(--notte); }
   .radio-vai svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
   /* ---------- Contatti ---------- */
@@ -269,7 +271,7 @@
   .booking-email a:hover { color: var(--sabbia); }
 
   footer {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s3);
     margin: var(--s8) var(--s5) 0; padding: var(--s5) 0 var(--s7);
     border-top: 1px solid var(--filo); color: var(--sabbia-2); font-size: .875rem;
   }
@@ -396,7 +398,7 @@
     </nav>
 
     <h1 class="brand">
-      <svg class="brand-mark" viewBox="0 0 4784 930" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <svg class="brand-mark" viewBox="120 120 4544 690" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
         <g fill="currentColor" transform="translate(130,800) scale(1,-1)">
           <path transform="translate(0,0)" d="M201 0H-10L279 670H548L838 0H622L571 124H253ZM363 387 324 293H502L463 387L419 500H406Z"></path>
           <path transform="translate(798,0)" d="M218 0H30V670H230L416 419L514 265H527L518 411V670H706V0H506L308 258L223 390H210L218 262Z"></path>
@@ -435,9 +437,9 @@
   <div class="contenuto">
     <nav class="tabs" aria-label="Sezioni">
       <a class="tab is-active" href="#date" data-tab="date" data-i18n="tabDates">Date</a>
-      <a class="tab" href="#musica" data-tab="musica" data-i18n="tabMusic">Musica</a>
+      <a class="tab" href="#musica" data-tab="musica" data-i18n="tabMusic">Tracce</a>
       <a class="tab" href="#radio" data-tab="radio" data-i18n="tabRadio">Radio</a>
-      <a class="tab" href="#contatti" data-tab="contatti" data-i18n="tabContact">Contatti</a>
+      <a class="tab" href="#contatti" data-tab="contatti" data-i18n="tabContact">Booking</a>
     </nav>
 
     <!-- DATE -->
@@ -539,9 +541,9 @@
     it: {
       tagline: "DJ & Producer",
       tabDates: "Date",
-      tabMusic: "Musica",
+      tabMusic: "Tracce",
       tabRadio: "Radio",
-      tabContact: "Contatti",
+      tabContact: "Booking",
       listen: "Ascolta",
       dates: "Prossime date",
       releases: "Tracce",
@@ -562,9 +564,9 @@
     en: {
       tagline: "DJ & Producer",
       tabDates: "Dates",
-      tabMusic: "Music",
+      tabMusic: "Tracks",
       tabRadio: "Radio",
-      tabContact: "Contact",
+      tabContact: "Booking",
       listen: "Listen",
       dates: "Upcoming dates",
       releases: "Tracks",
@@ -1070,7 +1072,7 @@
     let ultima = '';
     function voceAttiva() {
       if (!sezioni.length) return;
-      const soglia = document.querySelector('.tabs').offsetHeight + 96;
+      const soglia = document.querySelector('.tabs').offsetHeight + window.innerHeight * 0.3;
       let id = sezioni[0].id;
       sezioni.forEach(s => { if (s.getBoundingClientRect().top <= soglia) id = s.id; });
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) id = sezioni[sezioni.length - 1].id;
