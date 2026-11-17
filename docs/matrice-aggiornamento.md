@@ -33,3 +33,10 @@ Taglia: redesign, tutte e 7 le fasi. Riferimento struttura: sammmusic.komi.io. M
 - BUG preesistente (non toccato): og:image relativo, dovrebbe essere assoluto; apple-touch-icon e P.IVA assenti; copertine caricate da 1400-1600px mostrate a ~160px; testo nel sorgente 351 caratteri (prima 320) sotto i 900 richiesti: serve una bio vera di Filippo
 - NON VERIFICATO: /zaya non ridisegnata (stile vecchio)
 - Controlli: audit-design 0 errori (27 avvisi, tutti preesistenti o di contenuto), controlla-testi nessun problema, prova-safari.py 7/7 su Safari iPhone 402x714
+
+## Parere ChatGPT (via Claude in Chrome)
+- Prima versione: 6,5/10. Le critiche "logo tagliato" e "copertina tagliata" erano un errore della mia schermata (Chrome headless), non del sito: scartate.
+- Applicato: blu della Radio scurito e desaturato con filetto arancione; numeri delle date piu' grandi e nome del locale piu' leggero; email di booking in evidenza; ritmo verticale su telefono ridotto; selettore IT/EN piu' discreto.
+- Dopo le modifiche, con schermate vere dal Safari iPhone: 7,8/10.
+- Non applicato: frase d'artista nella hero (contenuto di Filippo, da chiedere); pulizia di cavi e fronde nella foto (scelta di inquadratura, non la ritocco io).
+- Ricontrollo dopo le ultime modifiche: audit-design 0 errori, controlla-testi ok, prova-safari 7/7.
