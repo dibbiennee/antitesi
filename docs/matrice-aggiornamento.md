@@ -13,13 +13,23 @@ Taglia: redesign, tutte e 7 le fasi. Riferimento struttura: sammmusic.komi.io. M
 - [ ] Cosa del riferimento esiste per Antitesi (uscite 2, date 4, radio, link) e cosa no (merch, live set, management)
 
 ## Fase 3 Redesign controllato
-- [ ] Token in .claude/design.md
-- [ ] Hero + menu a schede + sezioni
-- [ ] Desktop largo
-- [ ] Pannello: nuovi campi solo se servono
+- [x] Token in .claude/design.md
+- [x] Hero + menu a schede + sezioni (index.html riscritto, JS di dati/lingua invariato)
+- [x] Desktop largo (foto fissa a sinistra, contenuto a destra, da 1024px)
+- [x] Pannello: nessun campo nuovo; la foto di apertura usa lo slot "Sfondo / anteprima social" (photos.hero)
 
 ## Fase 4-7: da fare
 
 ## Registro (BUG / REGRESSIONE / DISCREPANZA / FEATURE / DECISIONE)
 - DECISIONE: layout largo su PC (richiesta cliente)
 - DISCREPANZA: pannello-b00a249343fe.html obsoleto, da decidere
+
+- DECISIONE: palette notte mare/sabbia/tramonto, Clash Display + Satoshi, via JetBrains Mono (approvata dal cliente)
+- DATI: content.json photos.hero da /foto/hero.jpg a /foto/portrait-2.jpg (foto di apertura)
+- FEATURE: voci del menu Date/Musica/Radio/Contatti (IT/EN, chiavi tabDates, tabMusic, tabRadio, tabContact, non modificabili dal pannello)
+- DISCREPANZA: slot pannello "Foto profilo" e "Sfondo desktop" non sono piu' usati dalla pagina; la chiave testi "listen" ora e' solo il titolo nascosto dei social
+- DISCREPANZA: la bio si legge ora nella sezione Contatti (prima sotto la tagline)
+- DISCREPANZA: titolo sezione Radio fisso "Radio", non editabile
+- BUG preesistente (non toccato): og:image relativo, dovrebbe essere assoluto; apple-touch-icon e P.IVA assenti; copertine caricate da 1400-1600px mostrate a ~160px; testo nel sorgente 351 caratteri (prima 320) sotto i 900 richiesti: serve una bio vera di Filippo
+- NON VERIFICATO: /zaya non ridisegnata (stile vecchio)
+- Controlli: audit-design 0 errori (27 avvisi, tutti preesistenti o di contenuto), controlla-testi nessun problema, prova-safari.py 7/7 su Safari iPhone 402x714
