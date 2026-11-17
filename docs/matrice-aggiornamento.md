@@ -47,3 +47,7 @@ Taglia: redesign, tutte e 7 le fasi. Riferimento struttura: sammmusic.komi.io. M
 - Non applicato: viewport-fit=cover con gradiente sotto la barra di stato (rischio sul menu fisso, da provare a parte); crop desktop (la mano nel viewport reale a 1440x900 non e' tagliata); raggi e icone social (scelta); linea d'orizzonte come firma (proposta, in attesa del cliente: ChatGPT consiglia di non aggiungere altri elementi).
 - DECISIONE: nomi del menu cambiati da Musica/Contatti a Tracce/Booking.
 - Ricontrollo: audit-design 0 errori, controlla-testi ok, prova-safari 7/7.
+
+## Icone (richiesta cliente)
+- Sostituite tutte le icone disegnate a mano con Phosphor duotone (YouTube, Spotify, SoundCloud, TikTok, Instagram, freccia Radio, play e pausa, Spotify nel link tracce). Un solo set, come da design.md.
+- Radio nascosta dal pannello: ora spariscono anche titolo e voce del menu (difetto introdotto dal redesign, corretto e provato).

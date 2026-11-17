@@ -153,7 +153,7 @@
     color: var(--sabbia);
     transition: background .18s ease, color .18s ease, transform .18s ease;
   }
-  .social svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  .social svg { width: 26px; height: 26px; fill: currentColor; }
   .social:hover { background: var(--tramonto); border-color: var(--tramonto); color: var(--notte); }
   .social:active { transform: scale(.94); }
 
@@ -220,7 +220,7 @@
     display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px;
     font-weight: 700; font-size: .9375rem; color: var(--tramonto);
   }
-  .uscita-link svg { width: 18px; height: 18px; }
+  .uscita-link svg { width: 22px; height: 22px; flex: none; }
   .uscita-link:hover { text-decoration: underline; text-underline-offset: 4px; }
   .mini-play {
     position: absolute; right: var(--s3); bottom: var(--s3);
@@ -252,7 +252,7 @@
     transition: background .18s ease, color .18s ease, border-color .18s ease;
   }
   .radio:hover .radio-vai { background: var(--tramonto); border-color: var(--tramonto); color: var(--notte); }
-  .radio-vai svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .radio-vai svg { width: 22px; height: 22px; fill: currentColor; }
 
   /* ---------- Contatti ---------- */
   .bio { max-width: 60ch; color: var(--sabbia); font-size: 1.0625rem; margin-bottom: var(--s6); }
@@ -417,19 +417,19 @@
     <h2 class="sr-only" data-i18n="listen">Ascolta</h2>
     <ul class="socials">
       <li><a class="social" href="https://www.youtube.com/@antitesi" target="_blank" rel="noopener" data-platform="youtube">
-        <svg viewBox="0 0 24 24"><path d="M22 8c0-1.5-.2-2.4-.5-3-.4-.8-1.1-1.3-2-1.5C17.7 3 12 3 12 3s-5.7 0-7.5.5c-.9.2-1.6.7-2 1.5-.3.6-.5 1.5-.5 3-.2 1.7-.2 2.8-.2 4s0 2.3.2 4c0 1.5.2 2.4.5 3 .4.8 1.1 1.3 2 1.5C6.3 21 12 21 12 21s5.7 0 7.5-.5c.9-.2 1.6-.7 2-1.5.3-.6.5-1.5.5-3 .2-1.7.2-2.8.2-4s0-2.3-.2-4z"></path><path d="M10 15l5-3-5-3v6z" fill="currentColor"></path></svg>
+        <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M226.59,71.53a16,16,0,0,0-9.63-11C183.48,47.65,128,48,128,48s-55.48-.35-89,12.58a16,16,0,0,0-9.63,11C27.07,80.54,24,98.09,24,128s3.07,47.46,5.41,56.47A16,16,0,0,0,39,195.42C72.52,208.35,128,208,128,208s55.48.35,89-12.58a16,16,0,0,0,9.63-10.95c2.34-9,5.41-26.56,5.41-56.47S228.93,80.54,226.59,71.53ZM112,160V96l48,32Z" opacity="0.2"></path><path d="M164.44,121.34l-48-32A8,8,0,0,0,104,96v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,145.05V111l25.58,17ZM234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-15.49,113a8,8,0,0,1-4.77,5.49c-31.65,12.22-85.48,12-86.12,12s-54.37.18-86-12a8,8,0,0,1-4.77-5.49C34.8,173.39,32,156.57,32,128s2.8-45.39,5.16-54.47A8,8,0,0,1,41.93,68C73.58,55.82,127.4,56,128.05,56s54.37-.18,86,12a8,8,0,0,1,4.77,5.49C221.2,82.61,224,99.43,224,128S221.2,173.39,218.84,182.47Z"></path></svg>
         <span class="label sr-only">YouTube</span></a></li>
       <li><a class="social" href="https://open.spotify.com/artist/10C7ayGjYpyEgKZqymRcO5" target="_blank" rel="noopener" data-platform="spotify">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M7.5 10c3-1 6-1 9 .5"></path><path d="M8 13c2.5-.8 5-.7 7.5.5"></path><path d="M8.5 16c2-.5 4-.4 6 .5"></path></svg>
+        <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"></path><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm31.07-46.26a8,8,0,0,1-10.81,3.33,42.79,42.79,0,0,0-40.52,0,8,8,0,0,1-7.48-14.14,59.33,59.33,0,0,1,55.48,0A8,8,0,0,1,159.07,169.74Zm32-56a8,8,0,0,1-10.83,3.29,110.62,110.62,0,0,0-104.46,0,8,8,0,0,1-7.54-14.12,126.67,126.67,0,0,1,119.54,0A8,8,0,0,1,191.06,113.76Zm-16,28a8,8,0,0,1-10.82,3.3,77.07,77.07,0,0,0-72.48,0,8,8,0,0,1-7.52-14.12,93,93,0,0,1,87.52,0A8,8,0,0,1,175.06,141.76Z"></path></svg>
         <span class="label sr-only">Spotify</span></a></li>
       <li><a class="social" href="https://on.soundcloud.com/EO870HYMi6QtEIxAwJ" target="_blank" rel="noopener" data-platform="soundcloud">
-        <svg viewBox="0 0 24 24"><path d="M3 14v4"></path><path d="M6 12v6"></path><path d="M9 10v8"></path><path d="M12 8v10"></path><path d="M15 10v8"></path><path d="M18 12h2a2 2 0 1 1 0 4h-2v-4z" fill="currentColor" stroke="none"></path><path d="M18 10v8"></path></svg>
+        <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M248,152a40,40,0,0,1-40,40H144V48a72,72,0,0,1,71.64,64.73A40,40,0,0,1,248,152Z" opacity="0.2"></path><path d="M24,120v48a8,8,0,0,1-16,0V120a8,8,0,0,1,16,0ZM48,88a8,8,0,0,0-8,8v96a8,8,0,0,0,16,0V96A8,8,0,0,0,48,88Zm32-8a8,8,0,0,0-8,8V192a8,8,0,0,0,16,0V88A8,8,0,0,0,80,80Zm32-32a8,8,0,0,0-8,8V192a8,8,0,0,0,16,0V56A8,8,0,0,0,112,48Zm110.84,58.34A80,80,0,0,0,144,40a8,8,0,0,0,0,16,63.76,63.76,0,0,1,63.68,57.53,8,8,0,0,0,6.44,7A32,32,0,0,1,208,184H144a8,8,0,0,0,0,16h64a48,48,0,0,0,14.84-93.66Z"></path></svg>
         <span class="label sr-only">SoundCloud</span></a></li>
       <li><a class="social" href="https://www.tiktok.com/@antitesi" target="_blank" rel="noopener" data-platform="tiktok">
-        <svg viewBox="0 0 24 24"><path d="M16 3v9a4 4 0 1 1-4-4"></path><path d="M16 3c0 2.5 2 4.5 5 4.5"></path></svg>
+        <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,120a95.55,95.55,0,0,1-56-18v54a68,68,0,0,1-136,0c0-33.46,24.17-62.33,56-68v42.69A28,28,0,1,0,128,156V24h40a56,56,0,0,0,56,56Z" opacity="0.2"></path><path d="M224,72a48.05,48.05,0,0,1-48-48,8,8,0,0,0-8-8H128a8,8,0,0,0-8,8V156a20,20,0,1,1-28.57-18.08A8,8,0,0,0,96,130.69V88a8,8,0,0,0-9.4-7.88C50.91,86.48,24,119.1,24,156a76,76,0,0,0,152,0V116.29A103.25,103.25,0,0,0,224,128a8,8,0,0,0,8-8V80A8,8,0,0,0,224,72Zm-8,39.64a87.19,87.19,0,0,1-43.33-16.15A8,8,0,0,0,160,102v54a60,60,0,0,1-120,0c0-25.9,16.64-49.13,40-57.6v27.67A36,36,0,1,0,136,156V32h24.5A64.14,64.14,0,0,0,216,87.5Z"></path></svg>
         <span class="label sr-only">TikTok</span></a></li>
       <li><a class="social" href="https://www.instagram.com/danceintoparadise" target="_blank" rel="noopener" data-platform="instagram">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+        <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,32H80A48,48,0,0,0,32,80v96a48,48,0,0,0,48,48h96a48,48,0,0,0,48-48V80A48,48,0,0,0,176,32ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"></path><path d="M176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm64-84a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg>
         <span class="label sr-only">@danceintoparadise</span></a></li>
     </ul>
   </header>
@@ -499,11 +499,11 @@
       <div class="uscite" id="tracks-list"><article class="uscita">
         <div class="uscita-media"><a class="uscita-cover" href="https://open.spotify.com/track/6yTRX5ZiwBb4tArjxenYao?si=dw7QPfaLTAygzVRZWhGduw&amp;utm_source=copy-link" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/locandine/f8015123-e032-466a-9b15-c7a2bfff72ba-7t8al9.jpeg" alt="Zaya" width="600" height="600" loading="lazy"></a></div>
         <h3 class="uscita-titolo">Zaya</h3>
-        <a class="uscita-link" href="https://open.spotify.com/track/6yTRX5ZiwBb4tArjxenYao?si=dw7QPfaLTAygzVRZWhGduw&amp;utm_source=copy-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.43c-.19.31-.59.41-.9.21-2.46-1.5-5.55-1.84-9.19-1.01-.36.08-.71-.14-.79-.5-.08-.36.14-.71.5-.79 3.97-.91 7.39-.51 10.15 1.18.31.19.41.59.21.9zm1.23-2.74c-.24.39-.74.51-1.13.27-2.81-1.73-7.09-2.23-10.42-1.21-.43.13-.89-.11-1.02-.54-.13-.43.11-.89.54-1.02 3.81-1.16 8.55-.6 11.78 1.39.39.24.51.74.27 1.13zm.11-2.85c-3.37-2-8.94-2.18-12.16-1.21-.52.16-1.07-.13-1.23-.65-.16-.52.13-1.07.65-1.23 3.7-1.12 9.86-.91 13.74 1.4.46.27.61.87.34 1.33-.27.46-.87.61-1.33.34z"></path></svg><span>Ascolta su Spotify</span></a>
+        <a class="uscita-link" href="https://open.spotify.com/track/6yTRX5ZiwBb4tArjxenYao?si=dw7QPfaLTAygzVRZWhGduw&amp;utm_source=copy-link" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"></path><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm31.07-46.26a8,8,0,0,1-10.81,3.33,42.79,42.79,0,0,0-40.52,0,8,8,0,0,1-7.48-14.14,59.33,59.33,0,0,1,55.48,0A8,8,0,0,1,159.07,169.74Zm32-56a8,8,0,0,1-10.83,3.29,110.62,110.62,0,0,0-104.46,0,8,8,0,0,1-7.54-14.12,126.67,126.67,0,0,1,119.54,0A8,8,0,0,1,191.06,113.76Zm-16,28a8,8,0,0,1-10.82,3.3,77.07,77.07,0,0,0-72.48,0,8,8,0,0,1-7.52-14.12,93,93,0,0,1,87.52,0A8,8,0,0,1,175.06,141.76Z"></path></svg><span>Ascolta su Spotify</span></a>
       </article><article class="uscita">
         <div class="uscita-media"><a class="uscita-cover" href="https://open.spotify.com/track/5XRz1r8qzohLCSNePTQZzh?si=9Fg5w21jQ3yVTx5yUukBaQ&amp;utm_source=copy-link" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/locandine/Simple_Modern_Photography_Missed_Music_Album_Cover-t1nf6v" alt="Stranger" width="600" height="600" loading="lazy"></a></div>
         <h3 class="uscita-titolo">Stranger</h3>
-        <a class="uscita-link" href="https://open.spotify.com/track/5XRz1r8qzohLCSNePTQZzh?si=9Fg5w21jQ3yVTx5yUukBaQ&amp;utm_source=copy-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.43c-.19.31-.59.41-.9.21-2.46-1.5-5.55-1.84-9.19-1.01-.36.08-.71-.14-.79-.5-.08-.36.14-.71.5-.79 3.97-.91 7.39-.51 10.15 1.18.31.19.41.59.21.9zm1.23-2.74c-.24.39-.74.51-1.13.27-2.81-1.73-7.09-2.23-10.42-1.21-.43.13-.89-.11-1.02-.54-.13-.43.11-.89.54-1.02 3.81-1.16 8.55-.6 11.78 1.39.39.24.51.74.27 1.13zm.11-2.85c-3.37-2-8.94-2.18-12.16-1.21-.52.16-1.07-.13-1.23-.65-.16-.52.13-1.07.65-1.23 3.7-1.12 9.86-.91 13.74 1.4.46.27.61.87.34 1.33-.27.46-.87.61-1.33.34z"></path></svg><span>Ascolta su Spotify</span></a>
+        <a class="uscita-link" href="https://open.spotify.com/track/5XRz1r8qzohLCSNePTQZzh?si=9Fg5w21jQ3yVTx5yUukBaQ&amp;utm_source=copy-link" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"></path><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm31.07-46.26a8,8,0,0,1-10.81,3.33,42.79,42.79,0,0,0-40.52,0,8,8,0,0,1-7.48-14.14,59.33,59.33,0,0,1,55.48,0A8,8,0,0,1,159.07,169.74Zm32-56a8,8,0,0,1-10.83,3.29,110.62,110.62,0,0,0-104.46,0,8,8,0,0,1-7.54-14.12,126.67,126.67,0,0,1,119.54,0A8,8,0,0,1,191.06,113.76Zm-16,28a8,8,0,0,1-10.82,3.3,77.07,77.07,0,0,0-72.48,0,8,8,0,0,1-7.52-14.12,93,93,0,0,1,87.52,0A8,8,0,0,1,175.06,141.76Z"></path></svg><span>Ascolta su Spotify</span></a>
       </article></div>
     </section>
 
@@ -513,7 +513,7 @@
       <a class="radio" href="https://soundcloud.com/filippo-nocchia-974873340/sets/radio-antitesi-1" target="_blank" rel="noopener" data-radio="playlist">
         <span class="radio-cover"><img src="/foto/radio-antitesi.jpg" alt="" width="500" height="500" loading="lazy"></span>
         <span class="label">Radio Antitesi</span>
-        <span class="radio-vai" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg></span>
+        <span class="radio-vai" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"></path></svg></span>
       </a>
     </section>
 
@@ -964,7 +964,7 @@
     audio.addEventListener('pause', () => { playBtn.classList.remove('is-playing'); });
   }
 
-  const SPOTIFY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.43c-.19.31-.59.41-.9.21-2.46-1.5-5.55-1.84-9.19-1.01-.36.08-.71-.14-.79-.5-.08-.36.14-.71.5-.79 3.97-.91 7.39-.51 10.15 1.18.31.19.41.59.21.9zm1.23-2.74c-.24.39-.74.51-1.13.27-2.81-1.73-7.09-2.23-10.42-1.21-.43.13-.89-.11-1.02-.54-.13-.43.11-.89.54-1.02 3.81-1.16 8.55-.6 11.78 1.39.39.24.51.74.27 1.13zm.11-2.85c-3.37-2-8.94-2.18-12.16-1.21-.52.16-1.07-.13-1.23-.65-.16-.52.13-1.07.65-1.23 3.7-1.12 9.86-.91 13.74 1.4.46.27.61.87.34 1.33-.27.46-.87.61-1.33.34z"/></svg>';
+  const SPOTIFY_ICON = '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm31.07-46.26a8,8,0,0,1-10.81,3.33,42.79,42.79,0,0,0-40.52,0,8,8,0,0,1-7.48-14.14,59.33,59.33,0,0,1,55.48,0A8,8,0,0,1,159.07,169.74Zm32-56a8,8,0,0,1-10.83,3.29,110.62,110.62,0,0,0-104.46,0,8,8,0,0,1-7.54-14.12,126.67,126.67,0,0,1,119.54,0A8,8,0,0,1,191.06,113.76Zm-16,28a8,8,0,0,1-10.82,3.3,77.07,77.07,0,0,0-72.48,0,8,8,0,0,1-7.52-14.12,93,93,0,0,1,87.52,0A8,8,0,0,1,175.06,141.76Z"/></svg>';
   const ARROW_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>';
 
   function trackSort(a, b) {
@@ -1030,8 +1030,8 @@
         : `<span class="uscita-cover">${cover}</span>`;
       const play = tr.clip ? `
         <button class="mini-play" type="button" aria-label="Play preview" data-clip="${escapeHtml(tr.clip)}">
-          <svg class="icon-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg>
-          <svg class="icon-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+          <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" class="icon-play"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>
+          <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" class="icon-pause"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg>
         </button>` : '';
       const ascolta = tr.link
         ? `<a class="uscita-link" href="${escapeHtml(tr.link)}" target="_blank" rel="noopener">${SPOTIFY_ICON}<span>${escapeHtml(t.listenCta)}</span></a>`
