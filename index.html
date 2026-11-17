@@ -694,6 +694,12 @@
     const radioCard = document.querySelector('[data-radio]');
     if (r && radioCard) {
       radioCard.classList.toggle('nascosta', r.visibile === false || !r.url);
+      // nascosta la scheda, spariscono anche il titolo della sezione e la voce del menu
+      const radioNascosta = r.visibile === false || !r.url;
+      const radioSezione = document.getElementById('radio');
+      const radioVoce = document.querySelector('.tab[data-tab="radio"]');
+      if (radioSezione) radioSezione.classList.toggle('nascosta', radioNascosta);
+      if (radioVoce) radioVoce.classList.toggle('nascosta', radioNascosta);
       if (r.url) radioCard.setAttribute('href', r.url);
       const rl = radioCard.querySelector('.label');
       if (rl && r.title) rl.textContent = r.title;
