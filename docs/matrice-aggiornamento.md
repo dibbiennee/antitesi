@@ -51,3 +51,18 @@ Taglia: redesign, tutte e 7 le fasi. Riferimento struttura: sammmusic.komi.io. M
 ## Icone (richiesta cliente)
 - Sostituite tutte le icone disegnate a mano con Phosphor duotone (YouTube, Spotify, SoundCloud, TikTok, Instagram, freccia Radio, play e pausa, Spotify nel link tracce). Un solo set, come da design.md.
 - Radio nascosta dal pannello: ora spariscono anche titolo e voce del menu (difetto introdotto dal redesign, corretto e provato).
+
+## Struttura KOMI con foto seppia (11/12/2026)
+
+Richiesta di Edoardo: la struttura del sito fatto per Samm (KOMI), con la foto nuova sfumata in alto e una palette con contrasti migliori.
+
+- DECISIONE: foto di apertura `foto/antitesi-seppia.jpg` (1200px, 157 KB); `content.json` photos.hero aggiornato. Il pannello la può ancora cambiare.
+- DECISIONE: palette seppia notte #140E0C, schede #221A17, carta #EFE6D8, polvere #B8AB9C, ambra #E0A862 (scelta da Edoardo).
+- DECISIONE: ordine Musica, Radio, Date, Booking, anche nel menu (scelta da Edoardo).
+- FEATURE: se non ci sono date future si mostrano le ultime 6 passate col titolo "Date passate", senza link e attenuate; non vanno nei dati strutturati.
+- FEATURE: riquadro data con mese, giorno, anno.
+- DISCREPANZA: tolta la "luce del tramonto" che scaldava la foto scorrendo: su una foto seppia non ha senso. Il momento forte ora è la foto che si scioglie nel fondo.
+- DISCREPANZA: icone social piccole senza cerchio, menu a pillole, tracce come schede con copertina sovrapposta, "Ascolta" al posto di "Ascolta su Spotify" (il nome completo resta nell'etichetta accessibile), riga "Antitesi, anno" sotto il titolo, Radio con riga "SoundCloud", booking dentro una scheda.
+- Componenti progettati dall'agente UI Designer, adattati alla scala delle spaziature del sito. Non usate le sue frasi inventate.
+- Merge di origin/main (7 commit del pannello): conflitto solo sul sorgente prerenderizzato, rigenerato.
+- Controlli: audit-design 0 errori a 360/390/768/1280/1600 (33 avvisi, gli stessi di prima); controlla-testi nessun problema; prova-safari 7/7; prova a mano nel simulatore iPhone 17 dall'apertura al footer.

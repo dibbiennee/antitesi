@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it" style="--luce: 0.000;"><head>
+<html lang="it"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
 <meta name="theme-color" content="#0A1218">
@@ -49,19 +49,23 @@
 
 <style>
   :root {
-    --notte: #0A1218;
-    --notte-2: #111C25;
-    --sabbia: #F2E8DA;
-    --sabbia-2: #B9B1A5;
-    --tramonto: #F0883E;
-    --corallo: #C95D4B;
-    --radio: #0F1F33;
-    --filo: rgba(242, 232, 218, .16);
-    --luce: 0;
+    /* palette presa dalla foto seppia */
+    --notte: #140E0C;      /* seppia notte: fondo */
+    --notte-2: #221A17;    /* seppia: schede */
+    --sabbia: #EFE6D8;     /* carta: testo */
+    --sabbia-2: #B8AB9C;   /* polvere: testo secondario */
+    --tramonto: #E0A862;   /* ambra: azioni e voce attiva */
+    --radio: #221A17;
+    --filo: rgba(239, 230, 216, .14);
+    --filetto: rgba(239, 230, 216, .12);
+    --bordo-forte: rgba(239, 230, 216, .4);
+    --r-pillola: 999px; --r-scheda: 20px; --r-radio: 28px; --r-copertina: 8px; --r-data: 6px;
+    --t-veloce: 160ms cubic-bezier(.2, .7, .2, 1);
     --font-titoli: 'Clash Display', 'Helvetica Neue', Arial, sans-serif;
     --font-testo: 'Satoshi', 'Helvetica Neue', Arial, sans-serif;
     --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
-    --altezza-tab: 56px;
+    --altezza-tab: 69px;
+    --copertina: 120px;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -106,26 +110,22 @@
   }
   .stage-foto, .stage-foto img {
     position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: 62% 30%;
+    object-fit: cover; object-position: 50% 30%;
+    filter: contrast(1.04);
     z-index: -3;
   }
-  /* luce del tramonto: scalda il cielo della foto (moltiplica) man mano che si scorre */
-  .stage::before {
-    content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
-    background: linear-gradient(to bottom, #F0883E 0%, #D9704F 38%, rgba(201, 93, 75, 0) 72%);
-    mix-blend-mode: multiply;
-    opacity: calc(var(--luce) * .95);
-  }
+  /* la foto si scioglie nel fondo: sfumatura lunga e morbida, senza stacco */
   .stage::after {
     content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: linear-gradient(to top,
-      var(--notte) 0%, rgba(10, 18, 24, .92) 24%, rgba(10, 18, 24, .5) 46%, rgba(10, 18, 24, 0) 70%);
+      var(--notte) 0%, rgba(20, 14, 12, .94) 18%, rgba(20, 14, 12, .72) 34%,
+      rgba(20, 14, 12, .34) 52%, rgba(20, 14, 12, .08) 68%, rgba(20, 14, 12, 0) 80%);
   }
 
   .lang {
     position: absolute; top: var(--s4); right: var(--s4); z-index: 5;
     display: flex; gap: 4px; padding: 4px;
-    background: rgba(10, 18, 24, .45);
+    background: rgba(20, 14, 12, .5);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     border-radius: 999px;
   }
@@ -144,253 +144,564 @@
     color: var(--sabbia);
   }
 
-  .socials { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); list-style: none; }
+  .socials { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s4); margin-left: calc(var(--s3) * -1); list-style: none; }
   .social {
-    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
-    background: rgba(242, 232, 218, .12);
-    border: 1px solid rgba(242, 232, 218, .3);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
     color: var(--sabbia);
     transition: background .18s ease, color .18s ease, transform .18s ease;
   }
-  .social svg { width: 26px; height: 26px; fill: currentColor; }
-  .social:hover { background: var(--tramonto); border-color: var(--tramonto); color: var(--notte); }
+  .social svg { width: 24px; height: 24px; fill: currentColor; }
+  .social:hover { background: rgba(239, 230, 216, .12); color: var(--tramonto); }
   .social:active { transform: scale(.94); }
 
-  /* ---------- Menu a schede, fisso in alto ---------- */
   .contenuto { position: relative; background: var(--notte); }
-  .tabs {
-    position: sticky; top: 0; z-index: 20;
-    display: flex; gap: var(--s1); overflow-x: auto; scrollbar-width: none;
-    height: var(--altezza-tab);
-    padding: 0 var(--s3);
-    background: rgba(10, 18, 24, .9);
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--filo);
-  }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab {
-    flex: 1 0 auto; display: grid; place-items: center;
-    min-width: 72px; padding: 0 var(--s4);
-    font: 600 .9375rem/1 var(--font-testo);
-    color: var(--sabbia-2);
-    border-bottom: 3px solid transparent;
-    transition: color .18s ease, border-color .18s ease;
-  }
-  .tab:hover { color: var(--sabbia); }
-  .tab.is-active { color: var(--sabbia); border-bottom-color: var(--tramonto); }
-
   .blocco { padding: var(--s7) var(--s5) var(--s3); scroll-margin-top: var(--altezza-tab); }
   .blocco + .blocco { padding-top: var(--s6); }
-  .blocco-titolo {
-    font: 600 clamp(2rem, 7vw, 3.25rem)/1.02 var(--font-titoli);
-    letter-spacing: -.01em;
-    margin-bottom: var(--s6);
-  }
-
-  /* ---------- Date ---------- */
-  .events-list { display: flex; flex-direction: column; border-top: 1px solid var(--filo); }
-  .event-card {
-    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s4);
-    padding: var(--s5) 0; border-bottom: 1px solid var(--filo);
-  }
-  .event-body { order: 1; display: grid; grid-template-columns: 96px 1fr; gap: var(--s4); align-items: center; }
-  .event-poster { order: 2; width: 64px; }
-  .event-poster img { width: 64px; height: 80px; object-fit: cover; border-radius: 8px; }
-  .event-date-block { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
-  .event-day, .event-day-range { font: 700 3.25rem/1 var(--font-titoli); color: var(--sabbia); }
-  .event-day-range { font-size: 1.5rem; line-height: 1.1; }
-  .event-range-sep { color: var(--sabbia-2); font-size: 1rem; }
-  .event-month { margin-top: var(--s1); font: 700 .8125rem/1 var(--font-testo); letter-spacing: .06em; color: var(--tramonto); }
-  .event-card:first-child .event-day { color: var(--tramonto); }
-  .event-title { font: 500 1.25rem/1.15 var(--font-titoli); }
-  .event-subtitle { color: var(--sabbia-2); font-size: 1rem; margin-top: var(--s1); }
-  .event-links { display: flex; flex-wrap: wrap; gap: var(--s4); margin-top: var(--s2); }
-  .event-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: .9375rem; color: var(--tramonto); }
-  .event-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .events-empty { padding: var(--s5) 0; color: var(--sabbia-2); max-width: 36ch; }
-  .events-empty strong { display: block; margin-bottom: var(--s1); color: var(--sabbia); font: 600 1.25rem/1.2 var(--font-titoli); }
-
-  /* ---------- Musica: le uscite come copertine ---------- */
-  .uscite { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s5) var(--s4); }
-  .uscita-media { position: relative; border-radius: 14px; overflow: hidden; background: var(--notte-2); aspect-ratio: 1; }
-  .uscita-cover, .uscita-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .uscita-titolo { margin-top: var(--s3); font: 600 1.375rem/1.15 var(--font-titoli); }
-  .uscita-link {
-    display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px;
-    font-weight: 700; font-size: .9375rem; color: var(--tramonto);
-  }
-  .uscita-link svg { width: 22px; height: 22px; flex: none; }
-  .uscita-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .mini-play {
-    position: absolute; right: var(--s3); bottom: var(--s3);
-    display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%;
-    background: var(--tramonto); color: var(--notte); cursor: pointer;
-    box-shadow: 0 6px 18px rgba(10, 18, 24, .45);
-    transition: transform .15s ease, background .15s ease;
-  }
-  .mini-play:active { transform: scale(.93); }
-  .mini-play svg { width: 22px; height: 22px; fill: currentColor; }
-  .mini-play .icon-pause { display: none; }
-  .mini-play.is-playing { background: var(--sabbia); }
-  .mini-play.is-playing .icon-play { display: none; }
-  .mini-play.is-playing .icon-pause { display: block; }
-
-  /* ---------- Radio ---------- */
-  .radio {
-    display: grid; grid-template-columns: 112px 1fr auto; align-items: center; gap: var(--s5);
-    padding: var(--s4); border-radius: 20px; background: var(--radio); border: 1px solid rgba(240, 136, 62, .35);
-    transition: background .18s ease;
-  }
-  .radio:hover { background: #162B45; }
-  .radio-cover { width: 112px; height: 112px; border-radius: 14px; overflow: hidden; }
-  .radio-cover img { width: 100%; height: 100%; object-fit: cover; }
-  .radio .label { font: 600 1.5rem/1.1 var(--font-titoli); }
-  .radio-vai {
-    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
-    background: transparent; color: var(--sabbia); border: 1px solid rgba(242, 232, 218, .4); margin-right: var(--s2);
-    transition: background .18s ease, color .18s ease, border-color .18s ease;
-  }
-  .radio:hover .radio-vai { background: var(--tramonto); border-color: var(--tramonto); color: var(--notte); }
-  .radio-vai svg { width: 22px; height: 22px; fill: currentColor; }
-
-  /* ---------- Contatti ---------- */
-  .bio { max-width: 60ch; color: var(--sabbia); font-size: 1.0625rem; margin-bottom: var(--s6); }
+  .bio { max-width: 60ch; color: var(--sabbia); font-size: 1.0625rem; margin-bottom: var(--s5); }
   .bio[hidden] { display: none; }
-  .booking-cta {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: 56px; padding: 0 var(--s6); border-radius: 999px;
-    background: var(--tramonto); color: var(--notte);
-    font: 700 1.0625rem/1 var(--font-testo);
-    transition: background .18s ease, transform .15s ease;
-  }
-  .booking-cta:hover { background: #F59A59; }
-  .booking-cta:active { transform: scale(.98); }
-  .booking-email { margin-top: var(--s4); }
-  .booking-email a { display: inline-flex; align-items: center; min-height: 44px; font: 600 1.25rem/1.2 var(--font-titoli); color: var(--sabbia); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
-  .booking-email a:hover { color: var(--sabbia); }
+  .uscita-link svg { width: 20px; height: 20px; flex: none; }
+  .mini-play svg { fill: currentColor; }
 
-  footer {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s3);
-    margin: var(--s8) var(--s5) 0; padding: var(--s5) 0 var(--s7);
-    border-top: 1px solid var(--filo); color: var(--sabbia-2); font-size: .875rem;
+  /* ---------- Componenti (progetto UI Designer, adattati alla scala del sito) ---------- */
+/* ---------- Base dei controlli ---------- */
+
+.tabs a,
+.uscita a,
+.event-link,
+[data-radio],
+.booking-cta,
+.booking-email a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(.tab, .uscita-link, .mini-play, .event-link, [data-radio], .booking-cta, .booking-email a):focus-visible {
+  outline: 2px solid var(--tramonto);
+  outline-offset: 3px;
+}
+
+/* Bottone a contorno condiviso da tracce e date */
+.uscita-link,
+.event-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 44px;
+  padding: 0 var(--s4);
+  border: 1.5px solid var(--tramonto);
+  border-radius: var(--r-pillola);
+  color: var(--sabbia);
+  font: 500 15px/1 var(--font-testo);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--t-veloce), color var(--t-veloce);
+}
+
+@media (hover: hover) {
+  .uscita-link:hover,
+  .event-link:hover {
+    background: var(--tramonto);
+    color: var(--notte);
   }
-  footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.uscita-link:active,
+.event-link:active {
+  background: var(--tramonto);
+  color: var(--notte);
+}
+
+/* ---------- Menu a pillole ---------- */
+
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: var(--s2);
+  padding: var(--s3) var(--s5);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  background: var(--notte);
+  border-bottom: 1px solid var(--filetto);
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--bordo-forte);
+  border-radius: var(--r-pillola);
+  color: var(--sabbia-2);
+  font: 500 15px/1 var(--font-testo);
+  text-decoration: none;
+  scroll-snap-align: start;
+  transition: color var(--t-veloce), border-color var(--t-veloce), background-color var(--t-veloce);
+}
+
+@media (hover: hover) {
+  .tab:hover { color: var(--sabbia); border-color: var(--sabbia); }
+}
+
+.tab.is-active,
+.tab[aria-current="true"],
+.tab[aria-current="page"] {
+  background: var(--tramonto);
+  border-color: var(--tramonto);
+  color: var(--notte);
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  .tabs { padding: var(--s3) var(--s8); }
+}
+
+/* ---------- Sezioni e titoli ---------- */
+
+.blocco-titolo {
+  margin: 0 0 var(--s5);
+  font: 600 28px/1.1 var(--font-titoli);
+  letter-spacing: -.01em;
+  color: var(--sabbia);
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  .blocco-titolo { font-size: 36px; margin-bottom: var(--s6); }
+}
+
+/* ---------- Schede tracce (.uscita) ----------
+   La scheda parte a metà copertina: la copertina le sta sopra e sporge a sinistra. */
+
+.uscite {
+  display: grid;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uscita {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--copertina) 1fr;
+  align-items: center;
+  column-gap: var(--s4);
+  padding: var(--s3) var(--s4) var(--s3) 0;
+}
+
+/* Il fondo della scheda: comincia a metà copertina e lascia la copertina sporgere sopra e sotto */
+.uscita::before {
+  content: "";
+  position: absolute;
+  inset: var(--s5) 0 var(--s5) calc(var(--copertina) / 2);
+  background: var(--notte-2);
+  border-radius: var(--r-scheda);
+}
+
+.uscita-copertina {
+  position: relative;
+  z-index: 1;
+  width: var(--copertina);
+  aspect-ratio: 1;
+  border-radius: var(--r-copertina);
+  overflow: hidden;
+  background: var(--notte-2);
+}
+
+.uscita-copertina img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.uscita-corpo {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding: var(--s5) 0;
+}
+
+.uscita-titolo {
+  margin: 0;
+  font: 600 22px/1.15 var(--font-titoli);
+  color: var(--sabbia);
+  overflow-wrap: anywhere;
+}
+
+.uscita-artista {
+  margin: var(--s1) 0 var(--s3);
+  font: 400 15px/1.4 var(--font-testo);
+  color: var(--sabbia-2);
+}
+
+@media (min-width: 1024px) {
+  .uscite { gap: var(--s4); }
+  .uscita { column-gap: var(--s5); padding-right: var(--s5); }
+  .uscita-titolo { font-size: 28px; }
+  .uscita-artista { font-size: 16px; margin-bottom: var(--s4); }
+}
+
+/* Play rotondo sulla copertina: variante per quando ci saranno le anteprime audio */
+.mini-play {
+  position: absolute;
+  right: var(--s2);
+  bottom: var(--s2);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tramonto);
+  color: var(--notte);
+  box-shadow: 0 0 0 2px var(--notte); /* anello scuro: il play resta leggibile su qualsiasi copertina */
+  cursor: pointer;
+  transition: transform var(--t-veloce);
+}
+
+.mini-play svg { width: 20px; height: 20px; }
+.mini-play .icon-pause { display: none; }
+.mini-play.is-playing .icon-play { display: none; }
+.mini-play.is-playing .icon-pause { display: block; }
+.mini-play:active { transform: scale(.94); }
+
+/* ---------- Scheda Radio ---------- */
+
+[data-radio] {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s4);
+  border: 1px solid var(--filetto);
+  border-radius: var(--r-radio);
+  background: var(--notte-2);
+  color: var(--sabbia);
+  text-decoration: none;
+  transition: border-color var(--t-veloce);
+}
+
+[data-radio] .radio-cover { display: block; }
+[data-radio] img {
+  display: block;
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 12px; /* annidato nel 28px della scheda: raggio interno = esterno meno il margine */
+}
+
+[data-radio] .label {
+  display: block;
+  font: 600 22px/1.15 var(--font-titoli);
+}
+
+[data-radio] .radio-dove {
+  display: block;
+  margin-top: var(--s1);
+  font: 400 15px/1.4 var(--font-testo);
+  color: var(--sabbia-2);
+}
+
+/* Il segno d'azione: cerchio a contorno ambra, non una freccia nel testo */
+[data-radio] .radio-vai {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--tramonto);
+  border-radius: 50%;
+  color: var(--tramonto);
+  transition: background-color var(--t-veloce), color var(--t-veloce);
+}
+
+[data-radio] .radio-vai svg { width: 20px; height: 20px; }
+
+@media (hover: hover) {
+  [data-radio]:hover { border-color: var(--bordo-forte); }
+  [data-radio]:hover .radio-vai { background: var(--tramonto); color: var(--notte); }
+}
+
+@media (min-width: 1024px) {
+  [data-radio] {
+    grid-template-columns: 128px 1fr auto;
+    gap: var(--s5);
+    padding: var(--s5);
+  }
+  [data-radio] .radio-cover, [data-radio] img { width: 128px; height: 128px; border-radius: var(--r-copertina); }
+  [data-radio] .label { font-size: 28px; }
+}
+
+/* ---------- Date ---------- */
+
+.events-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--filetto);
+}
+
+.event-card {
+  border-bottom: 1px solid var(--filetto);
+}
+
+.event-body {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s4) 0;
+}
+
+/* Riquadro data: mese, giorno grande, anno */
+.event-date-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 88px; /* larghezza fissa: i titoli restano in colonna anche con un intervallo */
+  padding: var(--s2) var(--s1);
+  border: 1.5px solid var(--bordo-forte);
+  border-radius: var(--r-data);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.event-month,
+.event-year {
+  font: 700 13px/1.2 var(--font-testo);
+  color: var(--sabbia-2);
+}
+
+.event-day {
+  font: 700 32px/1 var(--font-titoli);
+  color: var(--sabbia);
+  margin: 2px 0;
+}
+
+/* Intervallo: 16–31, stesso riquadro con cifre più piccole */
+
+.event-day-range {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s1);
+  font: 700 22px/1.2 var(--font-titoli);
+  color: var(--sabbia);
+  margin: 2px 0;
+}
+
+.event-range-sep {
+  font: 500 16px/1 var(--font-testo);
+  color: var(--sabbia-2);
+}
+
+.event-info { min-width: 0; }
+
+.event-title {
+  margin: 0;
+  font: 700 18px/1.25 var(--font-testo);
+  color: var(--sabbia);
+  overflow-wrap: anywhere;
+}
+
+.event-subtitle {
+  margin: var(--s1) 0 0;
+  font: 400 15px/1.4 var(--font-testo);
+  color: var(--sabbia-2);
+}
+
+.event-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.event-poster {
+  display: block;
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--r-copertina);
+}
+
+.events-empty {
+  margin: 0;
+  padding: var(--s5) 0;
+  font: 400 16px/1.5 var(--font-testo);
+  color: var(--sabbia-2);
+  max-width: 48ch;
+}
+
+@media (min-width: 1024px) {
+  .event-body {
+    gap: var(--s5);
+    padding: var(--s5) 0;
+  }
+  .event-date-block { width: 112px; padding: var(--s3) var(--s2); }
+  .event-day { font-size: 40px; }
+  .event-day-range { font-size: 30px; line-height: 1.07; }
+  .event-title { font-size: 20px; }
+  .event-subtitle { font-size: 16px; }
+  .event-poster { grid-column: 2; max-width: 280px; }
+}
+
+/* Date passate: attenuate ma leggibili (polvere su fondo resta 8.5:1), senza bottone */
+.events-list--passate .event-date-block,
+.event-card.is-past .event-date-block {
+  border-color: var(--filetto);
+}
+
+.events-list--passate .event-day,
+.events-list--passate .event-day-range,
+.events-list--passate .event-title,
+.event-card.is-past .event-day,
+.event-card.is-past .event-day-range,
+.event-card.is-past .event-title {
+  color: var(--sabbia-2);
+}
+
+.events-list--passate .event-title,
+.event-card.is-past .event-title { font-weight: 500; }
+
+.events-list--passate .event-links,
+.event-card.is-past .event-links { display: none; }
+
+.events-list--passate .event-poster,
+.event-card.is-past .event-poster { filter: grayscale(.6); }
+
+/* ---------- Booking (scheda contatti) ---------- */
+
+.booking {
+  padding: var(--s5);
+  border-radius: var(--r-scheda);
+  background: var(--notte-2);
+}
+
+.booking-testo {
+  margin: 0 0 var(--s5);
+  max-width: 44ch;
+  font: 400 17px/1.5 var(--font-testo);
+  color: var(--sabbia);
+}
+
+.booking-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 var(--s5);
+  border-radius: var(--r-pillola);
+  background: var(--tramonto);
+  color: var(--notte);
+  font: 700 16px/1 var(--font-testo);
+  text-decoration: none;
+  transition: transform var(--t-veloce);
+}
+
+.booking-cta:active { transform: scale(.98); }
+
+.booking-email {
+  margin: var(--s4) 0 0;
+  font: 400 15px/1.4 var(--font-testo);
+  color: var(--sabbia-2);
+}
+
+.booking-email a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sabbia);
+  text-decoration: underline;
+  text-decoration-color: var(--bordo-forte);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .booking-email a:hover { text-decoration-color: var(--tramonto); }
+}
+
+@media (max-width: 400px) {
+  .booking-cta { width: 100%; }
+}
+
+@media (min-width: 1024px) {
+  .booking { padding: var(--s6); }
+  .booking-testo { font-size: 18px; }
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s3);
+  margin: var(--s8) var(--s5) 0;
+  padding: var(--s5) 0 var(--s6);
+  border-top: 1px solid var(--filetto);
+  font: 400 14px/1.5 var(--font-testo);
+  color: var(--sabbia-2);
+}
+
+footer p { margin: 0; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sabbia-2); text-decoration: underline; text-underline-offset: 3px; }
+footer a:focus-visible { outline: 2px solid var(--tramonto); outline-offset: 3px; }
+
+/* ---------- Movimento ridotto ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .tab, .uscita-link, .event-link, .mini-play, [data-radio], [data-radio] .radio-vai, .booking-cta {
+    transition: none;
+  }
+  .mini-play:active, .booking-cta:active { transform: none; }
+  .tabs { scroll-behavior: auto; }
+}
 
   /* ---------- Schermo largo: foto fissa a sinistra, contenuto a destra ---------- */
   @media (min-width: 1024px) {
+    :root { --copertina: 148px; }
     .layout { display: grid; grid-template-columns: minmax(440px, 46%) 1fr; }
     .stage {
       position: sticky; top: 0; height: 100vh; max-height: none; min-height: 0;
       padding: var(--s7) var(--s7) var(--s7);
     }
-    .stage-foto img { object-position: 60% 28%; }
+    .stage-foto img { object-position: 50% 30%; }
     .lang { top: var(--s5); right: var(--s5); }
     .contenuto { min-width: 0; }
-    .tabs { padding: 0 var(--s8); gap: var(--s5); }
-    .tab { flex: 0 0 auto; padding: 0 var(--s1); }
     .blocco { padding: var(--s9) var(--s8) var(--s4); }
     .blocco + .blocco { padding-top: var(--s8); }
-    .blocco > * { max-width: 880px; }
-    footer { margin: var(--s9) var(--s8) 0; max-width: 880px; }
-    .event-card { padding: var(--s6) 0; }
-    .event-body { grid-template-columns: 136px 1fr; }
-    .event-day { font-size: 4.5rem; }
-    .uscite { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s6) var(--s5); }
-    .radio { grid-template-columns: 168px 1fr auto; padding: var(--s5); }
-    .radio-cover { width: 168px; height: 168px; }
-    .radio .label { font-size: 2rem; }
+    .blocco > * { max-width: 760px; }
+    footer { margin: var(--s9) var(--s8) 0; max-width: 760px; }
   }
   @media (min-width: 1600px) {
     .layout { grid-template-columns: 44% 1fr; }
   }
   @media (max-width: 380px) {
+    :root { --copertina: 108px; }
     .stage { padding: var(--s4) var(--s4) var(--s5); }
     .blocco { padding-left: var(--s4); padding-right: var(--s4); }
-    .radio { grid-template-columns: 88px 1fr auto; gap: var(--s4); }
-    .radio-cover { width: 88px; height: 88px; }
+    .tabs { padding-left: var(--s4); padding-right: var(--s4); }
     footer { margin-left: var(--s4); margin-right: var(--s4); }
   }
 </style>
 
-<script defer="" src="https://satoshi-analytics.vercel.app/s.js" data-website-id="7ab1e142-4b88-47cc-a352-31bf037bc0c9" data-domains="antitesi.link,www.antitesi.link"></script><script type="application/ld+json" id="eventi-ld">[
-  {
-    "@context": "https://schema.org",
-    "@type": "MusicEvent",
-    "name": "Zuma",
-    "startDate": "2026-11-17",
-    "eventStatus": "https://schema.org/EventScheduled",
-    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-    "location": {
-      "@type": "Place",
-      "name": "Zuma",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "IT",
-        "addressLocality": "Rome"
-      }
-    },
-    "performer": {
-      "@type": "MusicGroup",
-      "name": "Antitesi",
-      "url": "https://antitesi.link/"
-    },
-    "url": "https://antitesi.link/"
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "MusicEvent",
-    "name": "Zuma",
-    "startDate": "2026-11-22",
-    "eventStatus": "https://schema.org/EventScheduled",
-    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-    "location": {
-      "@type": "Place",
-      "name": "Zuma",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "IT",
-        "addressLocality": "Rome"
-      }
-    },
-    "performer": {
-      "@type": "MusicGroup",
-      "name": "Antitesi",
-      "url": "https://antitesi.link/"
-    },
-    "url": "https://antitesi.link/"
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "MusicEvent",
-    "name": "Zuma",
-    "startDate": "2026-11-23",
-    "eventStatus": "https://schema.org/EventScheduled",
-    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-    "location": {
-      "@type": "Place",
-      "name": "Zuma",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "IT",
-        "addressLocality": "Rome"
-      }
-    },
-    "performer": {
-      "@type": "MusicGroup",
-      "name": "Antitesi",
-      "url": "https://antitesi.link/"
-    },
-    "url": "https://antitesi.link/"
-  }
-]</script></head>
+<script defer="" src="https://satoshi-analytics.vercel.app/s.js" data-website-id="7ab1e142-4b88-47cc-a352-31bf037bc0c9" data-domains="antitesi.link,www.antitesi.link"></script></head>
 <body>
 
 <main class="layout">
 
   <!-- APERTURA: foto, logo, social -->
   <header class="stage">
-    <div class="stage-foto"><img src="/foto/portrait-2.jpg" alt="Antitesi dietro la console al tramonto, sul mare" width="1080" height="1440" fetchpriority="high"></div>
+    <div class="stage-foto"><img src="/foto/antitesi-seppia.jpg" alt="Antitesi seduto sul mare, foto in seppia" width="1200" height="1296" fetchpriority="high"></div>
 
     <nav class="lang" aria-label="Language">
       <button type="button" data-lang="it" class="is-active" aria-pressed="true">IT</button>
@@ -436,75 +747,28 @@
 
   <div class="contenuto">
     <nav class="tabs" aria-label="Sezioni">
-      <a class="tab is-active" href="#date" data-tab="date" data-i18n="tabDates">Date</a>
-      <a class="tab" href="#musica" data-tab="musica" data-i18n="tabMusic">Tracce</a>
+      <a class="tab is-active" href="#musica" data-tab="musica" data-i18n="tabMusic">Tracce</a>
       <a class="tab" href="#radio" data-tab="radio" data-i18n="tabRadio">Radio</a>
+      <a class="tab" href="#date" data-tab="date" data-i18n="tabDates">Date</a>
       <a class="tab" href="#contatti" data-tab="contatti" data-i18n="tabContact">Booking</a>
     </nav>
-
-    <!-- DATE -->
-    <section class="blocco" id="date" data-sezione="">
-      <h2 class="blocco-titolo" data-i18n="dates">Prossime date</h2>
-      <div class="events-list" id="events-list">
-      <article class="event-card">
-        
-        <div class="event-body">
-          <div class="event-date-block">
-            <span class="event-day">17</span>
-            <span class="event-month">NOV</span>
-          </div>
-          <div class="event-info">
-            <h3 class="event-title">Zuma</h3>
-            
-            <p class="event-subtitle">Rome</p>
-            
-          </div>
-        </div>
-      </article>
-      <article class="event-card">
-        
-        <div class="event-body">
-          <div class="event-date-block">
-            <span class="event-day">22</span>
-            <span class="event-month">NOV</span>
-          </div>
-          <div class="event-info">
-            <h3 class="event-title">Zuma</h3>
-            
-            <p class="event-subtitle">Rome</p>
-            
-          </div>
-        </div>
-      </article>
-      <article class="event-card">
-        
-        <div class="event-body">
-          <div class="event-date-block">
-            <span class="event-day">23</span>
-            <span class="event-month">NOV</span>
-          </div>
-          <div class="event-info">
-            <h3 class="event-title">Zuma</h3>
-            
-            <p class="event-subtitle">Rome</p>
-            
-          </div>
-        </div>
-      </article></div>
-    </section>
 
     <!-- MUSICA -->
     <section class="blocco" id="musica" data-sezione="">
       <h2 class="blocco-titolo" data-i18n="releases">Tracce</h2>
       <div class="uscite" id="tracks-list"><article class="uscita">
-        <div class="uscita-media"><a class="uscita-cover" href="https://open.spotify.com/track/6yTRX5ZiwBb4tArjxenYao?si=dw7QPfaLTAygzVRZWhGduw&amp;utm_source=copy-link" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/locandine/f8015123-e032-466a-9b15-c7a2bfff72ba-7t8al9.jpeg" alt="Zaya" width="600" height="600" loading="lazy"></a></div>
+        <div class="uscita-copertina"><a class="uscita-cover" href="https://open.spotify.com/track/6yTRX5ZiwBb4tArjxenYao?si=dw7QPfaLTAygzVRZWhGduw&amp;utm_source=copy-link" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/locandine/f8015123-e032-466a-9b15-c7a2bfff72ba-7t8al9.jpeg" alt="Zaya" width="600" height="600" loading="lazy"></a></div>
+        <div class="uscita-corpo">
         <h3 class="uscita-titolo">Zaya</h3>
-        <a class="uscita-link" href="https://open.spotify.com/track/6yTRX5ZiwBb4tArjxenYao?si=dw7QPfaLTAygzVRZWhGduw&amp;utm_source=copy-link" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"></path><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm31.07-46.26a8,8,0,0,1-10.81,3.33,42.79,42.79,0,0,0-40.52,0,8,8,0,0,1-7.48-14.14,59.33,59.33,0,0,1,55.48,0A8,8,0,0,1,159.07,169.74Zm32-56a8,8,0,0,1-10.83,3.29,110.62,110.62,0,0,0-104.46,0,8,8,0,0,1-7.54-14.12,126.67,126.67,0,0,1,119.54,0A8,8,0,0,1,191.06,113.76Zm-16,28a8,8,0,0,1-10.82,3.3,77.07,77.07,0,0,0-72.48,0,8,8,0,0,1-7.52-14.12,93,93,0,0,1,87.52,0A8,8,0,0,1,175.06,141.76Z"></path></svg><span>Ascolta su Spotify</span></a>
-      </article><article class="uscita">
-        <div class="uscita-media"><a class="uscita-cover" href="https://open.spotify.com/track/5XRz1r8qzohLCSNePTQZzh?si=9Fg5w21jQ3yVTx5yUukBaQ&amp;utm_source=copy-link" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/locandine/Simple_Modern_Photography_Missed_Music_Album_Cover-t1nf6v" alt="Stranger" width="600" height="600" loading="lazy"></a></div>
+        <p class="uscita-artista">Antitesi, 2026</p>
+        <a class="uscita-link" href="https://open.spotify.com/track/6yTRX5ZiwBb4tArjxenYao?si=dw7QPfaLTAygzVRZWhGduw&amp;utm_source=copy-link" target="_blank" rel="noopener" aria-label="Ascolta su Spotify: Zaya"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"></path><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm31.07-46.26a8,8,0,0,1-10.81,3.33,42.79,42.79,0,0,0-40.52,0,8,8,0,0,1-7.48-14.14,59.33,59.33,0,0,1,55.48,0A8,8,0,0,1,159.07,169.74Zm32-56a8,8,0,0,1-10.83,3.29,110.62,110.62,0,0,0-104.46,0,8,8,0,0,1-7.54-14.12,126.67,126.67,0,0,1,119.54,0A8,8,0,0,1,191.06,113.76Zm-16,28a8,8,0,0,1-10.82,3.3,77.07,77.07,0,0,0-72.48,0,8,8,0,0,1-7.52-14.12,93,93,0,0,1,87.52,0A8,8,0,0,1,175.06,141.76Z"></path></svg><span>Ascolta</span></a>
+      </div></article><article class="uscita">
+        <div class="uscita-copertina"><a class="uscita-cover" href="https://open.spotify.com/track/5XRz1r8qzohLCSNePTQZzh?si=9Fg5w21jQ3yVTx5yUukBaQ&amp;utm_source=copy-link" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/locandine/Simple_Modern_Photography_Missed_Music_Album_Cover-t1nf6v" alt="Stranger" width="600" height="600" loading="lazy"></a></div>
+        <div class="uscita-corpo">
         <h3 class="uscita-titolo">Stranger</h3>
-        <a class="uscita-link" href="https://open.spotify.com/track/5XRz1r8qzohLCSNePTQZzh?si=9Fg5w21jQ3yVTx5yUukBaQ&amp;utm_source=copy-link" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"></path><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm31.07-46.26a8,8,0,0,1-10.81,3.33,42.79,42.79,0,0,0-40.52,0,8,8,0,0,1-7.48-14.14,59.33,59.33,0,0,1,55.48,0A8,8,0,0,1,159.07,169.74Zm32-56a8,8,0,0,1-10.83,3.29,110.62,110.62,0,0,0-104.46,0,8,8,0,0,1-7.54-14.12,126.67,126.67,0,0,1,119.54,0A8,8,0,0,1,191.06,113.76Zm-16,28a8,8,0,0,1-10.82,3.3,77.07,77.07,0,0,0-72.48,0,8,8,0,0,1-7.52-14.12,93,93,0,0,1,87.52,0A8,8,0,0,1,175.06,141.76Z"></path></svg><span>Ascolta su Spotify</span></a>
-      </article></div>
+        <p class="uscita-artista">Antitesi, 2024</p>
+        <a class="uscita-link" href="https://open.spotify.com/track/5XRz1r8qzohLCSNePTQZzh?si=9Fg5w21jQ3yVTx5yUukBaQ&amp;utm_source=copy-link" target="_blank" rel="noopener" aria-label="Ascolta su Spotify: Stranger"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"></path><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm31.07-46.26a8,8,0,0,1-10.81,3.33,42.79,42.79,0,0,0-40.52,0,8,8,0,0,1-7.48-14.14,59.33,59.33,0,0,1,55.48,0A8,8,0,0,1,159.07,169.74Zm32-56a8,8,0,0,1-10.83,3.29,110.62,110.62,0,0,0-104.46,0,8,8,0,0,1-7.54-14.12,126.67,126.67,0,0,1,119.54,0A8,8,0,0,1,191.06,113.76Zm-16,28a8,8,0,0,1-10.82,3.3,77.07,77.07,0,0,0-72.48,0,8,8,0,0,1-7.52-14.12,93,93,0,0,1,87.52,0A8,8,0,0,1,175.06,141.76Z"></path></svg><span>Ascolta</span></a>
+      </div></article></div>
     </section>
 
     <!-- RADIO -->
@@ -512,19 +776,129 @@
       <h2 class="blocco-titolo">Radio</h2>
       <a class="radio" href="https://soundcloud.com/filippo-nocchia-974873340/sets/radio-antitesi-1" target="_blank" rel="noopener" data-radio="playlist">
         <span class="radio-cover"><img src="/foto/radio-antitesi.jpg" alt="" width="500" height="500" loading="lazy"></span>
-        <span class="label">Radio Antitesi</span>
+        <span><span class="label">Radio Antitesi</span><span class="radio-dove">SoundCloud</span></span>
         <span class="radio-vai" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"></path></svg></span>
       </a>
+    </section>
+
+    <!-- DATE -->
+    <section class="blocco" id="date" data-sezione="">
+      <h2 class="blocco-titolo" data-i18n="dates">Date passate</h2>
+      <div class="events-list events-list--passate" id="events-list">
+      <article class="event-card">
+        
+        <div class="event-body">
+          <div class="event-date-block">
+            <span class="event-month">NOV</span>
+            <span class="event-day">23</span>
+            <span class="event-year">2026</span>
+          </div>
+          <div class="event-info">
+            <h3 class="event-title">Zuma</h3>
+            
+            <p class="event-subtitle">Rome</p>
+            
+          </div>
+        </div>
+        
+      </article>
+      <article class="event-card">
+        
+        <div class="event-body">
+          <div class="event-date-block">
+            <span class="event-month">NOV</span>
+            <span class="event-day">22</span>
+            <span class="event-year">2026</span>
+          </div>
+          <div class="event-info">
+            <h3 class="event-title">Zuma</h3>
+            
+            <p class="event-subtitle">Rome</p>
+            
+          </div>
+        </div>
+        
+      </article>
+      <article class="event-card">
+        
+        <div class="event-body">
+          <div class="event-date-block">
+            <span class="event-month">OTT</span>
+            <span class="event-day">31</span>
+            <span class="event-year">2026</span>
+          </div>
+          <div class="event-info">
+            <h3 class="event-title">Singita</h3>
+            
+            <p class="event-subtitle">Piazza del Popolo (GR)</p>
+            
+          </div>
+        </div>
+        
+      </article>
+      <article class="event-card">
+        
+        <div class="event-body">
+          <div class="event-date-block">
+            <span class="event-month">OTT</span>
+            <span class="event-day">31</span>
+            <span class="event-year">2026</span>
+          </div>
+          <div class="event-info">
+            <h3 class="event-title">Art Cafè</h3>
+            
+            <p class="event-subtitle">Rome</p>
+            
+          </div>
+        </div>
+        
+      </article>
+      <article class="event-card">
+        
+        <div class="event-body">
+          <div class="event-date-block">
+            <span class="event-month">OTT</span>
+            <span class="event-day">19</span>
+            <span class="event-year">2026</span>
+          </div>
+          <div class="event-info">
+            <h3 class="event-title">Zuma</h3>
+            
+            <p class="event-subtitle">Rome</p>
+            
+          </div>
+        </div>
+        
+      </article>
+      <article class="event-card">
+        
+        <div class="event-body">
+          <div class="event-date-block">
+            <span class="event-month">OTT</span>
+            <span class="event-day">11</span>
+            <span class="event-year">2026</span>
+          </div>
+          <div class="event-info">
+            <h3 class="event-title">Zuma</h3>
+            
+            <p class="event-subtitle">Rome</p>
+            
+          </div>
+        </div>
+        
+      </article></div>
     </section>
 
     <!-- CONTATTI -->
     <section class="blocco" id="contatti" data-sezione="">
       <h2 class="blocco-titolo" data-i18n="booking">Booking</h2>
+      <div class="booking">
       <p class="bio" id="bio" hidden=""></p>
       <a class="booking-cta" href="mailto:contactantitesi@gmail.com?subject=Booking%20Antitesi" data-i18n="bookingCta">Scrivi ad Antitesi</a>
       <p class="booking-email">
         <a href="mailto:contactantitesi@gmail.com">contactantitesi@gmail.com</a>
       </p>
+      </div>
     </section>
 
     <footer>
@@ -546,6 +920,7 @@
       tabContact: "Booking",
       listen: "Ascolta",
       dates: "Prossime date",
+      pastDates: "Date passate",
       releases: "Tracce",
       booking: "Booking",
       emptyDatesTitle: "Nessuna data in programma",
@@ -554,6 +929,7 @@
       comingSoonDate: "Out now · 8 maggio 2026",
       comingSoonBody: "Disponibile su tutte<br>le piattaforme",
       listenCta: "Ascolta su Spotify",
+      listenShort: "Ascolta",
       featuredTag: "Out now",
       bookingCta: "Scrivi ad Antitesi",
       posterAlt: "Locandina",
@@ -569,6 +945,7 @@
       tabContact: "Booking",
       listen: "Listen",
       dates: "Upcoming dates",
+      pastDates: "Past dates",
       releases: "Tracks",
       booking: "Booking",
       emptyDatesTitle: "No upcoming dates",
@@ -577,6 +954,7 @@
       comingSoonDate: "Out now · May 8, 2026",
       comingSoonBody: "Available on<br>all streaming platforms",
       listenCta: "Listen on Spotify",
+      listenShort: "Listen",
       featuredTag: "Out now",
       bookingCta: "Get in touch",
       posterAlt: "Poster",
@@ -762,13 +1140,28 @@
         .filter(e => new Date(e.endDate || e.date) >= today)
         .sort((a, b) => new Date(a.date) - new Date(b.date));
 
+      const titolo = document.querySelector('#date .blocco-titolo');
+
       if (upcoming.length === 0) {
-        list.innerHTML = emptyState;
+        // Nessuna serata in arrivo: si mostrano le ultime fatte, dalla piu'
+        // recente, come prova che suona davvero. Non vanno nei dati
+        // strutturati: per i motori un evento passato non e' un evento.
+        const passate = (events || [])
+          .filter(e => e && e.date)
+          .filter(e => new Date(e.endDate || e.date) < today)
+          .sort((a, b) => new Date(b.date) - new Date(a.date))
+          .slice(0, 6);
         datiStrutturatiEventi([]);
+        if (!passate.length) { list.innerHTML = emptyState; return; }
+        list.classList.add('events-list--passate');
+        if (titolo) titolo.textContent = t.pastDates;
+        list.innerHTML = passate.map(e => renderEventCard(e, true)).join('');
         return;
       }
 
-      list.innerHTML = upcoming.map(renderEventCard).join('');
+      list.classList.remove('events-list--passate');
+      if (titolo) titolo.textContent = t.dates;
+      list.innerHTML = upcoming.map(e => renderEventCard(e, false)).join('');
       datiStrutturatiEventi(upcoming);
     } catch (err) {
       list.innerHTML = emptyState;
@@ -782,6 +1175,7 @@
     const d = new Date(e.date);
     const day = isNaN(d) ? '' : d.getDate();
     const month = isNaN(d) ? '' : t.months[d.getMonth()];
+    const year = isNaN(d) ? '' : d.getFullYear();
 
     const d2 = e.endDate ? new Date(e.endDate) : null;
     if (d2 && !isNaN(d2)) {
@@ -789,21 +1183,23 @@
       const month2 = t.months[d2.getMonth()];
       const sameMonth = d.getMonth() === d2.getMonth() && d.getFullYear() === d2.getFullYear();
       const body = sameMonth
-        ? `<span class="event-day-range">${day}–${day2}</span>
-           <span class="event-month">${escapeHtml(month)}</span>`
+        ? `<span class="event-month">${escapeHtml(month)}</span>
+           <span class="event-day-range">${day}–${day2}</span>
+           <span class="event-year">${year}</span>`
         : `<span class="event-day-range">${day} ${escapeHtml(month)}</span>
-           <span class="event-range-sep">→</span>
+           <span class="event-range-sep">–</span>
            <span class="event-day-range">${day2} ${escapeHtml(month2)}</span>`;
       return `<div class="event-date-block event-date-block--range">${body}</div>`;
     }
 
     return `<div class="event-date-block">
-            <span class="event-day">${day}</span>
             <span class="event-month">${escapeHtml(month)}</span>
+            <span class="event-day">${day}</span>
+            <span class="event-year">${year}</span>
           </div>`;
   }
 
-  function renderEventCard(e) {
+  function renderEventCard(e, passata) {
     const t = I18N[currentLang];
 
     const title = e.title || e.venue || '';
@@ -811,8 +1207,8 @@
     const cityLine = e.city || '';
 
     const links = [];
-    if (e.ig_link) links.push(`<a class="event-link" href="${escapeHtml(e.ig_link)}" target="_blank" rel="noopener">Instagram ↗</a>`);
-    if (e.tiktok_link) links.push(`<a class="event-link" href="${escapeHtml(e.tiktok_link)}" target="_blank" rel="noopener">TikTok ↗</a>`);
+    if (!passata && e.ig_link) links.push(`<a class="event-link" href="${escapeHtml(e.ig_link)}" target="_blank" rel="noopener">Instagram ↗</a>`);
+    if (!passata && e.tiktok_link) links.push(`<a class="event-link" href="${escapeHtml(e.tiktok_link)}" target="_blank" rel="noopener">TikTok ↗</a>`);
 
     return `
       <article class="event-card">
@@ -828,6 +1224,7 @@
             ${cityLine ? `<p class="event-subtitle">${escapeHtml(cityLine)}</p>` : ''}
             ${links.length ? `<div class="event-links">${links.join('')}</div>` : ''}
           </div>
+        </div>
         </div>
       </article>`;
   }
@@ -1014,14 +1411,9 @@
     const t = I18N[currentLang];
     const tracks = TRACKS.slice().sort(trackSort);
 
-    // La scheda in evidenza sotto i social non segue piu' l'ultima traccia:
-    // adesso punta fissa a Radio Antitesi, ed e' scritta nel markup. Il codice
-    // che la riscriveva faceva sparire qualunque modifica al caricamento.
-
-    // Ogni traccia e' una scheda compatta, identica per dimensioni a Radio
-    // Antitesi (stesse classi). La scheda intera e' un link a Spotify tramite
-    // un velo trasparente; il tasto play sta sopra al velo.
+    // Ogni traccia: copertina che sporge sulla scheda, titolo, anno, Ascolta.
     list.innerHTML = tracks.map((tr) => {
+      const anno = tr.date ? String(tr.date).slice(0, 4) : '';
       const cover = tr.cover
         ? `<img src="${escapeHtml(tr.cover)}" alt="${escapeHtml(tr.title)}" width="600" height="600" loading="lazy">`
         : '';
@@ -1034,45 +1426,21 @@
           <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" class="icon-pause"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg>
         </button>` : '';
       const ascolta = tr.link
-        ? `<a class="uscita-link" href="${escapeHtml(tr.link)}" target="_blank" rel="noopener">${SPOTIFY_ICON}<span>${escapeHtml(t.listenCta)}</span></a>`
+        ? `<a class="uscita-link" href="${escapeHtml(tr.link)}" target="_blank" rel="noopener" aria-label="${escapeHtml(t.listenCta)}: ${escapeHtml(tr.title)}">${SPOTIFY_ICON}<span>${escapeHtml(t.listenShort)}</span></a>`
         : '';
       return `<article class="uscita">
-        <div class="uscita-media">${copertina}${play}</div>
+        <div class="uscita-copertina">${copertina}${play}</div>
+        <div class="uscita-corpo">
         <h3 class="uscita-titolo">${escapeHtml(tr.title)}</h3>
+        <p class="uscita-artista">Antitesi${anno ? ', ' + anno : ''}</p>
         ${ascolta}
       </article>`;
     }).join('');
 
     list.querySelectorAll('.mini-play').forEach(initMiniPlay);
   }
-  // ===== LUCE CHE SI SCALDA SCORRENDO + VOCE ATTIVA DEL MENU =====
-  // Un solo movimento che parte da solo: il tramonto sulla foto si accende
-  // man mano che si scende. Con "riduci movimento" resta fermo.
+  // ===== VOCE ATTIVA DEL MENU =====
   (function () {
-    const stage = document.querySelector('.stage');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const largo = window.matchMedia('(min-width: 1024px)');
-    let attesa = false;
-    function luce() {
-      attesa = false;
-      const radice = document.documentElement;
-      let t = 0;
-      if (largo.matches) {
-        const max = radice.scrollHeight - window.innerHeight;
-        t = max > 0 ? window.scrollY / max : 0;
-      } else if (stage) {
-        t = window.scrollY / Math.max(1, stage.offsetHeight * 0.6);
-      }
-      radice.style.setProperty('--luce', Math.max(0, Math.min(1, t)).toFixed(3));
-    }
-    if (!reduce.matches) {
-      window.addEventListener('scroll', () => {
-        if (!attesa) { attesa = true; requestAnimationFrame(luce); }
-      }, { passive: true });
-      window.addEventListener('resize', luce);
-      luce();
-    }
-
     const voci = Array.from(document.querySelectorAll('.tab'));
     const sezioni = Array.from(document.querySelectorAll('[data-sezione]'));
     let ultima = '';
