@@ -20,7 +20,7 @@ function unisci(precedente, arrivato) {
 }
 
 // I testi del sito che si possono cambiare dal pannello, per lingua.
-const CHIAVI_TESTI = ['listen', 'dates', 'releases', 'booking', 'bookingCta',
+const CHIAVI_TESTI = ['listen', 'dates', 'releases', 'latestRelease', 'pastDates', 'booking', 'bookingCta',
   'emptyDatesTitle', 'emptyDatesBody', 'title', 'description'];
 
 // Whitelisted shape so the panel can only set known fields.

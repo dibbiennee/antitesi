@@ -2,267 +2,320 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0d0b09">
-<title>Pannello · ANTITESI</title>
+<meta name="theme-color" content="#140E0C">
+<title>Pannello di Antitesi</title>
 <link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- un link per famiglia: chiedendone due in un indirizzo solo,
      Fontshare ne restituisce una e non segnala niente -->
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&amp;display=swap" rel="stylesheet">
-<!-- JetBrains Mono non e' ospitato da Fontshare: va preso da Google Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
+  /* Pannello di Antitesi: vetro sopra la foto del sito.
+     Palette e font sono quelli del sito; il vetro sta solo sugli elementi
+     che galleggiano (testata, menu, Salva, finestre). Le schede hanno un
+     riempimento traslucido senza blur, perche' sotto c'e' gia' la foto
+     sfocata e cento blur uno sopra l'altro rallentano i telefoni. */
   :root {
-    --accent: #e8a03f; --accent-d: #c98a36; --on-accent: #241d12;
-    --bg: #0d0b09; --bg2: #15110d;
-    --surface: rgba(255,255,255,0.035); --surface-2: rgba(255,255,255,0.06); --surface-3: rgba(255,255,255,0.09);
-    --border: rgba(255,255,255,0.10); --border-2: rgba(255,255,255,0.16);
-    --text: #f3efe7; --muted: #8a8378; --faint: #5f5a51;
-    --success: #3f9d6a; --danger: #d2563f;
-    --r: 14px; --r-sm: 10px;
+    --notte: #140E0C; --sabbia: #EFE6D8; --sabbia-2: #B8AB9C; --sabbia-3: #8F8478;
+    --ambra: #E0A862; --ambra-scura: #C98F4C; --su-ambra: #1E1408;
+    --verde: #5FB98A; --rosso: #E0705A;
+    --vetro: rgba(38, 29, 25, .55);
+    --vetro-forte: rgba(30, 22, 19, .72);
+    --scheda: rgba(255, 244, 232, .06);
+    --scheda-2: rgba(255, 244, 232, .10);
+    --filo: rgba(255, 244, 232, .12);
+    --filo-forte: rgba(255, 244, 232, .20);
+    --luce: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -1px 0 rgba(0, 0, 0, .18);
+    --ombra: 0 12px 32px rgba(0, 0, 0, .35);
+    --r: 20px; --r-sm: 12px;
     --font: 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
     --display: 'Clash Display', var(--font);
-    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --veloce: 160ms cubic-bezier(.2, .7, .2, 1);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; }
+  html { scroll-padding-top: 200px; scroll-padding-bottom: 110px; }
   body {
-    background: radial-gradient(120% 60% at 50% -10%, #1c160f 0%, var(--bg) 60%);
-    color: var(--text); font-family: var(--font); min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
+    background: var(--notte); color: var(--sabbia); font-family: var(--font);
+    min-height: 100vh; min-height: 100svh; -webkit-font-smoothing: antialiased;
   }
-  .app { max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+  body::before {
+    content: ""; position: fixed; inset: -60px; z-index: -1;
+    background: url('/foto/antitesi-seppia.jpg') center 30% / cover;
+    filter: blur(36px) brightness(.42) saturate(1.15);
+  }
+  .vetro {
+    background: var(--vetro);
+    -webkit-backdrop-filter: blur(28px) saturate(170%); backdrop-filter: blur(28px) saturate(170%);
+    border: 1px solid var(--filo); box-shadow: var(--luce), var(--ombra);
+  }
+  :focus-visible { outline: 2px solid var(--ambra); outline-offset: 2px; }
+  .app { max-width: 520px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
 
-  /* ===== HEADER ===== */
+  /* ===== TESTATA ===== */
   header.top {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(13,11,9,0.86); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border); padding: 14px 18px 0;
+    margin: 0 12px; margin-top: calc(10px + env(safe-area-inset-top));
+    padding: 12px 12px 10px; border-radius: 24px;
   }
-  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .wordmark { font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: 0.08em; }
-  .top-right { display: flex; align-items: center; gap: 14px; }
-  .status { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10px;
-            letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-  .status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
-  .status.ready .dot { background: var(--success); box-shadow: 0 0 8px var(--success); }
-  .status.error .dot { background: var(--danger); }
-  .status.loading .dot { background: var(--accent); animation: pulse 1s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
-  .seesite { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--accent);
-             text-decoration: none; white-space: nowrap; }
+  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px; }
+  .wordmark { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: .04em; margin: 0; line-height: 1.2; }
+  .top-right { display: flex; align-items: center; gap: 8px; }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--sabbia-2); }
+  .status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sabbia-3); }
+  .status.ready .dot { background: var(--verde); box-shadow: 0 0 10px var(--verde); }
+  .status.error .dot { background: var(--rosso); }
+  .status.loading .dot { background: var(--ambra); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+  .seesite {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
+    border-radius: 999px; background: var(--scheda-2); border: 1px solid var(--filo);
+    color: var(--sabbia); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap;
+  }
+  .seesite svg { width: 16px; height: 16px; }
 
-  /* tabs */
-  .tabs { display: flex; gap: 4px; overflow-x: auto; margin-top: 12px; scrollbar-width: none; }
+  /* menu a pillole */
+  .tabs {
+    display: flex; gap: 4px; overflow-x: auto; margin-top: 10px; padding: 4px;
+    border-radius: 999px; background: rgba(0, 0, 0, .25); scrollbar-width: none;
+  }
   .tabs::-webkit-scrollbar { display: none; }
-  .tab { flex: 0 0 auto; padding: 10px 12px 12px; background: none; border: none; cursor: pointer;
-         font-family: var(--font); font-size: 14px; font-weight: 500; color: var(--muted);
-         border-bottom: 2px solid transparent; position: relative; }
-  .tab.active { color: var(--text); border-bottom-color: var(--accent); }
-  .tab .pip { position: absolute; top: 6px; right: 4px; width: 6px; height: 6px; border-radius: 50%;
-              background: var(--accent); display: none; }
+  .tabs.segue-dx { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+  .tabs.segue-sx { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px); mask-image: linear-gradient(90deg, transparent, #000 40px); }
+  .tabs.segue-sx.segue-dx { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+  .tab {
+    flex: 0 0 auto; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px;
+    background: none; color: var(--sabbia-2); font: 500 15px/1 var(--font); cursor: pointer;
+    position: relative; transition: background var(--veloce), color var(--veloce);
+  }
+  .tab.active { color: var(--ambra); background: rgba(224, 168, 98, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10); }
+  .tab .pip { position: absolute; top: 8px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--ambra); display: none; }
   .tab.dirty .pip { display: block; }
 
-  /* dirty banner */
-  .dirty-banner { display: none; align-items: center; gap: 8px; padding: 9px 18px;
-    background: rgba(232,160,63,0.10); border-bottom: 1px solid rgba(232,160,63,0.25);
-    color: var(--accent); font-size: 12.5px; }
+  /* avviso modifiche */
+  .dirty-banner {
+    display: none; align-items: center; gap: 8px; margin: 10px 12px 0; padding: 10px 16px;
+    border-radius: 999px; background: rgba(224, 168, 98, .12); border: 1px solid rgba(224, 168, 98, .30);
+    color: var(--ambra); font-size: 14px; font-weight: 500;
+  }
   .dirty-banner.show { display: flex; }
-  .dirty-banner .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
+  .dirty-banner .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ambra); flex: 0 0 auto; }
 
-  /* ===== CONTENT ===== */
-  main { flex: 1; padding: 16px 16px 130px; }
+  /* ===== CONTENUTO ===== */
+  main { flex: 1; padding: 20px 12px 140px; }
   .panel { display: none; }
   .panel.active { display: block; }
-  .sec-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
-               color: var(--faint); margin: 4px 2px 12px; }
-  .hint { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: 4px 2px 14px; }
+  .sec-label { font-size: 17px; font-weight: 700; color: var(--sabbia); margin: 4px 6px 12px; }
+  .sec-label:empty { display: none; }
+  .hint { font-size: 14px; color: var(--sabbia-2); line-height: 1.5; margin: -4px 6px 16px; }
 
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
-          margin-bottom: 12px; overflow: hidden; }
-  .card-open { padding: 14px; }
+  .card {
+    background: var(--scheda); border: 1px solid var(--filo); border-radius: var(--r);
+    box-shadow: var(--luce); margin-bottom: 12px; overflow: hidden;
+  }
+  .card-open { padding: 16px; }
 
-  /* collapsed row */
-  .card-collapsed { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; }
-  .card-collapsed:hover { background: var(--surface-2); }
-  .card-collapsed .chev { margin-left: auto; color: var(--muted); transition: transform .2s; }
+  .card-collapsed { display: flex; align-items: center; gap: 14px; padding: 12px 14px; cursor: pointer; min-height: 72px; }
+  .card-collapsed:hover { background: var(--scheda); }
+  .chev { margin-left: auto; color: var(--sabbia-2); display: flex; }
+  .chev svg { width: 20px; height: 20px; }
 
-  .datebox { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 10px; display: flex; flex-direction: column;
-             align-items: center; justify-content: center; background: rgba(232,160,63,0.12);
-             border: 1px solid rgba(232,160,63,0.3); }
-  .datebox .d { font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1; color: var(--accent); }
-  .datebox .m { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.1em; color: var(--accent-d); text-transform: uppercase; margin-top: 2px; }
-  .datebox.range .d { font-size: 12px; }
+  .datebox {
+    flex: 0 0 auto; width: 52px; height: 52px; border-radius: 14px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; background: rgba(224, 168, 98, .12);
+    border: 1px solid rgba(224, 168, 98, .32);
+  }
+  .datebox .d { font-family: var(--display); font-weight: 700; font-size: 21px; line-height: 1; color: var(--ambra); }
+  .datebox .m { font-size: 12px; font-weight: 700; color: var(--sabbia-2); text-transform: uppercase; margin-top: 3px; }
+  .datebox.range .d { font-size: 14px; }
 
   .row-title { min-width: 0; }
-  .row-title .t { font-family: var(--display); font-weight: 600; font-size: 16px; color: var(--text);
-                  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .row-title .s { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-title .t { font-size: 17px; font-weight: 700; color: var(--sabbia); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-title .s { font-size: 14px; color: var(--sabbia-2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .in-evidenza { display: inline-block; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--ambra); }
 
-  /* open card header */
-  .open-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .open-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
   .open-head .row-title { flex: 1; }
-  .del-link { background: none; border: none; color: var(--danger); font-size: 12.5px; cursor: pointer;
-              font-family: var(--font); padding: 2px 0; white-space: nowrap; }
+  .del-link {
+    min-height: 44px; padding: 0 14px; border-radius: 999px; background: rgba(224, 112, 90, .10);
+    border: 1px solid rgba(224, 112, 90, .35); color: var(--rosso); font: 500 14px var(--font); cursor: pointer; white-space: nowrap;
+  }
 
-  label { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
-          text-transform: uppercase; color: var(--muted); margin: 12px 0 6px; }
-  input[type=text], input[type=date], input[type=email], input[type=url], input[type=number] {
-    width: 100%; height: 44px; padding: 0 13px; background: var(--bg2); border: 1.5px solid var(--border);
-    border-radius: var(--r-sm); color: var(--text); font-size: 15px; font-family: inherit; }
+  label { display: block; font-size: 14px; font-weight: 500; color: var(--sabbia-2); margin: 16px 2px 6px; }
+  input[type=text], input[type=date], input[type=email], input[type=url], input[type=number], input[type=password] {
+    width: 100%; height: 48px; padding: 0 14px; background: rgba(0, 0, 0, .28); border: 1px solid var(--filo);
+    border-radius: var(--r-sm); color: var(--sabbia); font-size: 16px; font-family: inherit;
+    transition: border-color var(--veloce), box-shadow var(--veloce);
+  }
+  input[type=date] { -webkit-appearance: none; appearance: none; text-align: left; }
+  input[type=date]::-webkit-date-and-time-value { text-align: left; }
   textarea {
-    width: 100%; min-height: 104px; padding: 11px 13px; background: var(--bg2);
-    border: 1.5px solid var(--border); border-radius: var(--r-sm); color: var(--text);
-    font-size: 15px; font-family: inherit; line-height: 1.5; resize: vertical; }
-  input::placeholder, textarea::placeholder { color: var(--faint); }
-  input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232,160,63,0.12); }
-  .aiuto { margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: var(--faint); }
-  input[type=date] { font-family: var(--mono); font-size: 13px; }
+    width: 100%; min-height: 112px; padding: 12px 14px; background: rgba(0, 0, 0, .28);
+    border: 1px solid var(--filo); border-radius: var(--r-sm); color: var(--sabbia);
+    font-size: 16px; font-family: inherit; line-height: 1.5; resize: vertical;
+  }
+  input::placeholder, textarea::placeholder { color: var(--sabbia-3); }
+  input:focus, textarea:focus { outline: none; border-color: var(--ambra); box-shadow: 0 0 0 4px rgba(224, 168, 98, .16); }
+  .aiuto { margin: 8px 2px 0; font-size: 13px; line-height: 1.45; color: var(--sabbia-2); }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .spunta { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 0; font-size: 16px; color: var(--sabbia); cursor: pointer; }
+  .spunta input { width: 22px; height: 22px; accent-color: var(--ambra); margin: 0; }
 
-  .toggle-row { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 4px; }
-  .toggle-row span { font-size: 14.5px; font-weight: 500; }
-  .toggle { width: 46px; height: 26px; border-radius: 999px; background: var(--surface-3); border: 1px solid var(--border-2);
-            position: relative; cursor: pointer; flex: 0 0 auto; transition: background .2s; }
-  .toggle .knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%;
-                  background: #cfc8bc; transition: transform .2s, background .2s; }
-  .toggle.on { background: var(--accent); border-color: var(--accent); }
-  .toggle.on .knob { transform: translateX(20px); background: var(--on-accent); }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 12px 2px 0; }
+  .toggle-row span { font-size: 16px; font-weight: 500; }
+  .toggle {
+    width: 52px; height: 32px; border-radius: 999px; background: rgba(255, 255, 255, .14); border: 1px solid var(--filo);
+    position: relative; cursor: pointer; flex: 0 0 auto; transition: background var(--veloce);
+  }
+  .toggle .knob {
+    position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--sabbia); box-shadow: 0 2px 6px rgba(0, 0, 0, .35); transition: transform var(--veloce);
+  }
+  .toggle.on { background: var(--ambra); border-color: var(--ambra); }
+  .toggle.on .knob { transform: translateX(20px); }
 
-  /* upload slot */
-  .upl { display: flex; align-items: center; gap: 13px; margin-top: 6px; }
-  .upl .thumb { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; flex: 0 0 auto;
-                background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center;
-                justify-content: center; font-family: var(--mono); font-size: 9px; color: var(--faint); }
-  .upl.circle .thumb { border-radius: 50%; }
+  /* caricamento immagini */
+  .upl { display: flex; align-items: center; gap: 14px; margin-top: 6px; padding: 10px; border-radius: 16px; background: rgba(0, 0, 0, .20); border: 1px solid var(--filo); }
+  .upl .thumb {
+    width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex: 0 0 auto; overflow: hidden;
+    background: var(--scheda-2); display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: var(--sabbia-2);
+  }
   .upl-info { min-width: 0; flex: 1; }
-  .upl-name { font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .upl-actions { display: flex; gap: 14px; margin-top: 5px; }
-  .upl-actions button, .filebtn { background: none; border: none; color: var(--accent); font-size: 12.5px;
-              cursor: pointer; font-family: var(--font); padding: 0; position: relative; overflow: hidden; }
-  .upl-actions .rm { color: var(--muted); }
+  .upl-name { font-size: 15px; color: var(--sabbia); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .upl-actions { display: flex; gap: 8px; margin-top: 8px; }
+  .upl-actions button, .filebtn {
+    min-height: 44px; padding: 0 14px; border-radius: 999px; background: rgba(224, 168, 98, .14);
+    border: 1px solid rgba(224, 168, 98, .35); color: var(--ambra); font: 500 14px var(--font);
+    cursor: pointer; position: relative; overflow: hidden;
+  }
+  .upl-actions .rm { background: var(--scheda-2); border-color: var(--filo); color: var(--sabbia-2); }
   .filebtn input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 100px; }
-  .progress { height: 4px; border-radius: 99px; background: var(--surface-3); margin-top: 8px; overflow: hidden; }
-  .progress i { display: block; height: 100%; background: var(--accent); width: 40%; animation: prog 1.1s ease-in-out infinite; }
-  @keyframes prog { 0%{margin-left:-40%} 100%{margin-left:100%} }
+  .progress { height: 4px; border-radius: 99px; background: var(--scheda-2); margin-top: 10px; overflow: hidden; }
+  .progress i { display: block; height: 100%; background: var(--ambra); width: 40%; animation: prog 1.1s ease-in-out infinite; }
+  @keyframes prog { 0% { margin-left: -40% } 100% { margin-left: 100% } }
 
-  /* add button */
-  .add-btn { width: 100%; height: 50px; background: none; border: 1.5px dashed var(--border-2); border-radius: var(--r);
-             color: var(--accent); font-size: 14px; font-family: inherit; cursor: pointer; margin-top: 4px; }
-  .add-btn:hover { background: var(--surface); }
+  .add-btn {
+    width: 100%; min-height: 54px; background: var(--scheda); border: 1px dashed var(--filo-forte); border-radius: var(--r);
+    color: var(--ambra); font: 700 16px var(--font); cursor: pointer; margin-top: 4px;
+  }
+  .add-btn:hover { background: var(--scheda-2); }
 
-  /* empty state */
-  .empty { text-align: center; padding: 40px 20px; border: 1.5px dashed var(--border); border-radius: var(--r); }
-  .empty .plus { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--border-2); color: var(--muted);
-                 display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 14px; }
-  .empty h4 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
-  .empty p { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+  .empty { text-align: center; padding: 40px 20px; border: 1px dashed var(--filo-forte); border-radius: var(--r); background: var(--scheda); }
+  .empty h4 { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
+  .empty p { margin: 0; font-size: 15px; color: var(--sabbia-2); }
 
-  /* preview button row */
-  .btn-amber { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px;
-    padding: 0 18px; background: var(--accent); color: var(--on-accent); border: none; border-radius: 11px;
-    font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
-  .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px;
-    padding: 0 16px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border-2);
-    border-radius: 11px; font-family: inherit; font-size: 14px; cursor: pointer; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px;
+    padding: 0 16px; background: var(--scheda-2); color: var(--sabbia); border: 1px solid var(--filo);
+    border-radius: 999px; font: 500 15px var(--font); cursor: pointer;
+  }
+  .btn-ghost svg { width: 16px; height: 16px; }
 
-  /* booking preview */
-  .bk-preview { margin-top: 16px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); text-align: center; }
-  .bk-preview .lab { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 12px; }
-  .bk-cta { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px;
-            background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 14px; }
+  /* anteprima della scheda booking: uguale al sito */
+  .bk-preview { margin-top: 18px; padding: 16px; background: rgba(0, 0, 0, .22); border: 1px solid var(--filo); border-radius: 16px; }
+  .bk-preview .lab { font-size: 13px; font-weight: 500; color: var(--sabbia-2); margin-bottom: 12px; }
+  .bk-email { margin: 0 0 14px; font-size: 15px; color: var(--sabbia); overflow-wrap: anywhere; }
+  .bk-email span { color: var(--sabbia-2); text-transform: uppercase; font-weight: 500; margin-right: 4px; }
+  .bk-cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--ambra); color: var(--su-ambra); font-weight: 700; font-size: 15px; }
 
-  /* guide */
-  .guide h4 { font-size: 14px; margin: 22px 0 8px; color: var(--accent); }
-  .guide p { font-size: 14px; line-height: 1.55; color: var(--text); margin: 0 0 12px; }
+  /* guida */
+  .guide h4 { font-size: 16px; margin: 22px 0 8px; color: var(--ambra); }
+  .guide h4:first-of-type { margin-top: 14px; }
+  .guide p { font-size: 15px; line-height: 1.55; color: var(--sabbia); margin: 0 0 12px; }
   .guide ol { margin: 0 0 12px; padding-left: 20px; }
-  .guide li { font-size: 14px; line-height: 1.5; margin-bottom: 6px; }
-  .guide strong { color: #fff; } .guide em { color: var(--accent-d); font-style: normal; }
+  .guide li { font-size: 15px; line-height: 1.55; margin-bottom: 6px; }
+  .guide strong { color: #fff; } .guide em { color: var(--ambra); font-style: normal; }
 
-  /* ===== SAVE BAR ===== */
-  .savebar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 15;
-    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
-    background: linear-gradient(180deg, transparent, var(--bg) 36%); }
-  .savebar-inner { max-width: 480px; margin: 0 auto; }
-  .save-btn { width: 100%; height: 50px; border: none; border-radius: 13px; font-family: inherit; font-size: 15px;
-    font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px;
-    background: var(--accent); color: var(--on-accent); transition: background .2s, opacity .2s; }
-  .save-btn .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--on-accent); opacity: .55; }
-  .save-btn:disabled { background: var(--surface-3); color: var(--muted); cursor: default; }
-  .save-btn.saving { background: var(--accent-d); }
-  .save-btn.saved { background: var(--success); color: #fff; }
-  .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff;
-             border-radius: 50%; animation: spin .7s linear infinite; }
+  /* ===== SALVA: la capsula sospesa ===== */
+  .savebar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 15; padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); pointer-events: none; }
+  .savebar-inner { max-width: 488px; margin: 0 auto; pointer-events: auto; }
+  .save-btn {
+    width: 100%; height: 52px; border-radius: 999px; font: 700 16px var(--font); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: rgba(224, 168, 98, .92); color: var(--su-ambra); border: 1px solid rgba(255, 220, 170, .55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 10px 30px rgba(224, 168, 98, .30), 0 4px 14px rgba(0, 0, 0, .35);
+    -webkit-backdrop-filter: blur(28px) saturate(170%); backdrop-filter: blur(28px) saturate(170%);
+    transition: background var(--veloce), color var(--veloce), box-shadow var(--veloce);
+  }
+  .save-btn .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--su-ambra); opacity: .55; }
+  .save-btn:disabled {
+    background: var(--vetro-forte); color: var(--sabbia-2); border-color: var(--filo); cursor: default;
+    box-shadow: var(--luce), var(--ombra);
+  }
+  .save-btn:disabled .dot { background: var(--sabbia-3); }
+  .save-btn.saving { background: var(--ambra-scura); }
+  .save-btn.saved { background: var(--verde); color: #0E1F16; border-color: rgba(190, 255, 220, .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 10px 30px rgba(95, 185, 138, .3); }
+  .spinner { width: 18px; height: 18px; border: 2px solid rgba(30, 20, 8, .3); border-top-color: var(--su-ambra); border-radius: 50%; animation: spin .7s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* ===== PREVIEW OVERLAY ===== */
-  .preview { position: fixed; inset: 0; z-index: 40; background: var(--bg); display: none; flex-direction: column; }
+  /* ===== ANTEPRIMA DEL SITO ===== */
+  .preview { position: fixed; inset: 0; z-index: 40; background: var(--notte); display: none; flex-direction: column; }
   .preview.show { display: flex; }
-  .preview-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
-  .preview-bar .ttl { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .preview-bar { display: flex; align-items: center; gap: 12px; margin: calc(10px + env(safe-area-inset-top)) 12px 10px; padding: 8px; border-radius: 999px; }
+  .preview-bar .ttl { font-size: 15px; font-weight: 500; color: var(--sabbia-2); }
   .preview iframe { flex: 1; width: 100%; border: none; background: #000; }
 
-  /* ===== MODAL ===== */
-  .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px);
-    display: none; align-items: center; justify-content: center; padding: 24px; }
+  /* ===== FINESTRE ===== */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 60; background: rgba(10, 6, 4, .45);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    display: none; align-items: flex-end; justify-content: center; padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  }
   .modal-bg.show { display: flex; }
-  .modal { width: 100%; max-width: 360px; background: var(--bg2); border: 1px solid var(--border-2);
-    border-radius: var(--r); padding: 22px; }
-  .modal h3 { margin: 0 0 8px; font-size: 17px; }
-  .modal p { margin: 0 0 20px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .modal { width: 100%; max-width: 420px; border-radius: 28px; padding: 24px 20px 20px; background: var(--vetro-forte); }
+  .modal h3 { margin: 0 0 8px; font-size: 19px; font-weight: 700; }
+  .modal p { margin: 0 0 20px; font-size: 15px; color: var(--sabbia-2); line-height: 1.5; }
   .modal-actions { display: flex; gap: 10px; }
-  .modal-actions button { flex: 1; height: 46px; border-radius: 11px; font-family: inherit; font-size: 14px;
-    font-weight: 600; cursor: pointer; border: 1px solid var(--border-2); background: var(--surface-2); color: var(--text); }
-  .modal-actions .primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-  .modal-actions .danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .modal-actions button {
+    flex: 1; min-height: 50px; border-radius: 999px; font: 700 15px var(--font); cursor: pointer;
+    border: 1px solid var(--filo); background: var(--scheda-2); color: var(--sabbia);
+  }
+  .modal-actions .primary { background: var(--ambra); color: var(--su-ambra); border-color: var(--ambra); }
+  .modal-actions .danger { background: var(--rosso); color: #fff; border-color: var(--rosso); }
 
-  /* ===== TOAST ===== */
-  .toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%) translateY(16px); z-index: 70;
-    display: flex; align-items: center; gap: 10px; max-width: 88%; padding: 12px 16px; border-radius: 12px;
-    background: #1d2820; border: 1px solid var(--success); color: #d6f1e1; font-size: 13.5px;
-    opacity: 0; transition: all .25s; pointer-events: none; }
-  .toast .ic { width: 20px; height: 20px; border-radius: 50%; background: var(--success); color: #fff;
-    display: flex; align-items: center; justify-content: center; font-size: 13px; flex: 0 0 auto; }
-  .toast.err { background: #2a1614; border-color: var(--danger); color: #f7d3cc; }
-  .toast.err .ic { background: var(--danger); }
+  /* ===== AVVISI ===== */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 70;
+    transform: translateX(-50%) translateY(12px);
+    display: flex; align-items: center; gap: 10px; width: max-content; max-width: calc(100% - 32px);
+    padding: 12px 18px 12px 12px; border-radius: 999px; color: var(--sabbia); font-size: 15px;
+    background: rgba(34, 26, 22, .96) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    opacity: 0; transition: opacity var(--veloce), transform var(--veloce); pointer-events: none;
+  }
+  .toast .ic { width: 24px; height: 24px; border-radius: 50%; background: var(--verde); color: #0E1F16; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: 0 0 auto; }
+  .toast.err .ic { background: var(--rosso); color: #fff; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  #toastLink { display: none; margin-left: 4px; color: #9fe7c1; font-weight: 600; text-decoration: underline;
-    white-space: nowrap; pointer-events: auto; }
+  #toastLink { display: none; margin-left: 4px; color: var(--ambra); font-weight: 700; text-decoration: underline; white-space: nowrap; pointer-events: auto; }
   .toast.show #toastLink.on { display: inline; }
 
-  /* skeleton */
-  .skel { height: 120px; border-radius: var(--r); margin-bottom: 12px;
-    background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 37%, var(--surface) 63%);
-    background-size: 400% 100%; animation: shimmer 1.4s infinite; }
-  @keyframes shimmer { 0%{background-position:100% 0} 100%{background-position:-100% 0} }
+  .skel { height: 120px; border-radius: var(--r); margin-bottom: 12px; background: linear-gradient(90deg, var(--scheda) 25%, var(--scheda-2) 37%, var(--scheda) 63%); background-size: 400% 100%; animation: shimmer 1.4s infinite; }
+  @keyframes shimmer { 0% { background-position: 100% 0 } 100% { background-position: -100% 0 } }
+
+  /* ===== ACCESSO ===== */
+  .gate { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(20, 14, 12, .55); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); }
+  .gate[hidden] { display: none; }
+  .gate-box { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; padding: 28px 20px 20px; border-radius: 28px; }
+  .gate-title { margin: 0; text-align: center; font-family: var(--display); font-weight: 700; font-size: 28px; letter-spacing: .04em; }
+  .gate-sotto { margin: 0 0 8px; text-align: center; font-size: 15px; color: var(--sabbia-2); }
+  .gate-box button { width: 100%; min-height: 52px; font: 700 16px var(--font); color: var(--su-ambra); background: var(--ambra); border: 0; border-radius: 999px; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4); }
+  .gate-box button[disabled] { opacity: .6; cursor: default; }
+  .gate-err:empty { display: none; }
+  .gate-err { margin: 0; min-height: 20px; text-align: center; color: var(--rosso); font-size: 14px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
 </style>
 </head>
 <body>
-<style>
-  .gate { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center;
-          justify-content: center; padding: 24px; background: #050505; }
-  .gate[hidden] { display: none; }
-  .gate-box { width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 12px;
-              font-family: var(--font-body, system-ui, sans-serif); }
-  .gate-title { margin: 0 0 4px; text-align: center; color: #8a8278;
-                font-family: var(--font-mono, ui-monospace, monospace);
-                font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; }
-  .gate-box input { width: 100%; padding: 14px 16px; font-size: 16px; color: #f5f1ea;
-                    background: #0f0f0f; border: 1px solid #1f1f1f; border-radius: 12px; }
-  .gate-box input:focus { outline: 2px solid #e8a03f; outline-offset: 2px; }
-  .gate-box button { width: 100%; padding: 14px 16px; font-size: 15px; font-weight: 700;
-                     color: #000; background: #e8a03f; border: 0; border-radius: 12px; cursor: pointer; }
-  .gate-box button[disabled] { opacity: 0.6; cursor: default; }
-  .gate-err { margin: 0; min-height: 18px; text-align: center; color: #e06b5a; font-size: 13px; }
-</style>
-
 <div class="gate" id="gate" hidden>
-  <form class="gate-box" id="gateForm">
-    <p class="gate-title">Pannello Antitesi</p>
+  <form class="gate-box vetro" id="gateForm">
+    <p class="gate-title">ANTITESI</p>
+    <p class="gate-sotto">Pannello del sito</p>
+    <label for="gatePwd" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Password</label>
     <input type="password" id="gatePwd" placeholder="Password" autocomplete="current-password" required>
     <button type="submit" id="gateBtn">Entra</button>
     <p class="gate-err" id="gateErr" role="alert"></p>
@@ -270,23 +323,23 @@
 </div>
 
 <div class="app">
-  <header class="top">
+  <header class="top vetro">
     <div class="top-row">
-      <div class="wordmark">ANTITESI</div>
+      <h1 class="wordmark" aria-label="Pannello di Antitesi">ANTITESI</h1>
       <div class="top-right">
         <span class="status loading" id="status"><span class="dot"></span><span id="statusTxt">carico…</span></span>
-        <a class="seesite" id="previewBtn" href="javascript:void 0">Vedi sito ↗</a>
+        <a class="seesite" id="previewBtn" href="javascript:void 0">Vedi sito</a>
       </div>
     </div>
-    <nav class="tabs" id="tabs">
-      <button class="tab active" data-tab="date">Date</button>
-      <button class="tab" data-tab="foto">Foto</button>
-      <button class="tab" data-tab="link">Link</button>
-      <button class="tab" data-tab="booking">Booking</button>
-      <button class="tab" data-tab="tracce">Tracce</button>
-      <button class="tab" data-tab="radio">Radio</button>
-      <button class="tab" data-tab="testi">Testi</button>
-      <button class="tab" data-tab="guida">Guida</button>
+    <nav class="tabs" id="tabs" aria-label="Sezioni del pannello">
+      <button class="tab active" data-tab="date">Date<span class="pip"></span></button>
+      <button class="tab" data-tab="foto">Foto<span class="pip"></span></button>
+      <button class="tab" data-tab="link">Link<span class="pip"></span></button>
+      <button class="tab" data-tab="booking">Booking<span class="pip"></span></button>
+      <button class="tab" data-tab="tracce">Tracce<span class="pip"></span></button>
+      <button class="tab" data-tab="radio">Radio<span class="pip"></span></button>
+      <button class="tab" data-tab="testi">Testi<span class="pip"></span></button>
+      <button class="tab" data-tab="guida">Guida<span class="pip"></span></button>
     </nav>
   </header>
 
@@ -301,7 +354,7 @@
 
     <section class="panel" id="panel-foto">
       <div class="sec-label">Foto del sito</div>
-      <p class="hint">Le immagini si ridimensionano da sole prima dell'invio. Tocca “Cambia” per sostituirle.</p>
+      <p class="hint">La foto grande in cima al sito. Sul computer fa anche da sfondo sfocato. Si ridimensiona da sola prima dell'invio.</p>
       <div class="card card-open"><div id="fotoSlots"></div></div>
     </section>
 
@@ -332,7 +385,8 @@
         <label>Email per il booking</label><input type="email" id="c-email" placeholder="contactantitesi@gmail.com">
         <div class="bk-preview">
           <div class="lab">Anteprima sul sito</div>
-          <span class="bk-cta">Scrivi ad Antitesi →</span>
+          <p class="bk-email"><span>Booking:</span> <b id="bkEmail">contactantitesi@gmail.com</b></p>
+          <span class="bk-cta" id="bkCta">Scrivi ad Antitesi</span>
         </div>
       </div>
     </section>
@@ -345,9 +399,9 @@
 
     <section class="panel" id="panel-radio">
       <div class="sec-label">Radio Antitesi</div>
-      <p class="hint">La scheda con la copertina della radio, sotto i link. Cambia nome, link e immagine, oppure nascondila.</p>
+      <p class="hint">La scheda della radio, tra le tracce e le date. Cambia nome, link e copertina, oppure nascondila.</p>
       <div class="card card-open">
-        <label><input type="checkbox" id="c-radio-visibile" style="width:auto;margin-right:8px">Mostra la scheda sul sito</label>
+        <label class="spunta"><input type="checkbox" id="c-radio-visibile">Mostra la scheda sul sito</label>
         <label>Nome</label><input type="text" id="c-radio-title" placeholder="Radio Antitesi">
         <label>Link (SoundCloud, Mixcloud, ecc.)</label><input type="url" id="c-radio-url" placeholder="https://…">
         <label>Copertina</label>
@@ -357,26 +411,27 @@
 
     <section class="panel" id="panel-testi">
       <div class="sec-label">Testi del sito</div>
-      <p class="hint">Titoli delle sezioni, bottone del booking, messaggio quando non ci sono date, titolo e descrizione che vedono Google e ChatGPT. Un campo lasciato vuoto torna al testo di base.</p>
+      <p class="hint">Titoli delle sezioni, bottone del booking, titolo e descrizione che vedono Google e ChatGPT. Un campo lasciato vuoto torna al testo di base.</p>
       <div id="testiCampi"></div>
     </section>
 
     <section class="panel guide" id="panel-guida">
       <div class="sec-label">Come si usa</div>
       <div class="card card-open guide">
-        <p>Da qui aggiorni il tuo sito da solo, dal telefono. Le modifiche vanno <strong>live in pochi secondi</strong>. Ogni scheda ha il suo tasto <strong>Salva</strong> in basso: premilo dopo le modifiche.</p>
-        <h4>📅 Date</h4>
+        <p>Da qui aggiorni il sito dal telefono. Ogni scheda ha il tasto <strong>Salva</strong> in basso: si accende quando c'è qualcosa da salvare, e dopo pochi secondi la modifica è online.</p>
+        <h4>Date</h4>
         <ol>
-          <li><strong>+ Aggiungi data</strong>, metti data, locale e città con provincia (es. <em>Roma (RM)</em>).</li>
-          <li>Per un periodo attiva <strong>Fascia di date</strong> e imposta inizio/fine.</li>
-          <li>Carica la locandina e i link se vuoi, poi <strong>Salva date</strong>.</li>
+          <li>Premi <strong>+ Aggiungi data</strong> e metti data, locale e città con la provincia, per esempio <em>Roma (RM)</em>.</li>
+          <li>Per un periodo di più giorni attiva <strong>Fascia di date</strong> e scegli la fine.</li>
+          <li>Se vuoi aggiungi la locandina e i link Instagram e TikTok, poi premi <strong>Salva date</strong>.</li>
         </ol>
-        <h4>🎵 Tracce</h4>
-        <ol><li>Titolo, data e copertina, link Spotify ed eventuale clip, poi <strong>Salva tracce</strong>. Con <strong>Posizione</strong> scegli l'ordine (1 = in alto); senza posizione le tracce vanno per data, la più recente prima.</li></ol>
-        <h4>📷 Foto · 🔗 Link · 📻 Radio · ✍️ Testi · ✉️ Booking</h4>
-        <p>Trovi già i valori attuali. Modifica e premi <strong>Salva contenuti</strong>. Se svuoti un link social, la sua scheda sparisce dal sito; rimettilo e torna.</p>
-        <h4>⚠️ Importante</h4>
-        <p>Salva ogni scheda dopo le modifiche. Questo pannello vive a un <strong>link segreto</strong>: non condividerlo.</p>
+        <p>Quando non ci sono date in programma il sito mostra le ultime date passate.</p>
+        <h4>Tracce</h4>
+        <p>Titolo, data, copertina e link Spotify, poi <strong>Salva tracce</strong>. La prima della lista va in cima come ultima uscita. Con <strong>Posizione</strong> scegli l'ordine (1 = in cima); senza posizione vanno per data, la più recente prima.</p>
+        <h4>Foto, Link, Booking, Radio, Testi</h4>
+        <p>Trovi già i valori attuali: cambia quello che serve e premi <strong>Salva contenuti</strong>. Se svuoti un link social, la sua icona sparisce dal sito; rimettilo e torna.</p>
+        <h4>Da sapere</h4>
+        <p>Il pannello sta a un indirizzo che non va condiviso, e chiede la password a ogni nuova apertura.</p>
       </div>
     </section>
   </main>
@@ -390,17 +445,17 @@
 
 <!-- preview overlay -->
 <div class="preview" id="preview">
-  <div class="preview-bar">
-    <button class="btn-ghost" id="closePreview" style="height:38px;padding:0 14px">← Editor</button>
-    <span class="ttl">Anteprima sito</span>
-    <a class="seesite" href="https://antitesi.link" target="_blank" rel="noopener" style="margin-left:auto">Apri ↗</a>
+  <div class="preview-bar vetro">
+    <button class="btn-ghost" id="closePreview"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>Pannello</button>
+    <span class="ttl">Anteprima</span>
+    <a class="seesite" href="https://antitesi.link" target="_blank" rel="noopener" style="margin-left:auto">Apri <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/></svg></a>
   </div>
   <iframe id="previewFrame" title="Anteprima"></iframe>
 </div>
 
 <!-- exit guard modal -->
 <div class="modal-bg" id="exitModal">
-  <div class="modal">
+  <div class="modal vetro" role="dialog" aria-modal="true">
     <h3>Modifiche non salvate</h3>
     <p>Hai modifiche non salvate in questa scheda. Vuoi salvarle prima di uscire?</p>
     <div class="modal-actions">
@@ -412,7 +467,7 @@
 
 <!-- delete confirm modal -->
 <div class="modal-bg" id="delModal">
-  <div class="modal">
+  <div class="modal vetro" role="dialog" aria-modal="true">
     <h3 id="delTitle">Eliminare?</h3>
     <p id="delBody">L'azione non è annullabile.</p>
     <div class="modal-actions">
@@ -422,7 +477,7 @@
   </div>
 </div>
 
-<div class="toast" id="toast"><span class="ic" id="toastIc">✓</span><span id="toastTxt"></span><a id="toastLink" href="https://antitesi.link" target="_blank" rel="noopener">Ricarica il sito ↗</a></div>
+<div class="toast vetro" id="toast" role="status"><span class="ic" id="toastIc">✓</span><span id="toastTxt"></span><a id="toastLink" href="https://antitesi.link" target="_blank" rel="noopener">Apri il sito</a></div>
 
 <script>
 let TOKEN = '';   // valorizzato dall'accesso, mai scritto nel codice
@@ -440,6 +495,36 @@ let delCtx = null;                  // {kind, idx} during delete confirm
 
 const clone = x => JSON.parse(JSON.stringify(x == null ? null : x));
 const $ = id => document.getElementById(id);
+
+// Collega ogni etichetta al suo campo (tocco sull'etichetta e lettori di schermo)
+let campoSeq = 0;
+function colleghiEtichette(root) {
+  root.querySelectorAll('label:not(.spunta)').forEach(l => {
+    if (l.control) return;
+    let n = l.nextElementSibling;
+    while (n && !n.matches('input, textarea, select, label')) n = n.nextElementSibling;
+    if (!n || n.matches('label')) return;
+    if (!n.id) n.id = 'campo-' + (++campoSeq);
+    l.htmlFor = n.id;
+  });
+}
+new MutationObserver(() => colleghiEtichette(document)).observe(document.body, { childList: true, subtree: true });
+colleghiEtichette(document);
+
+// Il menu sfuma sul lato dove ci sono altre voci
+function bordiMenu() {
+  const t = document.querySelector('.tabs'); if (!t) return;
+  t.classList.toggle('segue-sx', t.scrollLeft > 4);
+  t.classList.toggle('segue-dx', t.scrollLeft + t.clientWidth < t.scrollWidth - 4);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const t = document.querySelector('.tabs'); if (!t) return;
+  t.addEventListener('scroll', bordiMenu, { passive: true });
+  addEventListener('resize', bordiMenu);
+  t.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+  bordiMenu();
+});
+bordiMenu();
 const DOMAIN = { date: 'events', tracce: 'tracks', foto: 'content', radio: 'content', testi: 'content', link: 'content', booking: 'content', guida: null };
 
 // ---------- api ----------
@@ -482,9 +567,11 @@ async function uploadFile(file) {
 // ---------- dirty ----------
 function diffCount(cur, base) {
   if (Array.isArray(cur) || Array.isArray(base)) {
-    const a = cur || [], b = base || [], n = Math.max(a.length, b.length); let c = 0;
-    for (let i = 0; i < n; i++) if (JSON.stringify(a[i]) !== JSON.stringify(b[i])) c++;
-    return c;
+    // Conta le voci aggiunte, tolte o cambiate, non le posizioni slittate
+    const resto = (base || []).map(x => JSON.stringify(x));
+    let nuove = 0;
+    (cur || []).forEach(x => { const j = resto.indexOf(JSON.stringify(x)); if (j >= 0) resto.splice(j, 1); else nuove++; });
+    return Math.max(nuove, resto.length) || (JSON.stringify(cur || []) !== JSON.stringify(base || []) ? 1 : 0);
   }
   const a = cur || {}, b = base || {}, keys = new Set([...Object.keys(a), ...Object.keys(b)]); let c = 0;
   keys.forEach(k => {
@@ -528,15 +615,15 @@ async function doSave() {
   btn.querySelector('.dot').outerHTML = '<span class="spinner"></span>';
   const domain = DOMAIN[activeTab];
   try {
-    if (domain === 'events') { const r = await api('/api/events', 'POST', serializeEvents()); BASE.events = clone(ST.events); toast(`Pubblicato ✓ — ${r.count} date online`, false, true); }
-    else if (domain === 'tracks') { const r = await api('/api/tracks', 'POST', serializeTracks()); BASE.tracks = clone(ST.tracks); toast(`Pubblicato ✓ — ${r.count} tracce online`, false, true); }
-    else { await api('/api/content', 'POST', ST.content); BASE.content = clone(ST.content); toast('Pubblicato ✓ — contenuti online', false, true); }
+    if (domain === 'events') { const r = await api('/api/events', 'POST', serializeEvents()); BASE.events = clone(ST.events); toast(`Pubblicato: ${r.count} date online`, false, true); }
+    else if (domain === 'tracks') { const r = await api('/api/tracks', 'POST', serializeTracks()); BASE.tracks = clone(ST.tracks); toast(`Pubblicato: ${r.count} tracce online`, false, true); }
+    else { await api('/api/content', 'POST', ST.content); BASE.content = clone(ST.content); toast('Pubblicato: contenuti online', false, true); }
     // vale per qualunque salvataggio: anche una bio o un link cambiato
     // deve finire nel sorgente, non solo le date
     ricordaSalvataggio();
     ricostruisci();
     saveBusy = false;
-    btn.className = 'save-btn saved'; btn.innerHTML = '<span>Salvato ✓</span>';
+    btn.className = 'save-btn saved'; btn.innerHTML = '<span>Salvato</span>';
     setTimeout(() => { btn.innerHTML = '<span class="dot"></span><span id="saveTxt">Salva</span>'; updateDirtyUI(); }, 1400);
   } catch (err) {
     saveBusy = false;
@@ -598,7 +685,7 @@ function ultimoSalvataggio() {
 function esc(s) { return (s == null ? '' : String(s)).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
 function dateBox(dateStr, endStr) {
   const d = dateStr ? new Date(dateStr) : null;
-  if (!d || isNaN(d)) return `<div class="datebox"><span class="d">—</span></div>`;
+  if (!d || isNaN(d)) return `<div class="datebox"><span class="d">?</span></div>`;
   if (endStr) { const e = new Date(endStr); if (!isNaN(e)) return `<div class="datebox range"><span class="d">${d.getDate()}–${e.getDate()}</span><span class="m">${MONTHS[d.getMonth()]}</span></div>`; }
   return `<div class="datebox"><span class="d">${d.getDate()}</span><span class="m">${MONTHS[d.getMonth()]}</span></div>`;
 }
@@ -621,9 +708,13 @@ function renderEvents() {
   ST.events.sort(byDateAsc);
   if (expDate >= ST.events.length) expDate = ST.events.length - 1;
   const c = $('events'); c.innerHTML = '';
-  $('dateCount').textContent = ST.events.length ? `${ST.events.length} event${ST.events.length === 1 ? 'o' : 'i'} in programma` : '';
+  const oggi = new Date().toISOString().slice(0, 10);
+  const future = ST.events.filter(e => (e.endDate || e.date || '9999') >= oggi).length;
+  const passate = ST.events.length - future;
+  $('dateCount').textContent = !ST.events.length ? '' :
+    (future ? `${future} in programma` : 'Nessuna data in programma') + (passate ? `, ${passate} passat${passate === 1 ? 'a' : 'e'}` : '');
   if (!ST.events.length) {
-    c.innerHTML = `<div class="empty"><div class="plus">+</div><h4>Nessuna data in programma</h4><p>Aggiungi il tuo primo evento per mostrarlo sul sito.</p></div>`;
+    c.innerHTML = `<div class="empty"><h4>Nessuna data in programma</h4><p>Il sito mostra le date passate. Premi Aggiungi data per la prossima serata.</p></div>`;
     return;
   }
   ST.events.forEach((e, i) => c.appendChild(i === expDate ? eventOpen(e, i) : eventCollapsed(e, i)));
@@ -632,7 +723,7 @@ function eventCollapsed(e, i) {
   const div = document.createElement('div'); div.className = 'card';
   div.innerHTML = `<div class="card-collapsed">${dateBox(e.date, e.endDate)}
     <div class="row-title"><div class="t">${esc(e.venue || e.title || 'Senza titolo')}</div><div class="s">${esc(e.city || '')}</div></div>
-    <span class="chev">▾</span></div>`;
+    <span class="chev"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></div>`;
   div.querySelector('.card-collapsed').onclick = () => { syncOpenEvent(); expDate = i; renderEvents(); };
   return div;
 }
@@ -649,9 +740,10 @@ function eventOpen(e, i) {
     </div>
     <div class="toggle-row"><span>Fascia di date</span><div class="toggle ${isRange ? 'on' : ''}" data-f="rangeToggle"><div class="knob"></div></div></div>
     <label>Locale</label><input type="text" data-f="venue" value="${esc(e.venue)}" placeholder="Es. Singita">
-    <label>Titolo evento (opz.)</label><input type="text" data-f="title" value="${esc(e.title)}" placeholder="Solo se diverso dal locale">
+    <label>Titolo evento (facoltativo)</label><input type="text" data-f="title" value="${esc(e.title)}" placeholder="Solo se diverso dal locale">
     <label>Città (prov.)</label><input type="text" data-f="city" value="${esc(e.city)}" placeholder="Es. Monte Argentario (GR)">
     <label>Locandina</label>${uploadSlot('poster', e.poster, 'IMG')}
+    <p class="aiuto">Sul sito non si vede: la usa Google per&nbsp;mostrare&nbsp;l'evento.</p>
     <div class="row2">
       <div><label>Instagram</label><input type="url" data-f="ig_link" value="${esc(e.ig_link)}" placeholder="link"></div>
       <div><label>TikTok</label><input type="url" data-f="tiktok_link" value="${esc(e.tiktok_link)}" placeholder="link"></div>
@@ -693,35 +785,32 @@ function renderTracks() {
   const c = $('tracks'); c.innerHTML = '';
   $('trackCount').textContent = ST.tracks.length ? `${ST.tracks.length} uscit${ST.tracks.length === 1 ? 'a' : 'e'}` : '';
   if (!ST.tracks.length) {
-    c.innerHTML = `<div class="empty"><div class="plus">+</div><h4>Nessuna traccia</h4><p>Aggiungi la tua prima uscita musicale.</p></div>`;
+    c.innerHTML = `<div class="empty"><h4>Nessuna traccia</h4><p>Premi Aggiungi traccia per mettere la prima uscita.</p></div>`;
     return;
   }
   ST.tracks.forEach((t, i) => c.appendChild(i === expTrk ? trackOpen(t, i) : trackCollapsed(t, i)));
 }
 function trackCollapsed(t, i) {
   const div = document.createElement('div'); div.className = 'card';
-  const star = i === 0 ? ' ★' : '';
   div.innerHTML = `<div class="card-collapsed">${dateBox(t.date)}
-    <div class="row-title"><div class="t">${esc(t.title || 'Senza titolo')}${star}</div><div class="s">${esc(t.label || '')}</div></div>
-    <span class="chev">▾</span></div>`;
+    <div class="row-title"><div class="t">${esc(t.title || 'Senza titolo')}</div><div class="s">${t.date ? t.date.slice(0, 4) : ''}</div></div>
+    <span class="chev"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></div>`;
   div.querySelector('.card-collapsed').onclick = () => { syncOpenTrack(); expTrk = i; renderTracks(); };
   return div;
 }
 function trackOpen(t, i) {
   const div = document.createElement('div'); div.className = 'card'; div.dataset.idx = i;
-  const star = i === 0 ? `<span style="font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--accent)">★ IN EVIDENZA</span>` : '';
+  const star = i === 0 ? `<span class="in-evidenza">In cima al sito come ultima uscita</span>` : '';
   div.innerHTML = `<div class="card-open">
     <div class="open-head"><div class="row-title"><div class="t">${esc(t.title || 'Nuova traccia')}</div>${star}</div>
       <button class="del-link" data-act="del">Elimina</button></div>
     <label>Titolo</label><input type="text" data-f="title" value="${esc(t.title)}" placeholder="Es. Zaya">
-    <div class="row2">
-      <div><label>Etichetta/badge</label><input type="text" data-f="label" value="${esc(t.label)}" placeholder="Es. Out now"></div>
-      <div><label>Data uscita</label><input type="date" data-f="date" value="${t.date || ''}"></div>
-    </div>
-    <label>Posizione nella lista (1 = in alto, vuoto = per data)</label><input type="number" min="1" step="1" data-f="ordine" value="${t.ordine || ''}" placeholder="Es. 1">
+    <label>Data uscita</label><input type="date" data-f="date" value="${t.date || ''}">
+    <label>Ordine nella lista</label><input type="number" min="1" step="1" data-f="ordine" value="${t.ordine || ''}" placeholder="Vuoto: in ordine di data">
+    <p class="aiuto">1 la mette per prima. Lasciato vuoto, conta la data di uscita.</p>
     <label>Copertina</label>${uploadSlot('cover', t.cover, 'IMG')}
     <label>Link streaming</label><input type="url" data-f="link" value="${esc(t.link)}" placeholder="https://open.spotify.com/…">
-    <label>Clip audio anteprima (opz.)</label>${uploadSlot('clip', t.clip, '♪', true)}
+    <label>Clip audio anteprima (facoltativa)</label>${uploadSlot('clip', t.clip, 'AUDIO', true)}
   </div>`;
   div.querySelector('[data-act="del"]').onclick = () => askDelete('track', i);
   div.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => { syncOpenTrack(); updateDirtyUI(); }));
@@ -752,13 +841,13 @@ $('addTrack').onclick = () => { syncOpenTrack(); ST.tracks.push({ title: '' }); 
 function uploadSlot(field, url, ph, audio) {
   const has = !!url;
   const thumb = audio
-    ? `<div class="thumb">${has ? '♪' : ph}</div>`
+    ? `<div class="thumb">${has ? 'AUDIO' : ph}</div>`
     : `<div class="thumb">${has ? `<img src="${esc(url)}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" onerror="this.replaceWith(document.createTextNode('IMG'))">` : ph}</div>`;
   return `<div class="upl" data-slot="${field}">${thumb}
     <div class="upl-info">
       <div class="upl-name">${has ? (audio ? 'clip caricata' : 'immagine caricata') : (audio ? 'nessuna clip' : 'nessuna immagine')}</div>
       <div class="upl-actions">
-        <button class="filebtn">${has ? 'Cambia' : 'Carica'}<input type="file" accept="${audio ? 'audio/*' : 'image/*'}" data-up="${field}"></button>
+        <button class="filebtn">${has ? 'Cambia' : 'Carica'}<input type="file" aria-label="${audio ? 'Scegli il file audio' : 'Scegli l\'immagine'}" accept="${audio ? 'audio/*' : 'image/*'}" data-up="${field}"></button>
         ${has ? '<button class="rm" data-rm>Rimuovi</button>' : ''}
       </div>
       <div class="progress" data-prog style="display:none"><i></i></div>
@@ -783,16 +872,16 @@ function wireUpload(card, field, idx, kind) {
 // ================= FOTO =================
 function fotoSlot(key, label, cls) {
   const url = (ST.content.photos || {})[key];
-  return `<label>${label}</label>
+  return `<label style="margin-top:0">${label}</label>
     <div class="upl ${cls || ''}" data-slot="${key}">
       <div class="thumb">${url ? `<img src="${esc(url)}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" onerror="this.replaceWith(document.createTextNode('IMG'))">` : 'IMG'}</div>
       <div class="upl-info"><div class="upl-name">${url ? 'immagine attuale' : 'nessuna immagine'}</div>
-        <div class="upl-actions"><button class="filebtn">${url ? 'Cambia' : 'Carica'}<input type="file" accept="image/*" data-pfoto="${key}"></button>${url ? '<button class="rm" data-rmf="' + key + '">Rimuovi</button>' : ''}</div>
+        <div class="upl-actions"><button class="filebtn">${url ? 'Cambia' : 'Carica'}<input type="file" aria-label="Scegli la foto" accept="image/*" data-pfoto="${key}"></button>${url ? '<button class="rm" data-rmf="' + key + '">Rimuovi</button>' : ''}</div>
         <div class="progress" data-prog style="display:none"><i></i></div>
       </div></div>`;
 }
 function renderFoto() {
-  $('fotoSlots').innerHTML = fotoSlot('profile', 'Foto profilo', 'circle') + fotoSlot('hero', 'Sfondo / anteprima social') + fotoSlot('backdrop', 'Sfondo desktop');
+  $('fotoSlots').innerHTML = fotoSlot('hero', 'Foto in cima al sito');
   document.querySelectorAll('[data-pfoto]').forEach(inp => inp.onchange = async (ev) => {
     const file = ev.target.files[0]; if (!file) return;
     const key = inp.dataset.pfoto; const prog = inp.closest('.upl').querySelector('[data-prog]'); prog.style.display = 'block';
@@ -812,7 +901,7 @@ function fillContent() {
   const r = ST.content.radio || {};
   setV('c-radio-title', r.title); setV('c-radio-url', r.url);
   $('c-radio-visibile').checked = r.visibile !== false;
-  renderFoto(); renderRadioCover(); renderTesti();
+  renderFoto(); renderRadioCover(); renderTesti(); aggiornaBk();
 }
 
 // ================= RADIO + TESTI =================
@@ -821,7 +910,7 @@ function renderRadioCover() {
   $('radioCover').innerHTML = `<div class="upl" data-slot="radioCover">
       <div class="thumb">${url ? `<img src="${esc(url)}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">` : 'IMG'}</div>
       <div class="upl-info"><div class="upl-name">${url ? 'immagine attuale' : 'nessuna immagine'}</div>
-        <div class="upl-actions"><button class="filebtn">${url ? 'Cambia' : 'Carica'}<input type="file" accept="image/*" id="radioCoverIn"></button></div>
+        <div class="upl-actions"><button class="filebtn">${url ? 'Cambia' : 'Carica'}<input type="file" aria-label="Scegli la copertina" accept="image/*" id="radioCoverIn"></button></div>
         <div class="progress" data-prog style="display:none"><i></i></div>
       </div></div>`;
   $('radioCoverIn').onchange = async (ev) => {
@@ -832,21 +921,34 @@ function renderRadioCover() {
   };
 }
 const TESTI_CAMPI = [
-  ['listen', 'Titolo sezione link', 0], ['dates', 'Titolo sezione date', 0],
-  ['releases', 'Titolo sezione tracce', 0], ['booking', 'Titolo sezione booking', 0],
+  ['latestRelease', 'Titolo: ultima uscita', 0], ['releases', 'Titolo: altre uscite', 0],
+  ['dates', 'Titolo: prossime date', 0], ['pastDates', 'Titolo: date passate', 0],
+  ['booking', 'Titolo sezione booking', 0],
   ['bookingCta', 'Testo del bottone booking', 0],
   ['emptyDatesTitle', 'Nessuna data: titolo', 0], ['emptyDatesBody', 'Nessuna data: messaggio', 1],
   ['title', 'Titolo della pagina (browser e Google)', 0], ['description', 'Descrizione per Google', 1],
 ];
+// Testi di base del sito (index.html): compaiono quando il campo resta vuoto
+const TESTI_BASE = {
+  it: { latestRelease: 'Ultima uscita', releases: 'Altre uscite', dates: 'Prossime date', pastDates: 'Date passate',
+    booking: 'Booking', bookingCta: 'Scrivi ad Antitesi', emptyDatesTitle: 'Nessuna data in programma',
+    emptyDatesBody: 'Nuove date in arrivo. Resta aggiornato sui profili social.',
+    title: 'ANTITESI · DJ & Producer · Roma', description: 'Antitesi. DJ & producer da Roma. Set live, prossime date, contatti per booking.' },
+  en: { latestRelease: 'Latest release', releases: 'More releases', dates: 'Upcoming dates', pastDates: 'Past dates',
+    booking: 'Booking', bookingCta: 'Get in touch', emptyDatesTitle: 'No upcoming dates',
+    emptyDatesBody: 'New dates coming soon. Stay tuned on social.',
+    title: 'ANTITESI · DJ & Producer · Rome', description: 'Antitesi. House DJ & producer from Rome. Live sets, upcoming dates, booking contacts.' },
+};
 function renderTesti() {
   const t = ST.content.testi || {};
   $('testiCampi').innerHTML = [['it', 'Italiano'], ['en', 'Inglese']].map(([l, nome]) =>
-    `<div class="sec-label" style="margin-top:18px">${nome}</div><div class="card card-open">` +
+    `<div class="sec-label" style="margin-top:22px">${nome}</div><div class="card card-open">` +
     TESTI_CAMPI.map(([k, lab, lungo]) => {
       const v = esc((t[l] || {})[k] || '');
+      const base = esc(TESTI_BASE[l][k] || '');
       return `<label>${lab}</label>` + (lungo
-        ? `<textarea data-testo="${l}.${k}">${v}</textarea>`
-        : `<input type="text" data-testo="${l}.${k}" value="${v}">`);
+        ? `<textarea data-testo="${l}.${k}" placeholder="${base}">${v}</textarea>`
+        : `<input type="text" data-testo="${l}.${k}" value="${v}" placeholder="${base}">`);
     }).join('') + `</div>`).join('');
 }
 function gatherContent() {
@@ -864,10 +966,16 @@ function gatherContent() {
   });
   if (document.querySelector('[data-testo]')) ST.content.testi = testi;
 }
+function aggiornaBk() {
+  const e = $('bkEmail'), c = $('bkCta'); if (!e) return;
+  e.textContent = gv('c-email') || 'contactantitesi@gmail.com';
+  const cta = ((ST.content.testi || {}).it || {}).bookingCta;
+  c.textContent = cta || 'Scrivi ad Antitesi';
+}
 function setV(id, v) { const el = $(id); if (el && v != null) el.value = v; }
 function gv(id) { const el = $(id); return el ? el.value.trim() : ''; }
 document.addEventListener('input', e => {
-  if (e.target.closest('#panel-link, #panel-booking, #panel-radio, #panel-testi')) { gatherContent(); updateDirtyUI(); }
+  if (e.target.closest('#panel-link, #panel-booking, #panel-radio, #panel-testi')) { gatherContent(); updateDirtyUI(); aggiornaBk(); }
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'c-radio-visibile') { gatherContent(); updateDirtyUI(); }
@@ -899,8 +1007,16 @@ function reRenderDomain(d) {
 // ================= DELETE CONFIRM =================
 function askDelete(kind, idx) {
   delCtx = { kind, idx };
-  if (kind === 'event') { $('delTitle').textContent = "Eliminare l'evento?"; $('delBody').textContent = 'La data verrà rimossa. L\'azione non è annullabile.'; }
-  else { $('delTitle').textContent = 'Eliminare la traccia?'; $('delBody').textContent = 'La traccia verrà rimossa. L\'azione non è annullabile.'; }
+  if (kind === 'event') {
+    const e = ST.events[idx] || {};
+    const quando = e.date ? new Date(e.date + 'T12:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    $('delTitle').textContent = `Eliminare ${e.venue || e.title || 'questa data'}?`;
+    $('delBody').textContent = `${quando ? 'La serata del ' + quando : 'La data'} sparisce dal sito al prossimo salvataggio. Non si può annullare.`;
+  } else {
+    const t = ST.tracks[idx] || {};
+    $('delTitle').textContent = `Eliminare ${t.title || 'questa traccia'}?`;
+    $('delBody').textContent = 'La traccia sparisce dal sito al prossimo salvataggio. Non si può annullare.';
+  }
   $('delModal').classList.add('show');
 }
 $('delCancel').onclick = () => { $('delModal').classList.remove('show'); delCtx = null; };
