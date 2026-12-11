@@ -66,3 +66,15 @@ Richiesta di Edoardo: la struttura del sito fatto per Samm (KOMI), con la foto n
 - Componenti progettati dall'agente UI Designer, adattati alla scala delle spaziature del sito. Non usate le sue frasi inventate.
 - Merge di origin/main (7 commit del pannello): conflitto solo sul sorgente prerenderizzato, rigenerato.
 - Controlli: audit-design 0 errori a 360/390/768/1280/1600 (33 avvisi, gli stessi di prima); controlla-testi nessun problema; prova-safari 7/7; prova a mano nel simulatore iPhone 17 dall'apertura al footer.
+
+### Seconda versione: struttura copiata da ajna.komi.io (11/12/2026)
+
+Edoardo: la prima versione non seguiva abbastanza il riferimento. Misurata la pagina vera di Ajna a 390 e 1280px e rifatta su quelle misure.
+- DISCREPANZA: una colonna sola (640px su PC, al centro, foto 390px con angoli arrotondati e la stessa foto sfocata dietro). Tolta la foto fissa a sinistra.
+- DISCREPANZA: foto 4:5 in cima, logo, tagline e icone centrati sopra la sfumatura; menu a pillole in maiuscolo (voce attiva con fondo ambra al 16%); titoli di sezione in maiuscolo.
+- DISCREPANZA: "Ultima uscita" (la prima traccia) e "Altre uscite" come schede con copertina che sporge, play bianco sulla copertina e pillola "Ascolta".
+- DISCREPANZA: Radio come scheda con la stessa forma delle tracce, pillola "Ascolta".
+- DISCREPANZA: date in carosello a due righe con frecce, schede con miniatura mese/giorno/anno. Le locandine delle serate non compaiono più nella scheda (non c'è spazio): il dato resta nel pannello.
+- DISCREPANZA: link Instagram e TikTok delle serate diventano pillole senza la freccia.
+- Booking: scheda con "Booking: email" e il bottone; la bio di Filippo entra lì quando c'è.
+- Controlli: audit-design 0 errori (5 larghezze), controlla-testi nessun problema, prova-safari 7/7, prova a mano in Safari iPhone 17 (apertura, menu, freccia del carosello).
