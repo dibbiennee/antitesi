@@ -68,7 +68,7 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--notte); }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; background: var(--notte); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     font-family: var(--font-testo);
@@ -93,7 +93,7 @@
 
   /* ================= Struttura KOMI: una colonna, la foto in cima ================= */
   :root {
-    --scheda: rgba(239, 230, 216, .08);   /* schede: carta all'8% sul fondo */
+    --scheda: rgba(239, 230, 216, .10);   /* schede: carta al 10% sul fondo */
     --miniatura: #2A221E;                 /* fondo delle miniature delle date */
     --colonna: 640px;
   }
@@ -119,13 +119,14 @@
   .lang {
     position: absolute; top: var(--s3); right: var(--s3); z-index: 5;
     display: flex; gap: var(--s1); padding: var(--s1);
-    background: rgba(20, 14, 12, .55);
+    background: rgba(20, 14, 12, .82);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     border-radius: var(--r-pillola);
   }
+  .lang button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--notte), 0 0 0 4px var(--sabbia); }
   .lang button {
     min-width: 44px; min-height: 44px; border: 0; border-radius: var(--r-pillola);
-    background: transparent; color: var(--sabbia-2);
+    background: transparent; color: var(--sabbia);
     font: 700 .8125rem/1 var(--font-testo); cursor: pointer;
   }
   .lang button.is-active { background: var(--sabbia); color: var(--notte); }
@@ -162,7 +163,7 @@
   .tab.is-active { background: rgba(224, 168, 98, .16); color: var(--tramonto); }
 
   /* ---------- Sezioni ---------- */
-  .blocco { padding: var(--s6) var(--s4) 0; scroll-margin-top: var(--altezza-tab); }
+  .blocco { padding: var(--s6) var(--s4) 0; scroll-margin-top: calc(var(--altezza-tab) - var(--s4)); }
   .blocco-testa { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s5); }
   .blocco-titolo {
     font: 600 1.375rem/1.15 var(--font-titoli); text-transform: uppercase; letter-spacing: .01em;
@@ -179,8 +180,8 @@
     background: transparent; color: var(--sabbia); cursor: pointer;
   }
   .freccia svg { width: 24px; height: 24px; fill: currentColor; }
-  .freccia:disabled { color: rgba(239, 230, 216, .3); cursor: default; }
-  .freccia:not(:disabled):hover { color: var(--tramonto); }
+  .freccia[aria-disabled="true"] { color: rgba(239, 230, 216, .3); cursor: default; }
+  .freccia:not([aria-disabled="true"]):hover { color: var(--tramonto); }
 
   /* ---------- Schede: copertina che sporge sulla scheda ---------- */
   .lista { display: flex; flex-direction: column; gap: var(--s4); }
@@ -243,6 +244,7 @@
   }
   .carosello::-webkit-scrollbar { display: none; }
   .carosello > * { scroll-snap-align: start; }
+  .carosello:focus-visible { outline: 2px solid var(--tramonto); outline-offset: 4px; border-radius: var(--s2); }
   .carosello:has(.events-empty) { display: block; margin: 0; padding: 0; }
 
   /* ---------- Date ---------- */
@@ -263,15 +265,15 @@
   .event-date-block--range .event-range-sep { font-size: .875rem; }
   .event-range-sep { color: var(--sabbia-2); }
   .event-info { display: flex; flex-direction: column; justify-content: center; gap: var(--s1); padding: var(--s3); min-width: 0; }
-  .event-title { font: 700 1rem/1.25 var(--font-testo); color: var(--sabbia); overflow-wrap: anywhere; }
-  .event-subtitle { font: 500 .875rem/1.35 var(--font-testo); color: var(--sabbia-2); }
+  .event-title { font: 700 1.0625rem/1.25 var(--font-testo); color: var(--sabbia); overflow-wrap: anywhere; }
+  .event-subtitle { font: 500 .9375rem/1.35 var(--font-testo); color: var(--sabbia-2); }
   .event-links { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
   .events-list--passate .event-day, .events-list--passate .event-title { color: #D8CEC1; }
   .events-empty { padding: var(--s4); background: var(--scheda); border-radius: var(--s2); color: var(--sabbia-2); }
   .events-empty strong { display: block; margin-bottom: var(--s1); color: var(--sabbia); }
 
   /* ---------- Booking ---------- */
-  .booking { padding: var(--s4); background: var(--scheda); border-radius: var(--s2); }
+  .booking { padding: var(--s5); background: var(--scheda); border-radius: var(--s2); }
   .bio { color: var(--sabbia); font-size: 1rem; margin-bottom: var(--s4); max-width: 60ch; }
   .bio[hidden] { display: none; }
   .booking-email { font: 500 .9375rem/1.4 var(--font-testo); color: var(--sabbia-2); }
@@ -283,8 +285,8 @@
   }
   .booking-email a:hover { text-decoration-color: var(--tramonto); }
   .booking-cta {
-    display: inline-flex; align-items: center; justify-content: center; margin-top: var(--s3);
-    min-height: 48px; padding: 0 var(--s5); border-radius: var(--r-pillola);
+    display: inline-flex; align-items: center; justify-content: center; margin-top: var(--s4);
+    min-height: 52px; padding: 0 var(--s5); border-radius: var(--r-pillola);
     background: var(--tramonto); color: var(--notte); font: 700 1rem/1 var(--font-testo);
   }
   .booking-cta:active { transform: scale(.98); }
@@ -323,13 +325,13 @@
 <script defer="" src="https://satoshi-analytics.vercel.app/s.js" data-website-id="7ab1e142-4b88-47cc-a352-31bf037bc0c9" data-domains="antitesi.link,www.antitesi.link"></script></head>
 <body>
 
-<main class="layout">
+<div class="layout">
 
   <!-- APERTURA: foto, logo, social -->
   <header class="stage">
     <div class="stage-foto"><img src="/foto/antitesi-seppia.jpg" alt="Antitesi seduto sul mare, foto in seppia" width="1200" height="1296" fetchpriority="high"></div>
 
-    <nav class="lang" aria-label="Language">
+    <nav class="lang" aria-label="Lingua" data-i18n-aria="langNav">
       <button type="button" data-lang="it" class="is-active" aria-pressed="true">IT</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </nav>
@@ -367,17 +369,18 @@
         <span class="label sr-only">TikTok</span></a></li>
       <li><a class="social" href="https://www.instagram.com/danceintoparadise" target="_blank" rel="noopener" data-platform="instagram">
         <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M176,32H80A48,48,0,0,0,32,80v96a48,48,0,0,0,48,48h96a48,48,0,0,0,48-48V80A48,48,0,0,0,176,32ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z" opacity="0.2"></path><path d="M176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm64-84a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg>
-        <span class="label sr-only">@danceintoparadise</span></a></li>
+        <span class="label sr-only">Instagram @danceintoparadise</span></a></li>
     </ul>
   </header>
 
   <div class="contenuto">
-    <nav class="tabs" aria-label="Sezioni">
-      <a class="tab is-active" href="#musica" data-tab="musica" data-i18n="tabMusic">Tracce</a>
+    <nav class="tabs" aria-label="Sezioni" data-i18n-aria="sectionsNav">
+      <a class="tab is-active" href="#musica" data-tab="musica" data-i18n="tabMusic" aria-current="true">Tracce</a>
       <a class="tab" href="#radio" data-tab="radio" data-i18n="tabRadio">Radio</a>
       <a class="tab" href="#date" data-tab="date" data-i18n="tabDates">Date</a>
       <a class="tab" href="#contatti" data-tab="contatti" data-i18n="tabContact">Booking</a>
     </nav>
+    <main>
 
     <!-- MUSICA -->
     <section class="blocco" id="musica" data-sezione="">
@@ -409,7 +412,7 @@
         <div class="item-corpo">
           <h3 class="item-titolo label" data-radio-title="">Radio Antitesi</h3>
           <p class="item-desc">SoundCloud</p>
-          <div class="pillole"><a class="pillola" href="https://soundcloud.com/filippo-nocchia-974873340/sets/radio-antitesi-1" target="_blank" rel="noopener" data-radio="playlist" data-i18n="listenShort">Ascolta</a></div>
+          <div class="pillole"><a class="pillola" href="https://soundcloud.com/filippo-nocchia-974873340/sets/radio-antitesi-1" target="_blank" rel="noopener" data-radio="playlist" aria-label="Ascolta: Radio Antitesi" data-i18n="listenShort">Ascolta</a></div>
         </div>
       </div>
     </section>
@@ -419,11 +422,11 @@
       <div class="blocco-testa">
         <h2 class="blocco-titolo" data-i18n="dates">Date passate</h2>
         <div class="frecce">
-          <button class="freccia" type="button" data-scorri="events-list" data-verso="-1" aria-label="Date precedenti" disabled=""><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"></path></svg></button>
-          <button class="freccia" type="button" data-scorri="events-list" data-verso="1" aria-label="Date successive"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"></path></svg></button>
+          <button class="freccia" type="button" data-scorri="events-list" data-verso="-1" aria-label="Date precedenti" data-i18n-aria="prevDates" aria-disabled="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"></path></svg></button>
+          <button class="freccia" type="button" data-scorri="events-list" data-verso="1" aria-label="Date successive" data-i18n-aria="nextDates" aria-disabled="false"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"></path></svg></button>
         </div>
       </div>
-      <div class="events-list carosello events-list--passate" id="events-list">
+      <div class="events-list carosello events-list--passate" id="events-list" role="region" tabindex="0" aria-label="Date passate">
       <article class="event-card">
         <div class="event-thumb"><div class="event-date-block">
             <span class="event-month">NOV</span>
@@ -509,10 +512,12 @@
       <h2 class="blocco-titolo" data-i18n="booking">Booking</h2>
       <div class="booking">
         <p class="bio" id="bio" hidden=""></p>
-        <p class="booking-email"><span>Booking:</span> <a href="mailto:contactantitesi@gmail.com">contactantitesi@gmail.com</a></p>
+        <p class="booking-email"><span data-i18n="bookingLabel">Booking:</span> <a href="mailto:contactantitesi@gmail.com">contactantitesi@gmail.com</a></p>
         <a class="booking-cta" href="mailto:contactantitesi@gmail.com?subject=Booking%20Antitesi" data-i18n="bookingCta">Scrivi ad Antitesi</a>
       </div>
     </section>
+
+    </main>
 
     <footer>
       <span>© 2026 antitesi</span>
@@ -520,7 +525,7 @@
     </footer>
   </div>
 
-</main>
+</div>
 
 <script>
   // ===== I18N =====
@@ -534,6 +539,7 @@
       listen: "Ascolta",
       dates: "Prossime date",
       pastDates: "Date passate",
+      prevDates: "Date precedenti", nextDates: "Date successive", sectionsNav: "Sezioni", langNav: "Lingua", bookingLabel: "Booking:",
       releases: "Altre uscite",
       latestRelease: "Ultima uscita",
       booking: "Booking",
@@ -560,6 +566,7 @@
       listen: "Listen",
       dates: "Upcoming dates",
       pastDates: "Past dates",
+      prevDates: "Previous dates", nextDates: "Next dates", sectionsNav: "Sections", langNav: "Language", bookingLabel: "Booking:",
       releases: "More releases",
       latestRelease: "Latest release",
       booking: "Booking",
@@ -600,6 +607,13 @@
       if (el.dataset.i18nHtml === 'true') el.innerHTML = t[key];
       else el.textContent = t[key];
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      const v = t[el.dataset.i18nAria];
+      if (v) el.setAttribute('aria-label', v);
+    });
+    const radioPill = document.querySelector('[data-radio]');
+    const radioTit = document.querySelector('[data-radio-title]');
+    if (radioPill && radioTit) radioPill.setAttribute('aria-label', t.listenShort + ': ' + radioTit.textContent.trim());
     document.querySelectorAll('.lang button').forEach(btn => {
       const active = btn.dataset.lang === lang;
       btn.classList.toggle('is-active', active);
@@ -702,7 +716,7 @@
     }
     if (l.instagramHandle) {
       const ig = document.querySelector('[data-platform="instagram"] .label');
-      if (ig) ig.textContent = l.instagramHandle;
+      if (ig) ig.textContent = 'Instagram ' + l.instagramHandle;
     }
 
     const b = SITE.booking || {};
@@ -771,6 +785,7 @@
         if (!passate.length) { list.innerHTML = emptyState; return; }
         list.classList.add('events-list--passate');
         if (titolo) titolo.textContent = t.pastDates;
+        list.setAttribute('aria-label', t.pastDates);
         list.innerHTML = passate.map(e => renderEventCard(e, true)).join('');
         aggiornaFrecce();
         return;
@@ -778,6 +793,7 @@
 
       list.classList.remove('events-list--passate');
       if (titolo) titolo.textContent = t.dates;
+      list.setAttribute('aria-label', t.dates);
       list.innerHTML = upcoming.map(e => renderEventCard(e, false)).join('');
       aggiornaFrecce();
       datiStrutturatiEventi(upcoming);
@@ -1075,14 +1091,15 @@
       const vuoto = !!c.querySelector('.events-empty');
       const max = c.scrollWidth - c.clientWidth;
       gruppo.classList.toggle('nascosta', vuoto || max <= 2);
-      btn[0].disabled = c.scrollLeft <= 2;
-      btn[1].disabled = c.scrollLeft >= max - 2;
+      btn[0].setAttribute('aria-disabled', c.scrollLeft <= 2 ? 'true' : 'false');
+      btn[1].setAttribute('aria-disabled', c.scrollLeft >= max - 2 ? 'true' : 'false');
     });
   }
   document.querySelectorAll('.freccia').forEach(b => {
     const c = document.getElementById(b.dataset.scorri);
     if (!c) return;
     b.addEventListener('click', () => {
+      if (b.getAttribute('aria-disabled') === 'true') return;
       const primo = c.firstElementChild;
       const passo = primo ? primo.getBoundingClientRect().width + 16 : c.clientWidth;
       const ridotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1105,7 +1122,7 @@
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) id = sezioni[sezioni.length - 1].id;
       if (id === ultima) return;
       ultima = id;
-      voci.forEach(v => v.classList.toggle('is-active', v.dataset.tab === id));
+      voci.forEach(v => { const on = v.dataset.tab === id; v.classList.toggle('is-active', on); if (on) v.setAttribute('aria-current', 'true'); else v.removeAttribute('aria-current'); });
       const attiva = voci.find(v => v.dataset.tab === id);
       const barra = document.querySelector('.tabs');
       if (attiva && barra.scrollWidth > barra.clientWidth) barra.scrollTo({ left: attiva.offsetLeft - 24, behavior: 'auto' });
@@ -1118,7 +1135,7 @@
     // toccando una voce resta quella accesa mentre la pagina scorre fin li'
     voci.forEach(v => v.addEventListener('click', () => {
       ultima = v.dataset.tab;
-      voci.forEach(x => x.classList.toggle('is-active', x === v));
+      voci.forEach(x => { x.classList.toggle('is-active', x === v); if (x === v) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
       bloccoFino = Date.now() + 900;
     }));
     window.addEventListener('resize', voceAttiva);
