@@ -8,17 +8,20 @@
 <meta name="description" content="Antitesi. DJ &amp; producer da Roma. Set live, prossime date, contatti per booking.">
 
 <meta property="og:type" content="profile">
-<meta property="og:url" content="https://antitesi.vercel.app/">
+<meta property="og:url" content="https://antitesi.link/">
 <meta property="og:title" content="ANTITESI · DJ &amp; Producer · Roma">
 <meta property="og:description" content="Antitesi. DJ &amp; producer da Roma. Set live, prossime date, contatti per booking.">
-<meta property="og:image" content="/foto/hero.jpg">
+<meta property="og:image" content="https://antitesi.link/foto/og-antitesi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Antitesi, DJ e producer di Roma, seduto davanti al mare">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ANTITESI · DJ &amp; Producer · Roma">
 <meta name="twitter:description" content="Antitesi. DJ &amp; producer da Roma. Set live, prossime date, contatti per booking.">
-<meta name="twitter:image" content="https://antitesi.vercel.app/foto/hero.jpg">
+<meta name="twitter:image" content="https://antitesi.link/foto/og-antitesi.jpg">
 
 <link rel="icon" type="image/jpeg" href="/logo-antitesi.jpg">
-<link rel="canonical" href="https://antitesi.vercel.app/">
+<link rel="canonical" href="https://antitesi.link/">
 
 <link rel="preconnect" href="https://api.fontshare.com">
 <!-- un link per famiglia: chiedendone due in un indirizzo solo,
@@ -32,7 +35,7 @@
   "@type": "MusicGroup",
   "name": "Antitesi",
   "genre": "House",
-  "url": "https://antitesi.vercel.app/",
+  "url": "https://antitesi.link/",
   "email": "contactantitesi@gmail.com",
   "location": {
     "@type": "Place",
@@ -684,10 +687,6 @@
     const p = SITE.photos || {};
     setSrcIf('.stage-foto img', p.hero);
     if (p.hero) document.documentElement.style.setProperty('--foto-sfondo', `url("${p.hero}")`);
-    if (p.hero) {
-      const og = document.querySelector('meta[property="og:image"]');
-      if (og) og.setAttribute('content', p.hero);
-    }
 
     const l = SITE.links || {};
     // Un link svuotato dal pannello fa sparire la sua scheda; rimesso, torna.
