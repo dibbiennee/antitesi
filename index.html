@@ -1133,10 +1133,41 @@
       if (!inAttesa) { inAttesa = true; requestAnimationFrame(() => { inAttesa = false; voceAttiva(); }); }
     }, { passive: true });
     // toccando una voce resta quella accesa mentre la pagina scorre fin li'
-    voci.forEach(v => v.addEventListener('click', () => {
+    // scorrimento morbido fatto a mano: Safari iPhone non sempre anima il salto dell'ancora
+    let animazione = 0;
+    function ferma() { if (animazione) { cancelAnimationFrame(animazione); animazione = 0; document.documentElement.style.scrollBehavior = ''; } }
+    ['touchstart', 'wheel', 'keydown'].forEach(ev => window.addEventListener(ev, ferma, { passive: true }));
+    function scorriA(sez) {
+      const radice = document.documentElement;
+      const margine = (parseFloat(getComputedStyle(sez).scrollMarginTop) || 0) + (parseFloat(getComputedStyle(radice).scrollPaddingTop) || 0);
+      const max = radice.scrollHeight - window.innerHeight;
+      const arrivo = Math.max(0, Math.min(max, sez.getBoundingClientRect().top + window.scrollY - margine));
+      const partenza = window.scrollY, salto = arrivo - partenza;
+      ferma();
+      if (Math.abs(salto) < 2) return 0;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { radice.style.scrollBehavior = 'auto'; window.scrollTo(0, arrivo); radice.style.scrollBehavior = ''; return 0; }
+      const durata = Math.min(750, Math.max(380, Math.abs(salto) * 0.45));
+      const inizio = performance.now();
+      radice.style.scrollBehavior = 'auto';
+      const passo = ora => {
+        const t = Math.min(1, (ora - inizio) / durata);
+        const e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        window.scrollTo(0, partenza + salto * e);
+        if (t < 1) animazione = requestAnimationFrame(passo);
+        else { animazione = 0; radice.style.scrollBehavior = ''; }
+      };
+      animazione = requestAnimationFrame(passo);
+      return durata;
+    }
+    voci.forEach(v => v.addEventListener('click', e => {
+      const sez = document.getElementById(v.dataset.tab);
+      if (!sez) return;
+      e.preventDefault();
       ultima = v.dataset.tab;
       voci.forEach(x => { x.classList.toggle('is-active', x === v); if (x === v) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
-      bloccoFino = Date.now() + 900;
+      const durata = scorriA(sez);
+      bloccoFino = Date.now() + durata + 150;
+      if (history.replaceState) history.replaceState(null, '', '#' + sez.id);
     }));
     window.addEventListener('resize', voceAttiva);
     voceAttiva();
