@@ -110,3 +110,4 @@ Richiesta di Edoardo: prossima uscita, ultima uscita, uscite passate, radio, liv
 - Titolo "Tracce" delle uscite precedenti cambiato in "Uscite passate" / "Past releases" (anche nel pannello).
 - Aperto: l'icona Instagram in alto porta ancora a @danceintoparadise; Edoardo ha scelto di metterci l'Instagram di Antitesi, manca il nome utente.
 - Controlli: audit-design 0 errori a 360/390/1280 (avvisi preesistenti: copertine pesanti, apple-touch-icon, P.IVA); controlla-testi nessun problema; prova in Safari iPhone 17 Pro (simulatore): apertura, Radio, Live set, Date passate, Paradise, Booking; blocchi "Prossima uscita" e "Prossime date" provati con dati finti nel browser.
+- Ripetizioni tolte (richiesta di Edoardo): "Booking:" davanti all'email sotto il titolo Booking; "Antitesi," prima dell'anno sotto ogni traccia (resta solo l'anno). Provato in Safari iPhone 17 Pro sul server locale.
