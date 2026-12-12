@@ -119,3 +119,4 @@ Richiesta di Edoardo: prossima uscita, ultima uscita, uscite passate, radio, liv
 - Footer separato dal booking con un filetto (come quello sopra il booking).
 - Paradise: scheda meno alta (logo più piccolo, meno spazio), stessa larghezza.
 - Footer: 'by satoshiweb.it' sostituito con la firma Satoshi Web (Realizzato da / Powered by + logo), blocco da ~/Lavoro/satoshi/firma-satoshi.
+- Instagram in alto: @filipponocchia (prima puntava a @danceintoparadise, che resta solo nella scheda Paradise).
