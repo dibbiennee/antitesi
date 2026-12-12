@@ -272,26 +272,24 @@
   .events-empty strong { display: block; margin-bottom: var(--s1); color: var(--sabbia); }
 
   /* ---------- Live set: video che parte nella pagina ---------- */
-  .video { display: flex; flex-direction: column; background: var(--scheda); border-radius: var(--s2); overflow: hidden; }
+  .video { border-radius: var(--r-copertina); overflow: hidden; background: #000; }
   .video-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
   .video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-  .video-corpo { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s4); }
 
-  /* ---------- Paradise: un format suo, con i colori suoi ---------- */
+  /* ---------- Paradise: scheda a se', blu del mare la sera ---------- */
   .paradise {
     display: flex; flex-direction: column; align-items: center; text-align: center;
     padding: var(--s7) var(--s5) var(--s6);
-    background: #3A0F0C; border: 1px solid rgba(239, 230, 216, .12); border-radius: var(--s2);
+    background: #1F4A61; border: 1px solid rgba(239, 230, 216, .16); border-radius: var(--s2);
   }
-  .paradise-sopra { font: 500 .9375rem/1.35 var(--font-testo); color: rgba(239, 230, 216, .78); }
-  .paradise-logo { margin: var(--s3) 0 var(--s5); line-height: 0; width: min(80%, 300px); }
+  .paradise-logo { margin: 0 0 var(--s5); line-height: 0; width: min(80%, 300px); }
   .paradise-logo a { display: block; }
   .paradise-logo img { display: block; width: 100%; height: auto; }
   .paradise-logo a:focus-visible { outline: 2px solid var(--sabbia); outline-offset: 6px; border-radius: var(--s1); }
   .paradise-azioni { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
   .paradise .pillola { color: var(--sabbia); }
   .paradise .pillola::before { border-color: rgba(239, 230, 216, .55); }
-  .paradise .pillola:hover { color: #3A0F0C; }
+  .paradise .pillola:hover { color: #1F4A61; }
   .paradise .pillola:hover::before { background: var(--sabbia); border-color: var(--sabbia); }
 
   /* ---------- Booking: la chiusura della pagina ---------- */
@@ -456,10 +454,6 @@
       <h2 class="blocco-titolo" data-i18n="liveSets">Live set</h2>
       <div class="lista" id="live-list"><article class="video">
         <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/_HC_vttHJ4s?rel=0&amp;playsinline=1" title="Sunset DJ Set" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="video-corpo">
-          <h3 class="item-titolo">Sunset DJ Set</h3>
-          <p class="item-desc">Mediterraneo Beach Resort</p>
-        </div>
       </article></div>
     </section>
 
@@ -733,7 +727,6 @@
     <!-- PARADISE -->
     <section class="blocco" id="paradise">
       <div class="paradise">
-        <p class="paradise-sopra" data-i18n="paradiseLine">Il format di Antitesi</p>
         <h2 class="paradise-logo"><a href="https://paradise.satoshiweb.it" target="_blank" rel="noopener"><img src="/foto/paradise-logo.png" alt="Paradise" width="786" height="247" loading="lazy"></a></h2>
         <div class="paradise-azioni">
           <a class="pillola" href="https://paradise.satoshiweb.it" target="_blank" rel="noopener" data-i18n="paradiseCta">Scopri Paradise</a>
@@ -774,7 +767,6 @@
       tabContact: "Booking",
       listen: "Ascolta",
       upcomingRelease: "Prossima uscita",
-      paradiseLine: "Il format di Antitesi",
       paradiseCta: "Scopri Paradise",
       watchVideo: "Guarda",
       liveSets: "Live set",
@@ -809,7 +801,6 @@
       tabContact: "Booking",
       listen: "Listen",
       upcomingRelease: "Upcoming release",
-      paradiseLine: "Antitesi's own format",
       paradiseCta: "Discover Paradise",
       watchVideo: "Watch",
       liveSets: "Live sets",
@@ -1013,10 +1004,6 @@
       if (yt) {
         return `<article class="video">
         <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}?rel=0&playsinline=1" title="${escapeHtml(x.title)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="video-corpo">
-          <h3 class="item-titolo">${escapeHtml(x.title)}</h3>
-          ${x.place ? `<p class="item-desc">${escapeHtml(x.place)}</p>` : ''}
-        </div>
       </article>`;
       }
       const etichetta = `${escapeHtml(t.watchCta)}: ${escapeHtml(x.title)}`;
