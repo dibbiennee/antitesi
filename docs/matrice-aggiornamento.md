@@ -113,3 +113,4 @@ Richiesta di Edoardo: prossima uscita, ultima uscita, uscite passate, radio, liv
 - Ripetizioni tolte (richiesta di Edoardo): "Booking:" davanti all'email sotto il titolo Booking; "Antitesi," prima dell'anno sotto ogni traccia (resta solo l'anno). Provato in Safari iPhone 17 Pro sul server locale.
 - Live set: il video di YouTube si guarda nella pagina (player youtube-nocookie, caricato solo avvicinandosi). Provato al tocco con un "si apri e poi play" che su iPhone chiedeva due tocchi: scartato per il player diretto, un tocco solo. Provato in Safari iPhone 17 Pro: parte nella pagina.
 - Paradise rifatto da format esterno: scheda centrata sul rosso scuro di Paradise (#3A0F0C), riga "Il format di Antitesi", logo grande, pillole "Scopri Paradise" e "@danceintoparadise".
+- Booking rifatto come chiusura della pagina: niente scheda, centrato, titolo grande, bottone 'Scrivi ad Antitesi' come azione principale e l'email sotto. Provato in Safari iPhone 17 Pro.

@@ -294,23 +294,32 @@
   .paradise .pillola:hover { color: #3A0F0C; }
   .paradise .pillola:hover::before { background: var(--sabbia); border-color: var(--sabbia); }
 
-  /* ---------- Booking ---------- */
-  .booking { padding: var(--s5); background: var(--scheda); border-radius: var(--s2); }
-  .bio { color: var(--sabbia); font-size: 1rem; margin-bottom: var(--s4); max-width: 60ch; }
-  .bio[hidden] { display: none; }
-  .booking-email { font: 500 .9375rem/1.4 var(--font-testo); color: var(--sabbia-2); }
-  .booking-email a {
-    display: inline-flex; align-items: center; min-height: 44px; color: var(--sabbia);
-    text-decoration: underline; text-decoration-color: rgba(239, 230, 216, .4); text-underline-offset: 4px;
-    overflow-wrap: anywhere;
+  /* ---------- Booking: la chiusura della pagina ---------- */
+  .booking {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: var(--s7) 0 0; border-top: 1px solid rgba(239, 230, 216, .14);
   }
-  .booking-email a:hover { text-decoration-color: var(--tramonto); }
+  .booking-titolo {
+    font: 700 clamp(2.75rem, 13vw, 4rem)/1 var(--font-titoli); text-transform: uppercase;
+    letter-spacing: -.01em; color: var(--sabbia);
+  }
+  .bio { color: var(--sabbia-2); font-size: 1rem; line-height: 1.55; margin-top: var(--s4); max-width: 48ch; }
+  .bio[hidden] { display: none; }
   .booking-cta {
-    display: inline-flex; align-items: center; justify-content: center; margin-top: var(--s4);
-    min-height: 52px; padding: 0 var(--s5); border-radius: var(--r-pillola);
-    background: var(--tramonto); color: var(--notte); font: 700 1rem/1 var(--font-testo);
+    display: inline-flex; align-items: center; justify-content: center; margin-top: var(--s6);
+    width: min(100%, 320px); min-height: 56px; padding: 0 var(--s5); border-radius: var(--r-pillola);
+    background: var(--tramonto); color: var(--notte); font: 700 1.0625rem/1 var(--font-testo);
+    transition: transform var(--t-veloce);
   }
   .booking-cta:active { transform: scale(.98); }
+  .booking-cta:focus-visible { outline: 2px solid var(--sabbia); outline-offset: 4px; }
+  .booking-email { margin-top: var(--s3); font: 500 .9375rem/1.4 var(--font-testo); }
+  .booking-email a {
+    display: inline-flex; align-items: center; min-height: 44px; color: var(--sabbia-2);
+    text-decoration: underline; text-decoration-color: rgba(239, 230, 216, .3); text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+  }
+  .booking-email a:hover { color: var(--sabbia); text-decoration-color: var(--tramonto); }
 
   footer {
     display: flex; flex-direction: column; align-items: center; gap: 0;
@@ -735,11 +744,11 @@
 
     <!-- CONTATTI -->
     <section class="blocco" id="contatti" data-sezione="">
-      <h2 class="blocco-titolo" data-i18n="booking">Booking</h2>
       <div class="booking">
+        <h2 class="booking-titolo" data-i18n="booking">Booking</h2>
         <p class="bio" id="bio" hidden=""></p>
-        <p class="booking-email"><a href="mailto:contactantitesi@gmail.com">contactantitesi@gmail.com</a></p>
         <a class="booking-cta" href="mailto:contactantitesi@gmail.com?subject=Booking%20Antitesi" data-i18n="bookingCta">Scrivi ad Antitesi</a>
+        <p class="booking-email"><a href="mailto:contactantitesi@gmail.com">contactantitesi@gmail.com</a></p>
       </div>
     </section>
 
