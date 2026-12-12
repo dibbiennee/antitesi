@@ -116,3 +116,4 @@ Richiesta di Edoardo: prossima uscita, ultima uscita, uscite passate, radio, liv
 - Booking rifatto come chiusura della pagina: niente scheda, centrato, titolo grande, bottone 'Scrivi ad Antitesi' come azione principale e l'email sotto. Provato in Safari iPhone 17 Pro.
 - Live set: solo il video, senza titolo e luogo sotto. Paradise: tolta la riga 'Il format di Antitesi', fondo blu del mare la sera (#1F4A61) al posto del rosso. Provato in Safari iPhone 17 Pro.
 - Booking: titolo ridotto a 2rem, in proporzione con i titoli di sezione; bottone a 52px.
+- Footer separato dal booking con un filetto (come quello sopra il booking).
