@@ -99,3 +99,14 @@ Richiesta di Edoardo: pannello in stile Apple, vetro moderno, stessa struttura.
 - Controlli: audit-design 0 errori a 360/390/768/1280 (6 avvisi: spaziature fuori scala e favicon mancante); controlla-testi nessun problema. Prova a mano in Safari iPhone 17 Pro (simulatore) con un server finto in memoria: modifica e salvataggio, eliminazione con conferma e salvataggio, foglio "Modifiche non salvate", anteprima del sito, schede Foto, Booking, Tracce, Testi.
 - Parere ChatGPT: 6,5/10, poi 8/10. Applicato: conferma col nome, campo data a sinistra, Salva a 52px, indicatore del menu, "facoltativo", ordine delle tracce spiegato, margine di scorrimento sotto la barra. Scartato: alzare il contrasto (misurato, passa AA), "Nessuna prossima data · 17 passate" (punti centrali vietati dal design.md), "Salva modifiche" al posto di "Salva date".
 - Non provato: caricamento vero di una foto (il simulatore non ha file da scegliere) e il salvataggio sul server vero.
+
+### Nuovo ordine della home (12/12/2026)
+
+Richiesta di Edoardo: prossima uscita, ultima uscita, uscite passate, radio, live set, prossime date, date passate, Paradise, booking.
+- DISCREPANZA: ordine nuovo. "Prossima uscita" compare da sola quando una traccia ha la data di uscita nel futuro; "Prossime date" e "Date passate" sono due blocchi separati (prima si mostrava l'uno o l'altro), le passate tutte nel carosello. Un blocco senza contenuto sparisce.
+- FEATURE: sezione Live set con voce "Live" nel menu. Primo set: Sunset DJ Set al Mediterraneo Beach Resort (YouTube), copertina ritagliata dal video in foto/live-sunset-mediterraneo.jpg. Dati in content.json (liveSets); l'API li conserva quando si salva dal pannello, ma dal pannello non si modificano ancora.
+- FEATURE: blocco Paradise prima del booking: logo che porta a paradise.satoshiweb.it e icona Instagram di @danceintoparadise. Logo preso dal sito di Paradise (foto/paradise-logo.png).
+- DECISIONE di Edoardo: tolto "DJ & Producer" sotto il logo e tolte le icone play sopra le copertine.
+- Titolo "Tracce" delle uscite precedenti cambiato in "Uscite passate" / "Past releases" (anche nel pannello).
+- Aperto: l'icona Instagram in alto porta ancora a @danceintoparadise; Edoardo ha scelto di metterci l'Instagram di Antitesi, manca il nome utente.
+- Controlli: audit-design 0 errori a 360/390/1280 (avvisi preesistenti: copertine pesanti, apple-touch-icon, P.IVA); controlla-testi nessun problema; prova in Safari iPhone 17 Pro (simulatore): apertura, Radio, Live set, Date passate, Paradise, Booking; blocchi "Prossima uscita" e "Prossime date" provati con dati finti nel browser.

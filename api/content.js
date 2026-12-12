@@ -20,7 +20,7 @@ function unisci(precedente, arrivato) {
 }
 
 // I testi del sito che si possono cambiare dal pannello, per lingua.
-const CHIAVI_TESTI = ['listen', 'dates', 'releases', 'latestRelease', 'pastDates', 'booking', 'bookingCta',
+const CHIAVI_TESTI = ['listen', 'dates', 'releases', 'latestRelease', 'upcomingRelease', 'liveSets', 'pastDates', 'booking', 'bookingCta',
   'emptyDatesTitle', 'emptyDatesBody', 'title', 'description'];
 
 // Whitelisted shape so the panel can only set known fields.
@@ -34,6 +34,11 @@ function cleanContent(b) {
   const bio = b.bio || {};
   const radio = b.radio || {};
   const testi = b.testi || {};
+  // I live set non si cambiano ancora dal pannello: qui si tiene solo la
+  // forma, cosi' un salvataggio dal pannello non li cancella.
+  const liveSets = (Array.isArray(b.liveSets) ? b.liveSets : [])
+    .map(x => ({ title: s((x || {}).title), place: s((x || {}).place), url: s((x || {}).url), cover: s((x || {}).cover) }))
+    .filter(x => x.title && x.url);
   const testiLingua = (l) => {
     const src = testi[l] || {};
     const out = {};
@@ -65,6 +70,7 @@ function cleanContent(b) {
       visibile: radio.visibile !== false,
     },
     testi: { it: testiLingua('it'), en: testiLingua('en') },
+    liveSets,
     zaya: {
       title: s(zaya.title),
       albumUrl: s(zaya.albumUrl),

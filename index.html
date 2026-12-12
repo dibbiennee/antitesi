@@ -195,11 +195,6 @@
     background: var(--miniatura);
   }
   .item-cover > a, .item-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .item-play {
-    position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
-    color: #fff;
-  }
-  .item-play svg { width: 48px; height: 48px; fill: currentColor; filter: drop-shadow(0 1px 6px rgba(20, 14, 12, .55)); }
   .item-corpo {
     align-self: stretch; flex: 1; min-width: 0;
     display: flex; flex-direction: column; justify-content: center; gap: var(--s1);
@@ -272,8 +267,18 @@
   .event-subtitle { font: 500 .9375rem/1.35 var(--font-testo); color: var(--sabbia-2); }
   .event-links { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
   .events-list--passate .event-day, .events-list--passate .event-title { color: #D8CEC1; }
+  #prossime-blocco:not(.nascosta) + #passate-testa { margin-top: var(--s7); }
   .events-empty { padding: var(--s4); background: var(--scheda); border-radius: var(--s2); color: var(--sabbia-2); }
   .events-empty strong { display: block; margin-bottom: var(--s1); color: var(--sabbia); }
+
+  /* ---------- Paradise: logo e Instagram ---------- */
+  .paradise {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
+    padding: var(--s4) var(--s4) var(--s4) var(--s5); background: var(--scheda); border-radius: var(--s2);
+  }
+  .paradise-logo { display: block; width: min(60%, 220px); }
+  .paradise-logo img { display: block; width: 100%; height: auto; }
+  .paradise-logo:focus-visible, .paradise-ig:focus-visible { outline: 2px solid var(--tramonto); outline-offset: 4px; border-radius: var(--s1); }
 
   /* ---------- Booking ---------- */
   .booking { padding: var(--s5); background: var(--scheda); border-radius: var(--s2); }
@@ -354,7 +359,6 @@
       </svg>
       <span class="sr-only">ANTITESI</span>
     </h1>
-    <p class="tagline" data-i18n="tagline">DJ &amp; Producer</p>
 
     <h2 class="sr-only" data-i18n="listen">Ascolta</h2>
     <ul class="socials">
@@ -380,6 +384,7 @@
     <nav class="tabs" aria-label="Sezioni" data-i18n-aria="sectionsNav">
       <a class="tab is-active" href="#musica" data-tab="musica" data-i18n="tabMusic" aria-current="true">Tracce</a>
       <a class="tab" href="#radio" data-tab="radio" data-i18n="tabRadio">Radio</a>
+      <a class="tab" href="#live" data-tab="live" data-i18n="tabLive">Live</a>
       <a class="tab" href="#date" data-tab="date" data-i18n="tabDates">Date</a>
       <a class="tab" href="#contatti" data-tab="contatti" data-i18n="tabContact">Booking</a>
     </nav>
@@ -387,18 +392,22 @@
 
     <!-- MUSICA -->
     <section class="blocco" id="musica" data-sezione="">
-      <h2 class="blocco-titolo" data-i18n="latestRelease">Ultima uscita</h2>
+      <div class="nascosta" id="prossima-blocco">
+        <h2 class="blocco-titolo" data-i18n="upcomingRelease">Prossima uscita</h2>
+        <div class="lista" id="prossima-uscita"></div>
+      </div>
+      <h2 class="blocco-titolo" id="ultima-titolo" data-i18n="latestRelease">Ultima uscita</h2>
       <div class="lista" id="ultima-uscita"><article class="item uscita">
-        <div class="item-cover"><a href="https://open.spotify.com/track/6yTRX5ZiwBb4tArjxenYao?si=dw7QPfaLTAygzVRZWhGduw&amp;utm_source=copy-link" target="_blank" rel="noopener" tabindex="-1" aria-label="Ascolta su Spotify: Zaya"><img src="/locandine/f8015123-e032-466a-9b15-c7a2bfff72ba-7t8al9.jpeg" alt="" width="600" height="600" loading="lazy"><span class="item-play"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm36.44,110.66-48,32A8.05,8.05,0,0,1,112,168a8,8,0,0,1-8-8V96a8,8,0,0,1,12.44-6.66l48,32a8,8,0,0,1,0,13.32Z"></path></svg></span></a></div>
+        <div class="item-cover"><a href="https://open.spotify.com/track/6yTRX5ZiwBb4tArjxenYao?si=dw7QPfaLTAygzVRZWhGduw&amp;utm_source=copy-link" target="_blank" rel="noopener" tabindex="-1" aria-label="Ascolta su Spotify: Zaya"><img src="/locandine/f8015123-e032-466a-9b15-c7a2bfff72ba-7t8al9.jpeg" alt="" width="600" height="600" loading="lazy"></a></div>
         <div class="item-corpo">
           <h3 class="item-titolo">Zaya</h3>
           <p class="item-desc">Antitesi, 2026</p>
           <div class="pillole"><a class="pillola" href="https://open.spotify.com/track/6yTRX5ZiwBb4tArjxenYao?si=dw7QPfaLTAygzVRZWhGduw&amp;utm_source=copy-link" target="_blank" rel="noopener" aria-label="Ascolta su Spotify: Zaya"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"></path><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm31.07-46.26a8,8,0,0,1-10.81,3.33,42.79,42.79,0,0,0-40.52,0,8,8,0,0,1-7.48-14.14,59.33,59.33,0,0,1,55.48,0A8,8,0,0,1,159.07,169.74Zm32-56a8,8,0,0,1-10.83,3.29,110.62,110.62,0,0,0-104.46,0,8,8,0,0,1-7.54-14.12,126.67,126.67,0,0,1,119.54,0A8,8,0,0,1,191.06,113.76Zm-16,28a8,8,0,0,1-10.82,3.3,77.07,77.07,0,0,0-72.48,0,8,8,0,0,1-7.52-14.12,93,93,0,0,1,87.52,0A8,8,0,0,1,175.06,141.76Z"></path></svg><span>Ascolta</span></a></div>
         </div>
       </article></div>
-      <h2 class="blocco-titolo sotto" id="altre-titolo" data-i18n="releases">Altre uscite</h2>
+      <h2 class="blocco-titolo sotto" id="altre-titolo" data-i18n="releases">Uscite passate</h2>
       <div class="lista" id="tracks-list"><article class="item uscita">
-        <div class="item-cover"><a href="https://open.spotify.com/track/5XRz1r8qzohLCSNePTQZzh?si=9Fg5w21jQ3yVTx5yUukBaQ&amp;utm_source=copy-link" target="_blank" rel="noopener" tabindex="-1" aria-label="Ascolta su Spotify: Stranger"><img src="/locandine/Simple_Modern_Photography_Missed_Music_Album_Cover-t1nf6v" alt="" width="600" height="600" loading="lazy"><span class="item-play"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm36.44,110.66-48,32A8.05,8.05,0,0,1,112,168a8,8,0,0,1-8-8V96a8,8,0,0,1,12.44-6.66l48,32a8,8,0,0,1,0,13.32Z"></path></svg></span></a></div>
+        <div class="item-cover"><a href="https://open.spotify.com/track/5XRz1r8qzohLCSNePTQZzh?si=9Fg5w21jQ3yVTx5yUukBaQ&amp;utm_source=copy-link" target="_blank" rel="noopener" tabindex="-1" aria-label="Ascolta su Spotify: Stranger"><img src="/locandine/Simple_Modern_Photography_Missed_Music_Album_Cover-t1nf6v" alt="" width="600" height="600" loading="lazy"></a></div>
         <div class="item-corpo">
           <h3 class="item-titolo">Stranger</h3>
           <p class="item-desc">Antitesi, 2024</p>
@@ -420,16 +429,39 @@
       </div>
     </section>
 
+    <!-- LIVE SET -->
+    <section class="blocco" id="live" data-sezione="">
+      <h2 class="blocco-titolo" data-i18n="liveSets">Live set</h2>
+      <div class="lista" id="live-list"><article class="item">
+        <div class="item-cover"><a href="https://youtu.be/_HC_vttHJ4s" target="_blank" rel="noopener" tabindex="-1" aria-label="Guarda su YouTube: Sunset DJ Set"><img src="/foto/live-sunset-mediterraneo.jpg" alt="" width="600" height="600" loading="lazy"></a></div>
+        <div class="item-corpo">
+          <h3 class="item-titolo">Sunset DJ Set</h3>
+          <p class="item-desc">Mediterraneo Beach Resort</p>
+          <div class="pillole"><a class="pillola" href="https://youtu.be/_HC_vttHJ4s" target="_blank" rel="noopener" aria-label="Guarda su YouTube: Sunset DJ Set"><span>Guarda</span></a></div>
+        </div>
+      </article></div>
+    </section>
+
     <!-- DATE -->
     <section class="blocco" id="date" data-sezione="">
-      <div class="blocco-testa">
-        <h2 class="blocco-titolo" data-i18n="dates">Date passate</h2>
+      <div class="nascosta" id="prossime-blocco">
+        <div class="blocco-testa">
+          <h2 class="blocco-titolo" data-i18n="dates">Prossime date</h2>
+          <div class="frecce nascosta">
+            <button class="freccia" type="button" data-scorri="events-prossime" data-verso="-1" aria-label="Date precedenti" data-i18n-aria="prevDates" aria-disabled="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"></path></svg></button>
+            <button class="freccia" type="button" data-scorri="events-prossime" data-verso="1" aria-label="Date successive" data-i18n-aria="nextDates" aria-disabled="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"></path></svg></button>
+          </div>
+        </div>
+        <div class="events-list carosello" id="events-prossime" role="region" tabindex="0" aria-label="Prossime date" data-i18n-aria="dates"></div>
+      </div>
+      <div class="blocco-testa" id="passate-testa">
+        <h2 class="blocco-titolo" data-i18n="pastDates">Date passate</h2>
         <div class="frecce">
           <button class="freccia" type="button" data-scorri="events-list" data-verso="-1" aria-label="Date precedenti" data-i18n-aria="prevDates" aria-disabled="true"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"></path></svg></button>
           <button class="freccia" type="button" data-scorri="events-list" data-verso="1" aria-label="Date successive" data-i18n-aria="nextDates" aria-disabled="false"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"></path></svg></button>
         </div>
       </div>
-      <div class="events-list carosello events-list--passate" id="events-list" role="region" tabindex="0" aria-label="Date passate">
+      <div class="events-list carosello events-list--passate" id="events-list" role="region" tabindex="0" aria-label="Date passate" data-i18n-aria="pastDates">
       <article class="event-card">
         <div class="event-thumb"><div class="event-date-block">
             <span class="event-month">NOV</span>
@@ -507,7 +539,184 @@
           <p class="event-subtitle">Rome</p>
           
         </div>
+      </article>
+      <article class="event-card">
+        <div class="event-thumb"><div class="event-date-block">
+            <span class="event-month">OTT</span>
+            <span class="event-day">5</span>
+            <span class="event-year">2026</span>
+          </div></div>
+        <div class="event-info">
+          <h3 class="event-title">Zuma</h3>
+          
+          <p class="event-subtitle">Rome</p>
+          
+        </div>
+      </article>
+      <article class="event-card">
+        <div class="event-thumb"><div class="event-date-block">
+            <span class="event-month">SET</span>
+            <span class="event-day">30</span>
+            <span class="event-year">2026</span>
+          </div></div>
+        <div class="event-info">
+          <h3 class="event-title">Zuma</h3>
+          
+          <p class="event-subtitle">Rome</p>
+          
+        </div>
+      </article>
+      <article class="event-card">
+        <div class="event-thumb"><div class="event-date-block">
+            <span class="event-month">SET</span>
+            <span class="event-day">28</span>
+            <span class="event-year">2026</span>
+          </div></div>
+        <div class="event-info">
+          <h3 class="event-title">Zuma</h3>
+          
+          <p class="event-subtitle">Rome</p>
+          
+        </div>
+      </article>
+      <article class="event-card">
+        <div class="event-thumb"><div class="event-date-block">
+            <span class="event-month">SET</span>
+            <span class="event-day">22</span>
+            <span class="event-year">2026</span>
+          </div></div>
+        <div class="event-info">
+          <h3 class="event-title">Zuma</h3>
+          
+          <p class="event-subtitle">Rome</p>
+          
+        </div>
+      </article>
+      <article class="event-card">
+        <div class="event-thumb"><div class="event-date-block">
+            <span class="event-month">SET</span>
+            <span class="event-day">20</span>
+            <span class="event-year">2026</span>
+          </div></div>
+        <div class="event-info">
+          <h3 class="event-title">Zuma</h3>
+          
+          <p class="event-subtitle">Rome</p>
+          
+        </div>
+      </article>
+      <article class="event-card">
+        <div class="event-thumb"><div class="event-date-block">
+            <span class="event-month">SET</span>
+            <span class="event-day">17</span>
+            <span class="event-year">2026</span>
+          </div></div>
+        <div class="event-info">
+          <h3 class="event-title">Zuma</h3>
+          
+          <p class="event-subtitle">Rome</p>
+          
+        </div>
+      </article>
+      <article class="event-card">
+        <div class="event-thumb"><div class="event-date-block">
+            <span class="event-month">SET</span>
+            <span class="event-day">14</span>
+            <span class="event-year">2026</span>
+          </div></div>
+        <div class="event-info">
+          <h3 class="event-title">Zuma</h3>
+          
+          <p class="event-subtitle">Rome</p>
+          
+        </div>
+      </article>
+      <article class="event-card">
+        <div class="event-thumb"><div class="event-date-block event-date-block--range"><span class="event-month">LUG</span>
+           <span class="event-day-range">16–31</span>
+           <span class="event-year">2026</span></div></div>
+        <div class="event-info">
+          <h3 class="event-title">Zuma</h3>
+          
+          <p class="event-subtitle">Porto Cervo (SS)</p>
+          
+        </div>
+      </article>
+      <article class="event-card">
+        <div class="event-thumb"><div class="event-date-block">
+            <span class="event-month">GIU</span>
+            <span class="event-day">28</span>
+            <span class="event-year">2026</span>
+          </div></div>
+        <div class="event-info">
+          <h3 class="event-title">Singita</h3>
+          
+          <p class="event-subtitle">Monte Argentario (GR)</p>
+          
+        </div>
+      </article>
+      <article class="event-card">
+        <div class="event-thumb"><div class="event-date-block">
+            <span class="event-month">GIU</span>
+            <span class="event-day">21</span>
+            <span class="event-year">2026</span>
+          </div></div>
+        <div class="event-info">
+          <h3 class="event-title">Zuma</h3>
+          
+          <p class="event-subtitle">Rome</p>
+          
+        </div>
+      </article>
+      <article class="event-card">
+        <div class="event-thumb"><div class="event-date-block">
+            <span class="event-month">GIU</span>
+            <span class="event-day">7</span>
+            <span class="event-year">2026</span>
+          </div></div>
+        <div class="event-info">
+          <h3 class="event-title">Zuma</h3>
+          
+          <p class="event-subtitle">Rome</p>
+          
+        </div>
+      </article>
+      <article class="event-card">
+        <div class="event-thumb"><div class="event-date-block">
+            <span class="event-month">GIU</span>
+            <span class="event-day">4</span>
+            <span class="event-year">2026</span>
+          </div></div>
+        <div class="event-info">
+          <h3 class="event-title">Zuma</h3>
+          
+          <p class="event-subtitle">Rome</p>
+          
+        </div>
+      </article>
+      <article class="event-card">
+        <div class="event-thumb"><div class="event-date-block">
+            <span class="event-month">GIU</span>
+            <span class="event-day">2</span>
+            <span class="event-year">2026</span>
+          </div></div>
+        <div class="event-info">
+          <h3 class="event-title">Le Dune</h3>
+          <p class="event-subtitle">Sant'Agostino</p>
+          <p class="event-subtitle">Tarquinia (VT)</p>
+          
+        </div>
       </article></div>
+    </section>
+
+    <!-- PARADISE -->
+    <section class="blocco" id="paradise">
+      <h2 class="sr-only">Paradise</h2>
+      <div class="paradise">
+        <a class="paradise-logo" href="https://paradise.satoshiweb.it" target="_blank" rel="noopener"><img src="/foto/paradise-logo.png" alt="Paradise" width="786" height="247" loading="lazy"></a>
+        <a class="social paradise-ig" href="https://www.instagram.com/danceintoparadise" target="_blank" rel="noopener" aria-label="Instagram di Paradise, @danceintoparadise">
+          <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg></a>
+      </div>
     </section>
 
     <!-- CONTATTI -->
@@ -538,12 +747,17 @@
       tabDates: "Date",
       tabMusic: "Tracce",
       tabRadio: "Radio",
+      tabLive: "Live",
       tabContact: "Booking",
       listen: "Ascolta",
+      upcomingRelease: "Prossima uscita",
+      liveSets: "Live set",
+      watchShort: "Guarda",
+      watchCta: "Guarda su YouTube",
       dates: "Prossime date",
       pastDates: "Date passate",
       prevDates: "Date precedenti", nextDates: "Date successive", sectionsNav: "Sezioni", langNav: "Lingua", bookingLabel: "Booking:",
-      releases: "Altre uscite",
+      releases: "Uscite passate",
       latestRelease: "Ultima uscita",
       booking: "Booking",
       emptyDatesTitle: "Nessuna data in programma",
@@ -565,12 +779,17 @@
       tabDates: "Dates",
       tabMusic: "Tracks",
       tabRadio: "Radio",
+      tabLive: "Live",
       tabContact: "Booking",
       listen: "Listen",
+      upcomingRelease: "Upcoming release",
+      liveSets: "Live sets",
+      watchShort: "Watch",
+      watchCta: "Watch on YouTube",
       dates: "Upcoming dates",
       pastDates: "Past dates",
       prevDates: "Previous dates", nextDates: "Next dates", sectionsNav: "Sections", langNav: "Language", bookingLabel: "Booking:",
-      releases: "More releases",
+      releases: "Past releases",
       latestRelease: "Latest release",
       booking: "Booking",
       emptyDatesTitle: "No upcoming dates",
@@ -630,6 +849,7 @@
     applyBio();
     loadEvents();
     renderTracks();
+    renderLive();
   }
 
   // La bio sta in content.json, quindi si aggiorna dal pannello senza
@@ -713,6 +933,8 @@
       const ri = radioCover && radioCover.querySelector('img');
       if (ri && r.cover) ri.src = r.cover;
     }
+    renderLive();
+
     if (l.instagramHandle) {
       const ig = document.querySelector('[data-platform="instagram"] .label');
       if (ig) ig.textContent = 'Instagram ' + l.instagramHandle;
@@ -743,6 +965,31 @@
   applySiteContent();
   loadTracks();
 
+  // ===== LIVE SET (content.json, chiave liveSets) =====
+  // Finche' l'API non risponde resta la lista scritta nel sorgente.
+  function renderLive() {
+    const list = document.getElementById('live-list');
+    const sez = document.getElementById('live');
+    const voce = document.querySelector('.tab[data-tab="live"]');
+    if (!list || !SITE_CARICATO || !Array.isArray(SITE.liveSets)) return;
+    const t = I18N[currentLang];
+    const sets = SITE.liveSets.filter(x => x && x.url && x.title);
+    list.innerHTML = sets.map(x => {
+      const etichetta = `${escapeHtml(t.watchCta)}: ${escapeHtml(x.title)}`;
+      const img = x.cover ? `<img src="${escapeHtml(x.cover)}" alt="" width="600" height="600" loading="lazy">` : '';
+      return `<article class="item">
+        <div class="item-cover"><a href="${escapeHtml(x.url)}" target="_blank" rel="noopener" tabindex="-1" aria-label="${etichetta}">${img}</a></div>
+        <div class="item-corpo">
+          <h3 class="item-titolo">${escapeHtml(x.title)}</h3>
+          ${x.place ? `<p class="item-desc">${escapeHtml(x.place)}</p>` : ''}
+          <div class="pillole"><a class="pillola" href="${escapeHtml(x.url)}" target="_blank" rel="noopener" aria-label="${etichetta}"><span>${escapeHtml(t.watchShort)}</span></a></div>
+        </div>
+      </article>`;
+    }).join('');
+    if (sez) sez.classList.toggle('nascosta', !sets.length);
+    if (voce) voce.classList.toggle('nascosta', !sets.length);
+  }
+
   // ===== EVENTS LOADER =====
   async function loadEvents() {
     const list = document.getElementById('events-list');
@@ -764,38 +1011,32 @@
       const today = new Date();
       today.setHours(0, 0, 0, 0);
 
-      const upcoming = (events || [])
-        .filter(e => e && e.date)
+      const valide = (events || []).filter(e => e && e.date);
+      const upcoming = valide
         .filter(e => new Date(e.endDate || e.date) >= today)
         .sort((a, b) => new Date(a.date) - new Date(b.date));
+      const passate = valide
+        .filter(e => new Date(e.endDate || e.date) < today)
+        .sort((a, b) => new Date(b.date) - new Date(a.date));
 
-      const titolo = document.querySelector('#date .blocco-titolo');
+      // Prossime date in cima, passate sotto. Un blocco vuoto sparisce.
+      const prossime = document.getElementById('events-prossime');
+      const prossimeBlocco = document.getElementById('prossime-blocco');
+      if (prossime) prossime.innerHTML = upcoming.map(e => renderEventCard(e, false)).join('');
+      if (prossimeBlocco) prossimeBlocco.classList.toggle('nascosta', !upcoming.length);
 
-      if (upcoming.length === 0) {
-        // Nessuna serata in arrivo: si mostrano le ultime fatte, dalla piu'
-        // recente, come prova che suona davvero. Non vanno nei dati
-        // strutturati: per i motori un evento passato non e' un evento.
-        const passate = (events || [])
-          .filter(e => e && e.date)
-          .filter(e => new Date(e.endDate || e.date) < today)
-          .sort((a, b) => new Date(b.date) - new Date(a.date))
-          .slice(0, 6);
-        datiStrutturatiEventi([]);
-        if (!passate.length) { list.innerHTML = emptyState; return; }
-        list.classList.add('events-list--passate');
-        if (titolo) titolo.textContent = t.pastDates;
-        list.setAttribute('aria-label', t.pastDates);
-        list.innerHTML = passate.map(e => renderEventCard(e, true)).join('');
-        aggiornaFrecce();
-        return;
+      const passateTesta = document.getElementById('passate-testa');
+      list.innerHTML = passate.map(e => renderEventCard(e, true)).join('');
+      list.classList.toggle('nascosta', !passate.length);
+      if (passateTesta) passateTesta.classList.toggle('nascosta', !passate.length);
+      if (!upcoming.length && !passate.length) {
+        list.classList.remove('nascosta');
+        list.innerHTML = emptyState;
       }
 
-      list.classList.remove('events-list--passate');
-      if (titolo) titolo.textContent = t.dates;
-      list.setAttribute('aria-label', t.dates);
-      list.innerHTML = upcoming.map(e => renderEventCard(e, false)).join('');
-      aggiornaFrecce();
+      // Nei dati strutturati solo le serate in arrivo: un evento passato non e' un evento.
       datiStrutturatiEventi(upcoming);
+      aggiornaFrecce();
     } catch (err) {
       list.innerHTML = emptyState;
       // se la pagina dice che non ci sono date, non devono dirlo
@@ -1038,15 +1279,13 @@
     const tracks = TRACKS.slice().sort(trackSort);
 
     // Ogni traccia: copertina che sporge sulla scheda, titolo, anno, Ascolta.
-    const PLAY_TONDO = '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm36.44,110.66-48,32A8.05,8.05,0,0,1,112,168a8,8,0,0,1-8-8V96a8,8,0,0,1,12.44-6.66l48,32a8,8,0,0,1,0,13.32Z"/></svg>';
     const scheda = (tr) => {
       const anno = tr.date ? String(tr.date).slice(0, 4) : '';
       const img = tr.cover
         ? `<img src="${escapeHtml(tr.cover)}" alt="" width="600" height="600" loading="lazy">`
         : '';
-      const segno = tr.clip ? '' : `<span class="item-play">${PLAY_TONDO}</span>`;
       const copertina = tr.link
-        ? `<a href="${escapeHtml(tr.link)}" target="_blank" rel="noopener" tabindex="-1" aria-label="${escapeHtml(t.listenCta)}: ${escapeHtml(tr.title)}">${img}${segno}</a>`
+        ? `<a href="${escapeHtml(tr.link)}" target="_blank" rel="noopener" tabindex="-1" aria-label="${escapeHtml(t.listenCta)}: ${escapeHtml(tr.title)}">${img}</a>`
         : `${img}`;
       const play = tr.clip ? `
         <button class="mini-play" type="button" aria-label="Play preview" data-clip="${escapeHtml(tr.clip)}">
@@ -1065,9 +1304,24 @@
         </div>
       </article>`;
     };
+    // Una traccia con la data di uscita nel futuro e' la prossima uscita:
+    // sta in cima, e le altre si dividono in ultima e precedenti.
+    const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+    const futura = tr => tr.date && new Date(tr.date) > oggi;
+    const inArrivo = tracks.filter(futura).sort((a, b) => new Date(a.date) - new Date(b.date));
+    const uscite = tracks.filter(tr => !futura(tr));
+    const prossima = document.getElementById('prossima-uscita');
+    if (prossima) prossima.innerHTML = inArrivo.map(scheda).join('');
+    const prossimaBlocco = document.getElementById('prossima-blocco');
+    if (prossimaBlocco) prossimaBlocco.classList.toggle('nascosta', !inArrivo.length);
     const ultima = document.getElementById('ultima-uscita');
-    if (ultima) ultima.innerHTML = tracks.length ? scheda(tracks[0]) : '';
-    const altre = tracks.slice(1);
+    if (ultima) ultima.innerHTML = uscite.length ? scheda(uscite[0]) : '';
+    const ultimaTitolo = document.getElementById('ultima-titolo');
+    if (ultimaTitolo) {
+      ultimaTitolo.classList.toggle('nascosta', !uscite.length);
+      ultimaTitolo.classList.toggle('sotto', inArrivo.length > 0);
+    }
+    const altre = uscite.slice(1);
     list.innerHTML = altre.map(scheda).join('');
     const altreTitolo = document.getElementById('altre-titolo');
     if (altreTitolo) altreTitolo.classList.toggle('nascosta', !altre.length);

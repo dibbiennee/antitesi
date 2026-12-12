@@ -31,7 +31,7 @@
     "it": {
       "listen": "Ascolta",
       "dates": "Prossime date",
-      "releases": "Tracce",
+      "releases": "Uscite passate",
       "booking": "Booking",
       "bookingCta": "Scrivi ad Antitesi",
       "emptyDatesTitle": "Nessuna data in programma",
@@ -42,7 +42,7 @@
     "en": {
       "listen": "Listen",
       "dates": "Upcoming dates",
-      "releases": "Tracks",
+      "releases": "Past releases",
       "booking": "Booking",
       "bookingCta": "Get in touch",
       "emptyDatesTitle": "No upcoming dates",
@@ -55,5 +55,13 @@
     "title": "",
     "albumUrl": "",
     "clipUrl": ""
-  }
+  },
+  "liveSets": [
+    {
+      "title": "Sunset DJ Set",
+      "place": "Mediterraneo Beach Resort",
+      "url": "https://youtu.be/_HC_vttHJ4s",
+      "cover": "/foto/live-sunset-mediterraneo.jpg"
+    }
+  ]
 }
