@@ -271,14 +271,28 @@
   .events-empty { padding: var(--s4); background: var(--scheda); border-radius: var(--s2); color: var(--sabbia-2); }
   .events-empty strong { display: block; margin-bottom: var(--s1); color: var(--sabbia); }
 
-  /* ---------- Paradise: logo e Instagram ---------- */
+  /* ---------- Live set: video che parte nella pagina ---------- */
+  .video { display: flex; flex-direction: column; background: var(--scheda); border-radius: var(--s2); overflow: hidden; }
+  .video-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .video-corpo { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s4); }
+
+  /* ---------- Paradise: un format suo, con i colori suoi ---------- */
   .paradise {
-    display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
-    padding: var(--s4) var(--s4) var(--s4) var(--s5); background: var(--scheda); border-radius: var(--s2);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: var(--s7) var(--s5) var(--s6);
+    background: #3A0F0C; border: 1px solid rgba(239, 230, 216, .12); border-radius: var(--s2);
   }
-  .paradise-logo { display: block; width: min(60%, 220px); }
+  .paradise-sopra { font: 500 .9375rem/1.35 var(--font-testo); color: rgba(239, 230, 216, .78); }
+  .paradise-logo { margin: var(--s3) 0 var(--s5); line-height: 0; width: min(80%, 300px); }
+  .paradise-logo a { display: block; }
   .paradise-logo img { display: block; width: 100%; height: auto; }
-  .paradise-logo:focus-visible, .paradise-ig:focus-visible { outline: 2px solid var(--tramonto); outline-offset: 4px; border-radius: var(--s1); }
+  .paradise-logo a:focus-visible { outline: 2px solid var(--sabbia); outline-offset: 6px; border-radius: var(--s1); }
+  .paradise-azioni { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
+  .paradise .pillola { color: var(--sabbia); }
+  .paradise .pillola::before { border-color: rgba(239, 230, 216, .55); }
+  .paradise .pillola:hover { color: #3A0F0C; }
+  .paradise .pillola:hover::before { background: var(--sabbia); border-color: var(--sabbia); }
 
   /* ---------- Booking ---------- */
   .booking { padding: var(--s5); background: var(--scheda); border-radius: var(--s2); }
@@ -431,12 +445,11 @@
     <!-- LIVE SET -->
     <section class="blocco" id="live" data-sezione="">
       <h2 class="blocco-titolo" data-i18n="liveSets">Live set</h2>
-      <div class="lista" id="live-list"><article class="item">
-        <div class="item-cover"><a href="https://youtu.be/_HC_vttHJ4s" target="_blank" rel="noopener" tabindex="-1" aria-label="Guarda su YouTube: Sunset DJ Set"><img src="/foto/live-sunset-mediterraneo.jpg" alt="" width="600" height="600" loading="lazy"></a></div>
-        <div class="item-corpo">
+      <div class="lista" id="live-list"><article class="video">
+        <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/_HC_vttHJ4s?rel=0&amp;playsinline=1" title="Sunset DJ Set" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="video-corpo">
           <h3 class="item-titolo">Sunset DJ Set</h3>
           <p class="item-desc">Mediterraneo Beach Resort</p>
-          <div class="pillole"><a class="pillola" href="https://youtu.be/_HC_vttHJ4s" target="_blank" rel="noopener" aria-label="Guarda su YouTube: Sunset DJ Set"><span>Guarda</span></a></div>
         </div>
       </article></div>
     </section>
@@ -710,11 +723,13 @@
 
     <!-- PARADISE -->
     <section class="blocco" id="paradise">
-      <h2 class="sr-only">Paradise</h2>
       <div class="paradise">
-        <a class="paradise-logo" href="https://paradise.satoshiweb.it" target="_blank" rel="noopener"><img src="/foto/paradise-logo.png" alt="Paradise" width="786" height="247" loading="lazy"></a>
-        <a class="social paradise-ig" href="https://www.instagram.com/danceintoparadise" target="_blank" rel="noopener" aria-label="Instagram di Paradise, @danceintoparadise">
-          <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg></a>
+        <p class="paradise-sopra" data-i18n="paradiseLine">Il format di Antitesi</p>
+        <h2 class="paradise-logo"><a href="https://paradise.satoshiweb.it" target="_blank" rel="noopener"><img src="/foto/paradise-logo.png" alt="Paradise" width="786" height="247" loading="lazy"></a></h2>
+        <div class="paradise-azioni">
+          <a class="pillola" href="https://paradise.satoshiweb.it" target="_blank" rel="noopener" data-i18n="paradiseCta">Scopri Paradise</a>
+          <a class="pillola" href="https://www.instagram.com/danceintoparadise" target="_blank" rel="noopener" aria-label="Instagram di Paradise, @danceintoparadise"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg><span>@danceintoparadise</span></a>
+        </div>
       </div>
     </section>
 
@@ -750,6 +765,9 @@
       tabContact: "Booking",
       listen: "Ascolta",
       upcomingRelease: "Prossima uscita",
+      paradiseLine: "Il format di Antitesi",
+      paradiseCta: "Scopri Paradise",
+      watchVideo: "Guarda",
       liveSets: "Live set",
       watchShort: "Guarda",
       watchCta: "Guarda su YouTube",
@@ -782,6 +800,9 @@
       tabContact: "Booking",
       listen: "Listen",
       upcomingRelease: "Upcoming release",
+      paradiseLine: "Antitesi's own format",
+      paradiseCta: "Discover Paradise",
+      watchVideo: "Watch",
       liveSets: "Live sets",
       watchShort: "Watch",
       watchCta: "Watch on YouTube",
@@ -965,6 +986,11 @@
   loadTracks();
 
   // ===== LIVE SET (content.json, chiave liveSets) =====
+  function idYouTube(url) {
+    const m = String(url || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/))([\w-]{11})/);
+    return m ? m[1] : '';
+  }
+  // Il video di YouTube si carica quando ci si avvicina scorrendo (loading=lazy)
   // Finche' l'API non risponde resta la lista scritta nel sorgente.
   function renderLive() {
     const list = document.getElementById('live-list');
@@ -974,6 +1000,16 @@
     const t = I18N[currentLang];
     const sets = SITE.liveSets.filter(x => x && x.url && x.title);
     list.innerHTML = sets.map(x => {
+      const yt = idYouTube(x.url);
+      if (yt) {
+        return `<article class="video">
+        <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}?rel=0&playsinline=1" title="${escapeHtml(x.title)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="video-corpo">
+          <h3 class="item-titolo">${escapeHtml(x.title)}</h3>
+          ${x.place ? `<p class="item-desc">${escapeHtml(x.place)}</p>` : ''}
+        </div>
+      </article>`;
+      }
       const etichetta = `${escapeHtml(t.watchCta)}: ${escapeHtml(x.title)}`;
       const img = x.cover ? `<img src="${escapeHtml(x.cover)}" alt="" width="600" height="600" loading="lazy">` : '';
       return `<article class="item">
