@@ -118,3 +118,4 @@ Richiesta di Edoardo: prossima uscita, ultima uscita, uscite passate, radio, liv
 - Booking: titolo ridotto a 2rem, in proporzione con i titoli di sezione; bottone a 52px.
 - Footer separato dal booking con un filetto (come quello sopra il booking).
 - Paradise: scheda meno alta (logo più piccolo, meno spazio), stessa larghezza.
+- Footer: 'by satoshiweb.it' sostituito con la firma Satoshi Web (Realizzato da / Powered by + logo), blocco da ~/Lavoro/satoshi/firma-satoshi.
