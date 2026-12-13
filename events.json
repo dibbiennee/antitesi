@@ -32,6 +32,11 @@
     "city": "Porto Cervo (SS)"
   },
   {
+    "date": "2026-08-22",
+    "venue": "Plastik",
+    "city": "Ibiza (ESP)"
+  },
+  {
     "date": "2026-09-14",
     "title": "Zuma",
     "city": "Rome"
@@ -103,8 +108,9 @@
     "city": "Civitavecchia (RM)"
   },
   {
-    "date": "2026-08-22",
-    "venue": "Plastik",
-    "city": "Ibiza (ESP)"
+    "date": "2026-04-26",
+    "title": "Paradise",
+    "venue": "Mediterraneo Beach Resort",
+    "city": "Santa Marinella (RM)"
   }
 ]
