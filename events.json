@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-04-26",
+    "title": "Paradise",
+    "venue": "Mediterraneo Beach Resort",
+    "city": "Santa Marinella (RM)"
+  },
+  {
     "date": "2026-06-02",
     "title": "Paradise",
     "venue": "Le Dune",
@@ -108,9 +114,9 @@
     "city": "Civitavecchia (RM)"
   },
   {
-    "date": "2026-04-26",
+    "date": "2026-12-19",
     "title": "Paradise",
-    "venue": "Mediterraneo Beach Resort",
-    "city": "Santa Marinella (RM)"
+    "venue": "Esterina",
+    "city": "Civitavecchia (RM)"
   }
 ]
