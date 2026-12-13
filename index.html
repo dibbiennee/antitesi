@@ -128,9 +128,9 @@
   }
   .lang button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--notte), 0 0 0 4px var(--sabbia); }
   .lang button {
-    min-width: 44px; min-height: 44px; border: 0; border-radius: var(--r-pillola);
+    position: relative; min-width: 36px; min-height: 36px; border: 0; border-radius: var(--r-pillola);
     background: transparent; color: var(--sabbia);
-    font: 700 .8125rem/1 var(--font-testo); cursor: pointer;
+    font: 700 .75rem/1 var(--font-testo); cursor: pointer;
   }
   .lang button.is-active { background: var(--sabbia); color: var(--notte); }
 
@@ -276,48 +276,22 @@
   .video-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
   .video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 
-  /* ---------- Paradise: scheda a se', blu del mare la sera ---------- */
-  .paradise {
-    display: flex; flex-direction: column; align-items: center; text-align: center;
-    padding: var(--s5) var(--s4);
-    background: #1F4A61; border: 1px solid rgba(239, 230, 216, .16); border-radius: var(--s2);
-  }
-  .paradise-logo { margin: 0 0 var(--s3); line-height: 0; width: min(56%, 210px); }
-  .paradise-logo a { display: block; }
-  .paradise-logo img { display: block; width: 100%; height: auto; }
-  .paradise-logo a:focus-visible { outline: 2px solid var(--sabbia); outline-offset: 6px; border-radius: var(--s1); }
-  .paradise-azioni { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
-  .paradise .pillola { color: var(--sabbia); }
-  .paradise .pillola::before { border-color: rgba(239, 230, 216, .55); }
-  .paradise .pillola:hover { color: #1F4A61; }
-  .paradise .pillola:hover::before { background: var(--sabbia); border-color: var(--sabbia); }
+  /* ---------- Paradise: come una traccia, copertina blu col logo ---------- */
+  .paradise-cover { background: #1F4A61; }
+  .paradise-cover > a { display: flex; align-items: center; justify-content: center; padding: var(--s3); }
+  .paradise-cover img { width: 100%; height: auto; object-fit: contain; }
 
-  /* ---------- Booking: la chiusura della pagina ---------- */
-  .booking {
-    display: flex; flex-direction: column; align-items: center; text-align: center;
-    padding: var(--s7) 0 0; border-top: 1px solid rgba(239, 230, 216, .14);
-  }
-  .booking-titolo {
-    font: 600 2rem/1.1 var(--font-titoli); text-transform: uppercase;
-    letter-spacing: .01em; color: var(--sabbia);
-  }
-  .bio { color: var(--sabbia-2); font-size: 1rem; line-height: 1.55; margin-top: var(--s4); max-width: 48ch; }
+  /* ---------- Booking: una scheda con la mail ---------- */
+  .bio { color: var(--sabbia-2); font-size: 1rem; line-height: 1.55; margin-bottom: var(--s4); max-width: 48ch; }
   .bio[hidden] { display: none; }
-  .booking-cta {
-    display: inline-flex; align-items: center; justify-content: center; margin-top: var(--s5);
-    width: min(100%, 300px); min-height: 52px; padding: 0 var(--s5); border-radius: var(--r-pillola);
-    background: var(--tramonto); color: var(--notte); font: 700 1rem/1 var(--font-testo);
-    transition: transform var(--t-veloce);
-  }
-  .booking-cta:active { transform: scale(.98); }
-  .booking-cta:focus-visible { outline: 2px solid var(--sabbia); outline-offset: 4px; }
-  .booking-email { margin-top: var(--s3); font: 500 .9375rem/1.4 var(--font-testo); }
+  .booking { padding: var(--s3) var(--s4); background: var(--scheda); border-radius: var(--s2); }
+  .booking-email { font: 700 1rem/1.4 var(--font-testo); }
   .booking-email a {
-    display: inline-flex; align-items: center; min-height: 44px; color: var(--sabbia-2);
-    text-decoration: underline; text-decoration-color: rgba(239, 230, 216, .3); text-underline-offset: 4px;
+    display: inline-flex; align-items: center; min-height: 44px; color: var(--tramonto);
+    text-decoration: underline; text-decoration-color: rgba(240, 136, 62, .4); text-underline-offset: 4px;
     overflow-wrap: anywhere;
   }
-  .booking-email a:hover { color: var(--sabbia); text-decoration-color: var(--tramonto); }
+  .booking-email a:hover { text-decoration-color: var(--tramonto); }
 
   footer {
     display: flex; flex-direction: column; align-items: center; gap: 0;
@@ -433,7 +407,7 @@
         <div class="item-corpo">
           <h3 class="item-titolo">Zaya</h3>
           <p class="item-desc">2026</p>
-          <div class="pillole"><a class="pillola" href="https://open.spotify.com/track/6yTRX5ZiwBb4tArjxenYao?si=dw7QPfaLTAygzVRZWhGduw&amp;utm_source=copy-link" target="_blank" rel="noopener" aria-label="Ascolta su Spotify: Zaya"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"></path><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm31.07-46.26a8,8,0,0,1-10.81,3.33,42.79,42.79,0,0,0-40.52,0,8,8,0,0,1-7.48-14.14,59.33,59.33,0,0,1,55.48,0A8,8,0,0,1,159.07,169.74Zm32-56a8,8,0,0,1-10.83,3.29,110.62,110.62,0,0,0-104.46,0,8,8,0,0,1-7.54-14.12,126.67,126.67,0,0,1,119.54,0A8,8,0,0,1,191.06,113.76Zm-16,28a8,8,0,0,1-10.82,3.3,77.07,77.07,0,0,0-72.48,0,8,8,0,0,1-7.52-14.12,93,93,0,0,1,87.52,0A8,8,0,0,1,175.06,141.76Z"></path></svg><span>Ascolta</span></a></div>
+          <div class="pillole"><a class="pillola" href="https://open.spotify.com/track/6yTRX5ZiwBb4tArjxenYao?si=dw7QPfaLTAygzVRZWhGduw&amp;utm_source=copy-link" target="_blank" rel="noopener" aria-label="Ascolta su Spotify: Zaya"><span>Ascolta</span></a></div>
         </div>
       </article></div>
       <h2 class="blocco-titolo sotto" id="altre-titolo" data-i18n="releases">Uscite passate</h2>
@@ -442,7 +416,7 @@
         <div class="item-corpo">
           <h3 class="item-titolo">Stranger</h3>
           <p class="item-desc">2024</p>
-          <div class="pillole"><a class="pillola" href="https://open.spotify.com/track/5XRz1r8qzohLCSNePTQZzh?si=9Fg5w21jQ3yVTx5yUukBaQ&amp;utm_source=copy-link" target="_blank" rel="noopener" aria-label="Ascolta su Spotify: Stranger"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"></path><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm31.07-46.26a8,8,0,0,1-10.81,3.33,42.79,42.79,0,0,0-40.52,0,8,8,0,0,1-7.48-14.14,59.33,59.33,0,0,1,55.48,0A8,8,0,0,1,159.07,169.74Zm32-56a8,8,0,0,1-10.83,3.29,110.62,110.62,0,0,0-104.46,0,8,8,0,0,1-7.54-14.12,126.67,126.67,0,0,1,119.54,0A8,8,0,0,1,191.06,113.76Zm-16,28a8,8,0,0,1-10.82,3.3,77.07,77.07,0,0,0-72.48,0,8,8,0,0,1-7.52-14.12,93,93,0,0,1,87.52,0A8,8,0,0,1,175.06,141.76Z"></path></svg><span>Ascolta</span></a></div>
+          <div class="pillole"><a class="pillola" href="https://open.spotify.com/track/5XRz1r8qzohLCSNePTQZzh?si=9Fg5w21jQ3yVTx5yUukBaQ&amp;utm_source=copy-link" target="_blank" rel="noopener" aria-label="Ascolta su Spotify: Stranger"><span>Ascolta</span></a></div>
         </div>
       </article></div>
     </section>
@@ -776,21 +750,23 @@
 
     <!-- PARADISE -->
     <section class="blocco" id="paradise">
-      <div class="paradise">
-        <h2 class="paradise-logo"><a href="https://paradise.satoshiweb.it" target="_blank" rel="noopener"><img src="/foto/paradise-logo.png" alt="Paradise" width="786" height="247" loading="lazy"></a></h2>
-        <div class="paradise-azioni">
-          <a class="pillola" href="https://paradise.satoshiweb.it" target="_blank" rel="noopener" data-i18n="paradiseCta">Scopri Paradise</a>
-          <a class="pillola" href="https://www.instagram.com/danceintoparadise" target="_blank" rel="noopener" aria-label="Instagram di Paradise, @danceintoparadise"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg><span>@danceintoparadise</span></a>
+      <h2 class="blocco-titolo">Paradise</h2>
+      <div class="item">
+        <div class="item-cover paradise-cover"><a href="https://paradise.satoshiweb.it" target="_blank" rel="noopener" tabindex="-1" aria-label="Paradise"><img src="/foto/paradise-logo.png" alt="" width="786" height="247" loading="lazy"></a></div>
+        <div class="item-corpo">
+          <div class="pillole">
+            <a class="pillola" href="https://paradise.satoshiweb.it" target="_blank" rel="noopener" data-i18n="paradiseCta">Scopri Paradise</a>
+            <a class="pillola" href="https://www.instagram.com/danceintoparadise" target="_blank" rel="noopener" aria-label="Instagram di Paradise, @danceintoparadise"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg><span>@danceintoparadise</span></a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- CONTATTI -->
     <section class="blocco" id="contatti" data-sezione="">
+      <h2 class="blocco-titolo" data-i18n="booking">Booking</h2>
+      <p class="bio" id="bio" hidden=""></p>
       <div class="booking">
-        <h2 class="booking-titolo" data-i18n="booking">Booking</h2>
-        <p class="bio" id="bio" hidden=""></p>
-        <a class="booking-cta" href="mailto:contactantitesi@gmail.com?subject=Booking%20Antitesi" data-i18n="bookingCta">Scrivi ad Antitesi</a>
         <p class="booking-email"><a href="mailto:contactantitesi@gmail.com">contactantitesi@gmail.com</a></p>
       </div>
     </section>
@@ -1379,7 +1355,7 @@
           <svg viewBox="0 0 256 256" aria-hidden="true" class="icon-pause"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM112,160a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0Zm48,0a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0Z"/></svg>
         </button>` : '';
       const ascolta = tr.link
-        ? `<div class="pillole"><a class="pillola" href="${escapeHtml(tr.link)}" target="_blank" rel="noopener" aria-label="${escapeHtml(t.listenCta)}: ${escapeHtml(tr.title)}">${SPOTIFY_ICON}<span>${escapeHtml(t.listenShort)}</span></a></div>`
+        ? `<div class="pillole"><a class="pillola" href="${escapeHtml(tr.link)}" target="_blank" rel="noopener" aria-label="${escapeHtml(t.listenCta)}: ${escapeHtml(tr.title)}"><span>${escapeHtml(t.listenShort)}</span></a></div>`
         : '';
       return `<article class="item uscita">
         <div class="item-cover">${copertina}${play}</div>
