@@ -121,3 +121,4 @@ Richiesta di Edoardo: prossima uscita, ultima uscita, uscite passate, radio, liv
 - Footer: 'by satoshiweb.it' sostituito con la firma Satoshi Web (Realizzato da / Powered by + logo), blocco da ~/Lavoro/satoshi/firma-satoshi.
 - Instagram in alto: @filipponocchia (prima puntava a @danceintoparadise, che resta solo nella scheda Paradise).
 - 13/12: Ascolta senza icona; IT/EN piu' piccolo (36px, area di tocco 44); Paradise come una traccia (copertina blu col logo, Scopri Paradise e IG); Booking come sezione normale con la mail in una scheda.
+- 13/12 dopo parere ChatGPT (6,5/10): menu intero senza voce tagliata, Scopri Paradise pieno (azione principale), firma Satoshi piu' piccola e footer piu' corto.

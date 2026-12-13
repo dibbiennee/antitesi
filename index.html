@@ -149,16 +149,16 @@
   .contenuto { position: relative; }
   .tabs {
     position: sticky; top: 0; z-index: 20;
-    display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none;
+    display: flex; justify-content: space-between; gap: var(--s1); overflow-x: auto; scrollbar-width: none;
     padding: var(--s2) var(--s2);
     background: rgba(20, 14, 12, .94);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   }
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
-    flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3);
+    flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s2);
     border-radius: var(--s2);
-    font: 500 1rem/1 var(--font-testo); text-transform: uppercase;
+    font: 500 .9375rem/1 var(--font-testo); text-transform: uppercase;
     color: var(--sabbia-2);
     transition: color var(--t-veloce), background-color var(--t-veloce);
   }
@@ -278,6 +278,9 @@
 
   /* ---------- Paradise: come una traccia, copertina blu col logo ---------- */
   .paradise-cover { background: #1F4A61; }
+  .pillola.piena { color: var(--notte); background: var(--tramonto); border-radius: var(--r-pillola); padding: 0 var(--s4); }
+  .pillola.piena::before { display: none; }
+  .pillola.piena:hover { color: var(--notte); }
   .paradise-cover > a { display: flex; align-items: center; justify-content: center; padding: var(--s3); }
   .paradise-cover img { width: 100%; height: auto; object-fit: contain; }
 
@@ -295,7 +298,7 @@
 
   footer {
     display: flex; flex-direction: column; align-items: center; gap: 0;
-    margin: var(--s7) var(--s4) 0; padding: var(--s5) 0 var(--s7);
+    margin: var(--s7) var(--s4) 0; padding: var(--s5) 0 var(--s5);
     border-top: 1px solid rgba(239, 230, 216, .14);
     color: var(--sabbia-2); font-size: .8125rem; text-align: center;
   }
@@ -755,7 +758,7 @@
         <div class="item-cover paradise-cover"><a href="https://paradise.satoshiweb.it" target="_blank" rel="noopener" tabindex="-1" aria-label="Paradise"><img src="/foto/paradise-logo.png" alt="" width="786" height="247" loading="lazy"></a></div>
         <div class="item-corpo">
           <div class="pillole">
-            <a class="pillola" href="https://paradise.satoshiweb.it" target="_blank" rel="noopener" data-i18n="paradiseCta">Scopri Paradise</a>
+            <a class="pillola piena" href="https://paradise.satoshiweb.it" target="_blank" rel="noopener" data-i18n="paradiseCta">Scopri Paradise</a>
             <a class="pillola" href="https://www.instagram.com/danceintoparadise" target="_blank" rel="noopener" aria-label="Instagram di Paradise, @danceintoparadise"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg><span>@danceintoparadise</span></a>
           </div>
         </div>
@@ -775,7 +778,7 @@
 
     <footer>
       <span>© 2026 antitesi</span>
-      <div class="sw-firma" style="--sw-fondo:transparent;--sw-testo:var(--sabbia);--sw-linea:transparent;--sw-spazio:var(--s4)">
+      <div class="sw-firma" style="--sw-fondo:transparent;--sw-testo:var(--sabbia);--sw-linea:transparent;--sw-spazio:var(--s3);--sw-larghezza:140px">
   <p class="sw-firma__pre" data-i18n="credit">Realizzato da</p>
   <a class="sw-firma__link" href="https://satoshiweb.it/" rel="nofollow"><span class="sw-firma__nome">Satoshi Web</span><svg class="sw-firma__logo" viewBox="0 0 1401.5 300" aria-hidden="true" focusable="false"><g transform="scale(.83333) translate(-96 -70)" class="sw-firma__segno"><path d="M354.4 156.8L353.7 151.3 352.3 144.9 350.4 138.7 347.9 132.8 345.1 127.3 342.3 122.9 338.6 117.9 334.5 113.4 330 109.2 325.2 105.3 320.1 101.9 314.7 98.8 309.1 96.1 303.2 93.8 296 91.5 289.6 89.9 283 88.7 275.1 87.7 265.8 87.1 256.9 87 248.9 87.5 241.1 88.4 233.5 89.7 226.1 91.4 219 93.5 212.1 96.1 205.5 99.1 199.2 102.5 194.3 105.7 188.6 109.9 183.4 114.5 178.5 119.6 174.1 125 170.8 129.8 167.4 136 165 141.4 162.6 148.2 161.1 154 160 161.3 159.5 167.5 159.6 175 160.3 182.2 161.3 188.1 163 194.9 164.9 200.3 167.7 206.6 171 212.5 174.8 218 178.4 222.4 181.5 225.7 185.7 229.6 190.1 233.3 194.8 236.7 200.7 240.6 204.9 243 211.5 246.4 223.2 251.6 235.8 256.2 247.9 259.9 263.4 264.1 272.7 266.8 280.2 269.2 287.3 271.7 293.9 274.4 302.1 278.1 309.4 282.1 314.3 285.2 320.1 289.6 325.8 294.7 330.4 300.2 333.7 305.3 336.4 310.8 337.5 313.8 338.6 317.6 339.8 323.4 340.4 330.7 340.4 337.3 339.8 343.5 338.4 350.3 336.3 356.8 333.9 362.2 330.4 368.1 326.3 373.7 322.1 378.3 316.5 383.2 311.1 387.1 305.2 390.6 298.7 393.6 291.8 396.2 284.3 398.3 276.5 399.8 269.5 400.6 261 400.9 253.5 400.7 244.2 399.7 237.5 398.4 230.2 396.4 223.4 393.9 217.2 390.9 211.5 387.4 206.4 383.6 201.4 378.8 197.6 374.1 194.3 369.1 191.2 363 189.4 357.9 187.8 351.7 186.7 344.9A11.50 11.50 0 0 0 163.88 347.39L164.7 353.1 166.1 359.7 168.1 366.1 170.6 372.2 173.6 378 176.5 382.6 180.3 387.7 184.5 392.4 189.2 396.8 194.2 400.8 199.5 404.4 205.1 407.6 211 410.4 217.1 412.9 224.6 415.2 231.2 416.9 239.2 418.3 248.7 419.4 256 419.8 265.3 419.9 273.6 419.4 281.8 418.5 289.7 417.1 297.4 415.3 304.8 413.1 311.9 410.4 318.7 407.3 325.3 403.7 331.4 399.7 337.2 395.2 342.6 390.4 346.8 386 350.6 381.3 354.7 375.3 357.7 370 360.8 363.3 362.9 357.5 364.8 350.2 365.8 343.9 366.4 336.2 366.4 328.4 365.7 320.9 364.6 314.8 362.9 307.8 360.9 302.1 358 295.6 354.6 289.5 350.6 283.8 346.9 279.2 342.8 275 338.5 271 333.8 267.2 328.9 263.7 323.7 260.4 318.2 257.2 311.3 253.7 305.3 251 299.1 248.4 287.2 244.1 276 240.6 250 233.4 237.2 229.1 229.7 226.2 222.9 223.1 216.7 219.8 211.1 216.3 205.4 212.2 200.5 207.9 195.9 202.8 192.6 198 189.7 192.2 187.7 186.6 186.3 180.5 185.6 174.6 185.5 168.2 185.9 162.3 186.9 156.5 188.6 150.3 190.7 145.1 193.7 139.3 197.3 133.9 201.7 128.8 206.1 124.6 211 120.8 217.3 116.8 223.3 113.7 229.8 111.1 236.7 109 243 107.6 250.6 106.5 258.6 106 267.2 106.2 275.1 106.9 282.5 108.2 289.5 110.1 296 112.4 301.3 114.8 307.5 118.4 312.4 122 316.7 126 320.9 130.9 324.1 135.7 326.7 140.7 329.1 146.9 330.6 152.8 331.6 159.2A11.50 11.50 0 0 0 354.43 156.75Z"></path><path d="M141.75 290.0H221.0L301.0 210.0H380.25" fill="none" stroke-width="15.5" stroke-linejoin="round"></path><circle cx="127.0" cy="290.0" r="14.75" fill="none" stroke-width="12.5"></circle><circle cx="395.0" cy="210.0" r="14.75" fill="none" stroke-width="12.5"></circle></g><path class="sw-firma__parola" transform="translate(324.98 207.42) scale(0.19800 -0.19800)" d="M262-10Q156-10 93 35Q30 79 24 158H139Q144 119 176 99Q208 79 262 79Q311 79 336 94Q360 110 360 139Q360 160 346 174Q332 187 293 196L211 215Q127 233 87 271Q46 310 46 368Q46 439 101 479Q155 520 251 520Q346 520 403 480Q461 439 467 368H352Q347 399 321 415Q294 431 248 431Q205 431 183 417Q161 404 161 378Q161 358 178 344Q195 331 235 321L323 301Q398 284 437 242Q475 200 475 143Q475 70 419 30Q363-10 262-10ZM863 0Q858 20 855 44Q853 68 853 102H849V344Q849 384 826 404Q804 425 758 425Q713 425 687 409Q660 392 654 361H533Q541 432 601 476Q661 520 762 520Q867 520 921 472Q975 425 975 333V102Q975 78 978 53Q982 28 989 0ZM686-10Q609-10 563 28Q518 67 518 132Q518 202 569 243Q620 284 713 298L872 322V242L734 221Q689 214 666 196Q644 178 644 146Q644 117 665 101Q686 86 723 86Q777 86 813 113Q849 140 849 179L863 102Q843 47 797 19Q752-10 686-10ZM1308-10Q1214-10 1170 34Q1125 79 1125 168V626L1252 673V165Q1252 128 1272 110Q1292 92 1335 92Q1352 92 1366 95Q1379 97 1391 101V3Q1379-3 1357-7Q1335-10 1308-10ZM1027 411V510H1391V411ZM1695-10Q1614-10 1552 24Q1491 58 1457 118Q1423 179 1423 257Q1423 335 1457 394Q1491 453 1552 487Q1614 520 1695 520Q1777 520 1838 487Q1899 453 1933 394Q1967 335 1967 257Q1967 179 1933 118Q1898 58 1837 24Q1776-10 1695-10ZM1695 91Q1735 91 1767 112Q1799 132 1817 170Q1835 207 1835 258Q1835 333 1795 376Q1756 419 1695 419Q1634 419 1594 376Q1554 333 1554 258Q1554 207 1572 170Q1591 132 1623 112Q1654 91 1695 91ZM2239-10Q2133-10 2070 35Q2007 79 2001 158H2116Q2121 119 2153 99Q2185 79 2239 79Q2288 79 2313 94Q2337 110 2337 139Q2337 160 2323 174Q2309 187 2270 196L2188 215Q2104 233 2064 271Q2023 310 2023 368Q2023 439 2078 479Q2132 520 2228 520Q2323 520 2380 480Q2438 439 2444 368H2329Q2324 399 2298 415Q2271 431 2225 431Q2182 431 2160 417Q2138 404 2138 378Q2138 358 2155 344Q2172 331 2212 321L2300 301Q2375 284 2414 242Q2452 200 2452 143Q2452 70 2396 30Q2340-10 2239-10ZM2522 0V720H2648V0ZM2880 0V322Q2880 369 2856 393Q2832 417 2786 417Q2746 417 2715 399Q2683 381 2666 349Q2648 317 2648 275L2635 397Q2661 453 2711 487Q2761 520 2831 520Q2914 520 2961 473Q3007 426 3007 348V0ZM3118 0V510H3244V0ZM3112 594V733H3250V594ZM3643 0 3487 510H3619L3711 127H3702L3815 510H3930L4045 127H4035L4126 510H4255L4099 0H3981L3866 379H3876L3761 0ZM4547-10Q4466-10 4406 24Q4345 58 4311 118Q4278 178 4278 256Q4278 334 4311 394Q4345 453 4405 487Q4465 520 4545 520Q4621 520 4677 488Q4733 457 4764 400Q4795 343 4795 267Q4795 253 4794 241Q4793 229 4791 217H4356V305H4694L4668 281Q4668 353 4635 389Q4602 425 4543 425Q4479 425 4442 381Q4404 337 4404 254Q4404 172 4442 128Q4479 85 4548 85Q4588 85 4618 100Q4648 115 4662 146H4781Q4756 74 4697 32Q4637-10 4547-10ZM5164-10Q5091-10 5045 25Q4998 59 4987 120L4996 121V0H4873V720H4999V395L4990 397Q5003 454 5052 487Q5100 520 5172 520Q5240 520 5291 487Q5341 455 5369 396Q5397 337 5397 257Q5397 176 5368 116Q5339 56 5287 23Q5235-10 5164-10ZM5132 94Q5193 94 5229 137Q5265 179 5265 256Q5265 333 5229 375Q5192 417 5131 417Q5071 417 5034 374Q4997 332 4997 255Q4997 178 5034 136Q5071 94 5132 94Z"></path></svg></a>
 </div>
