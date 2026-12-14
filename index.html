@@ -1418,8 +1418,10 @@
     };
     // Una traccia con la data di uscita nel futuro e' la prossima uscita:
     // sta in cima, e le altre si dividono in ultima e precedenti.
-    const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
-    const futura = tr => tr.date && new Date(tr.date) > oggi;
+    // Il giorno dell'uscita la traccia passa da "Prossima" a "Ultima" (a mezzanotte, ora locale).
+    const d = new Date();
+    const oggi = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const futura = tr => tr.date && String(tr.date).slice(0, 10) > oggi;
     const inArrivo = tracks.filter(futura).sort((a, b) => new Date(a.date) - new Date(b.date));
     const uscite = tracks.filter(tr => !futura(tr));
     const prossima = document.getElementById('prossima-uscita');
