@@ -124,3 +124,4 @@ Richiesta di Edoardo: prossima uscita, ultima uscita, uscite passate, radio, liv
 - 13/12 dopo parere ChatGPT (6,5/10): menu intero senza voce tagliata, Scopri Paradise pieno (azione principale), firma Satoshi piu' piccola e footer piu' corto.
 - 13/12: copertina Paradise su fondo nero.
 - 13/12: copertina Paradise bianca con logo nero.
+- 14/12: piu' spazio sopra Ultima uscita e Uscite passate (e dopo Prossima uscita quando c'e').
