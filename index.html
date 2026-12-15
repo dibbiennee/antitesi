@@ -430,11 +430,11 @@
       <div class="" id="prossima-blocco">
         <h2 class="blocco-titolo" data-i18n="upcomingRelease">Prossima uscita</h2>
         <div class="lista" id="prossima-uscita"><article class="item uscita">
-        <div class="item-cover"><a href="https://distrokid.com/hyperfollow/antitesi1/male-amor" target="_blank" rel="noopener" tabindex="-1" aria-label="Ascolta su Spotify: Male Amor"><img src="/locandine/IMG_4748-6gzjmj.png" alt="" width="600" height="600" loading="lazy"></a></div>
+        <div class="item-cover"><a href="https://distrokid.com/hyperfollow/antitesi1/male-amor" target="_blank" rel="noopener" tabindex="-1" aria-label="Pre-save su Spotify: Male Amor"><img src="/locandine/IMG_4748-6gzjmj.png" alt="" width="600" height="600" loading="lazy"></a></div>
         <div class="item-corpo">
           <h3 class="item-titolo">Male Amor</h3>
           <p class="item-desc">2026</p>
-          <div class="pillole"><a class="pillola" href="https://distrokid.com/hyperfollow/antitesi1/male-amor" target="_blank" rel="noopener" aria-label="Ascolta su Spotify: Male Amor"><span>Ascolta</span></a></div>
+          <div class="pillole"><a class="pillola" href="https://distrokid.com/hyperfollow/antitesi1/male-amor" target="_blank" rel="noopener" aria-label="Pre-save su Spotify: Male Amor"><span>Pre-save</span></a></div>
         </div>
       </article></div>
       </div>
@@ -865,6 +865,8 @@
       comingSoonBody: "Disponibile su tutte<br>le piattaforme",
       listenCta: "Ascolta su Spotify",
       listenShort: "Ascolta",
+      presaveCta: "Pre-save su Spotify",
+      presaveShort: "Pre-save",
       featuredTag: "Out now",
       bookingCta: "Scrivi ad Antitesi",
       posterAlt: "Locandina",
@@ -900,6 +902,8 @@
       comingSoonBody: "Available on<br>all streaming platforms",
       listenCta: "Listen on Spotify",
       listenShort: "Listen",
+      presaveCta: "Pre-save on Spotify",
+      presaveShort: "Pre-save",
       featuredTag: "Out now",
       bookingCta: "Get in touch",
       posterAlt: "Poster",
@@ -1391,13 +1395,15 @@
     const tracks = TRACKS.slice().sort(trackSort);
 
     // Ogni traccia: copertina che sporge sulla scheda, titolo, anno, Ascolta.
-    const scheda = (tr) => {
+    const scheda = (tr, inUscita = false) => {
+      const cta = inUscita ? t.presaveCta : t.listenCta;
+      const breve = inUscita ? t.presaveShort : t.listenShort;
       const anno = tr.date ? String(tr.date).slice(0, 4) : '';
       const img = tr.cover
         ? `<img src="${escapeHtml(tr.cover)}" alt="" width="600" height="600" loading="lazy">`
         : '';
       const copertina = tr.link
-        ? `<a href="${escapeHtml(tr.link)}" target="_blank" rel="noopener" tabindex="-1" aria-label="${escapeHtml(t.listenCta)}: ${escapeHtml(tr.title)}">${img}</a>`
+        ? `<a href="${escapeHtml(tr.link)}" target="_blank" rel="noopener" tabindex="-1" aria-label="${escapeHtml(cta)}: ${escapeHtml(tr.title)}">${img}</a>`
         : `${img}`;
       const play = tr.clip ? `
         <button class="mini-play" type="button" aria-label="Play preview" data-clip="${escapeHtml(tr.clip)}">
@@ -1405,7 +1411,7 @@
           <svg viewBox="0 0 256 256" aria-hidden="true" class="icon-pause"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM112,160a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0Zm48,0a8,8,0,0,1-16,0V96a8,8,0,0,1,16,0Z"/></svg>
         </button>` : '';
       const ascolta = tr.link
-        ? `<div class="pillole"><a class="pillola" href="${escapeHtml(tr.link)}" target="_blank" rel="noopener" aria-label="${escapeHtml(t.listenCta)}: ${escapeHtml(tr.title)}"><span>${escapeHtml(t.listenShort)}</span></a></div>`
+        ? `<div class="pillole"><a class="pillola" href="${escapeHtml(tr.link)}" target="_blank" rel="noopener" aria-label="${escapeHtml(cta)}: ${escapeHtml(tr.title)}"><span>${escapeHtml(breve)}</span></a></div>`
         : '';
       return `<article class="item uscita">
         <div class="item-cover">${copertina}${play}</div>
@@ -1425,7 +1431,7 @@
     const inArrivo = tracks.filter(futura).sort((a, b) => new Date(a.date) - new Date(b.date));
     const uscite = tracks.filter(tr => !futura(tr));
     const prossima = document.getElementById('prossima-uscita');
-    if (prossima) prossima.innerHTML = inArrivo.map(scheda).join('');
+    if (prossima) prossima.innerHTML = inArrivo.map(tr => scheda(tr, true)).join('');
     const prossimaBlocco = document.getElementById('prossima-blocco');
     if (prossimaBlocco) prossimaBlocco.classList.toggle('nascosta', !inArrivo.length);
     const ultima = document.getElementById('ultima-uscita');
@@ -1436,7 +1442,7 @@
       ultimaTitolo.classList.toggle('sotto', inArrivo.length > 0);
     }
     const altre = uscite.slice(1);
-    list.innerHTML = altre.map(scheda).join('');
+    list.innerHTML = altre.map(tr => scheda(tr)).join('');
     const altreTitolo = document.getElementById('altre-titolo');
     if (altreTitolo) altreTitolo.classList.toggle('nascosta', !altre.length);
     document.querySelectorAll('#musica .mini-play').forEach(initMiniPlay);

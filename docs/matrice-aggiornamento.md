@@ -127,3 +127,4 @@ Richiesta di Edoardo: prossima uscita, ultima uscita, uscite passate, radio, liv
 - 14/12: piu' spazio sopra Ultima uscita e Uscite passate (e dopo Prossima uscita quando c'e').
 - 14/12: la traccia passa da Prossima a Ultima uscita il giorno della data (prima il giorno dopo); tolta la posizione manuale a Zaya e Stranger, cosi' vanno per data.
 - 15/12: il titolo Prossima uscita ha la stessa distanza dalla scheda degli altri titoli (24 px, prima 0).
+- 15/12: sulla Prossima uscita il tasto dice Pre-save (Ascolta per le uscite gia' fuori).
